@@ -1,0 +1,64 @@
+{% assign website_type = site.fau_theme.website_type | default: 'instance' %}
+{% assign has_services = false %}
+{% if site.data.navigation.services_menu and site.data.navigation.services_menu.size > 0 %}
+  {% assign has_services = true %}
+{% endif %}
+
+{% assign has_structure = false %}
+{% if site.data.navigation.structure_menu and site.data.navigation.structure_menu.size > 0 %}
+  {% assign has_structure = true %}
+{% endif %}
+
+<nav class="fau-navigation" aria-label="{% if site.lang == 'de' %}FAU-Navigation{% else %}FAU Navigation{% endif %}">
+  {% if website_type != 'fau' and website_type != 'cooperation-external' %}
+    <a href="https://www.fau.de" class="fau-navigation__fau-link">
+      <span class="fau-navigation__back-icon"></span>
+      FAU.de
+    </a>
+  {% endif %}
+
+  <div class="fau-nav-modals">
+    {% if has_services %}
+      <button type="button" class="fau-navigation__button menu-modal__open-btn"
+        data-modal-target="services-modal"
+        aria-label="{% if site.lang == 'de' %}Services-Menü öffnen{% else %}Open Services menu{% endif %}"
+        aria-expanded="false">
+        Services
+        <span class="fau-navigation__services-icon"></span>
+      </button>
+    {% endif %}
+
+    {% if has_structure and website_type != 'cooperation-external' %}
+      <button type="button" class="fau-navigation__button menu-modal__open-btn"
+        data-modal-target="structure-modal"
+        aria-label="{% if site.lang == 'de' %}Struktur-Menü öffnen{% else %}Open Structure menu{% endif %}"
+        aria-expanded="false">
+        {% if site.lang == 'de' %}Struktur{% else %}Structure{% endif %}
+        <span class="fau-navigation__structure-icon"></span>
+      </button>
+    {% endif %}
+
+    {% if site.fau_theme.search_enabled != false %}
+      <button type="button" class="fau-navigation__button menu-modal__open-btn"
+        data-modal-target="search"
+        aria-expanded="false">
+        {% if site.lang == 'de' %}Suche{% else %}Search{% endif %}
+        <span class="fau-navigation__search-icon"></span>
+      </button>
+    {% endif %}
+  </div>
+
+  {% if site.fau_theme.language_switcher and site.fau_theme.language_switcher.size > 0 %}
+    <div class="fau-language-switcher-wrapper">
+      <ul>
+        {% for lang in site.fau_theme.language_switcher %}
+          <li class="{% if site.lang == lang.code %}current-lang{% endif %}">
+            <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}">
+              {{ lang.label }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</nav>

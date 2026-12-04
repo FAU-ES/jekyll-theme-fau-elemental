@@ -1,0 +1,56 @@
+title: "Chair of Computer Science"
+subtitle: "Faculty of Engineering"
+url: "https://fau.de"
+baseurl: ""
+
+fau_theme:
+  website_type: "chair"      # "chair", "faculty", "fau", "other", or "cooperation"
+  faculty: "tf"              # "phil", "rw", "med", "nat", "tf" (required for blue logo on chair/faculty)
+  website_shorttitle: ""     # Optional short acronym (e.g., "CS1")
+  custom_logo: ""            # Only used if website_type is "cooperation"
+  instance_title: "Chair of Computer Science"
+  instance_description: "Department of Computer Science, Faculty of Engineering"
+  display_footer_address: true
+  instance_university_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  instance_faculty_name: "" # Leave empty to use contact_address_name below, or set faculty name
+  contact_address_name: "Chair of Computer Science"
+  contact_address_name2: ""
+  instance_street: "Martensstr. 3"
+  instance_city: "91058 Erlangen"
+  instance_country: "Germany"
+  instance_phone: "+49 9131 85-0"
+  instance_email: "info@example.fau.de"
+  instance_directions_link: "/contact/directions/"
+  important_links_heading: "Important Links"
+  language: "de"             # Options: de, en
+  print_logo: "/assets/static/images/logo-print.svg"
+  show_search: true
+  show_language_switcher: true
+  logo_url: "/assets/static/images/fau-logo.svg"
+  footer:
+    address: |
+      Friedrich-Alexander-Universität Erlangen-Nürnberg
+      Schlossplatz 4, 91054 Erlangen
+    social:
+      - name: "LinkedIn"
+        url: "https://linkedin.com..."
+      - name: "Mastodon"
+        url: "https://..."
+  hide_fau_info_section: false
+  footer_logo: "/assets/static/images/Logo-white.svg"
+  footer_logo_tagline: |
+    Friedrich-Alexander-Universität
+    Erlangen-Nürnberg
+  fau_info_toggle_text: "About FAU"
+  fau_info_toggle_text_expanded: "Close"
+  fau_claim_title: "FAU - Knowledge in Motion"
+  fau_claim_description: "FAU is Germany's most innovative university, ranking second in Europe. With 40,000 students, we are one of the largest universities in Germany with outstanding teaching and excellent research."
+  hide_copyright_on_single: false
+  search_enabled: true
+  language_switcher:
+    - code: "de"
+      label: "Deutsch"
+      url: "/de/"
+    - code: "en"
+      label: "English"
+      url: "/"

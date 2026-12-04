@@ -1,0 +1,171 @@
+<div class="footer-content footer-content--instance">
+  <div class="footer-content--instance-wrapper">
+
+    <section class="footer-instance-header">
+      <div class="instance-info">
+        <h2>{{ site.fau_theme.instance_title | default: site.title }}</h2>
+        <p>{{ site.fau_theme.instance_description | default: site.description }}</p>
+      </div>
+    </section>
+
+    <section class="footer-instance-contact">
+      <div class="contact-address">
+        {% if site.fau_theme.display_footer_address %}
+          <h3>
+            {% if site.lang == "de" %}Kontakt und Anfahrt{% else %}Contact and Directions{% endif %}
+          </h3>
+
+          <div class="contact-address-and-tel-container">
+            <address>
+              <div>
+                {{ site.fau_theme.instance_university_name | default: "Friedrich-Alexander-Universität Erlangen-Nürnberg" }}<br>
+
+                {% if site.fau_theme.instance_faculty_name and site.fau_theme.instance_faculty_name != "" %}
+                  {{ site.fau_theme.instance_faculty_name }}<br>
+                {% elsif site.fau_theme.contact_address_name and site.fau_theme.contact_address_name != "" %}
+                  {{ site.fau_theme.contact_address_name }}
+                  {% if site.fau_theme.contact_address_name2 and site.fau_theme.contact_address_name2 != "" %}
+                    <br>{{ site.fau_theme.contact_address_name2 }}
+                  {% endif %}
+                  <br>
+                {% endif %}
+
+                {% if site.fau_theme.instance_street and site.fau_theme.instance_street != "" %}
+                  {{ site.fau_theme.instance_street }}<br>
+                {% endif %}
+
+                {% if site.fau_theme.instance_city and site.fau_theme.instance_city != "" %}
+                  {{ site.fau_theme.instance_city }}
+                {% endif %}
+
+                {% if site.fau_theme.instance_country and site.fau_theme.instance_country != "" %}
+                  <br>{{ site.fau_theme.instance_country }}
+                {% endif %}
+              </div>
+
+              <div>
+                {% if site.fau_theme.instance_phone and site.fau_theme.instance_phone != "" %}
+                  <span>
+                    {% if site.lang == "de" %}Telefon{% else %}Phone{% endif %}:
+                    <a href="tel:{{ site.fau_theme.instance_phone | remove: ' ' }}">
+                      {{ site.fau_theme.instance_phone }}
+                    </a>
+                  </span>
+                {% endif %}
+
+                {% if site.fau_theme.instance_email and site.fau_theme.instance_email != "" %}
+                  <span>
+                    {% if site.lang == "de" %}E-Mail{% else %}Mail{% endif %}:
+                    <a href="mailto:{{ site.fau_theme.instance_email }}">
+                      {{ site.fau_theme.instance_email }}
+                    </a>
+                  </span>
+                {% endif %}
+
+                {% if site.fau_theme.instance_directions_link and site.fau_theme.instance_directions_link != "" %}
+                  <span class="directions">
+                    <a href="{{ site.fau_theme.instance_directions_link | relative_url }}" class="directions-link">
+                      {% if site.lang == "de" %}Anfahrt{% else %}Directions{% endif %}
+                    </a>
+                  </span>
+                {% endif %}
+              </div>
+            </address>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if site.data.navigation.footer_important_links and site.data.navigation.footer_important_links.size > 0 %}
+        <div class="footer-important-links-container">
+          {% assign links_heading = site.fau_theme.important_links_heading | default: "Important Links" %}
+          {% if links_heading != "" %}
+            <h3>{{ links_heading }}</h3>
+          {% endif %}
+          <nav class="footer-important-links">
+            <ul class="important-links-list">
+              {% for item in site.data.navigation.footer_important_links %}
+                <li class="menu-item">
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="footer-instance-menu">
+      <!-- Column 1: Footer Menu -->
+      {% if site.data.navigation.footer_menu and site.data.navigation.footer_menu.size > 0 %}
+        <nav class="footer-meta-nav">
+          <ul class="footer-menu-list">
+            {% for item in site.data.navigation.footer_menu %}
+              <li class="menu-item">
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+
+      <nav class="footer-social" aria-label="{% if site.lang == 'de' %}Social-Media-Links{% else %}Social Media Links{% endif %}">
+        {% include components/social-media-links.html %}
+      </nav>
+    </section>
+
+  </div>
+</div>
+
+<section class="footer-bottom">
+  <div class="footer-bottom-wrapper">
+    {% assign hide_fau_info = site.fau_theme.hide_fau_info_section | default: false %}
+    {% if site.fau_theme.website_type == 'cooperation-external' %}
+      {% assign hide_fau_info = true %}
+    {% endif %}
+
+    {% unless hide_fau_info %}
+      <input type="checkbox" id="fau-info-toggle" class="fau-info-toggle-checkbox" aria-controls="fau-info-section">
+      <div class="footer-bottom-row footer-controls">
+        <div class="footer-logo-container">
+          <div class="footer-logo">
+            {% assign footer_logo = site.fau_theme.footer_logo | default: '/assets/static/images/Logo-white.svg' %}
+            {% if footer_logo %}
+              <img src="{{ footer_logo | relative_url }}" alt="FAU Logo" loading="lazy" decoding="async">
+            {% endif %}
+          </div>
+          <div class="footer-logo-tagline">
+            {{ site.fau_theme.footer_logo_tagline | default: "Friedrich-Alexander-Universität<br>Erlangen-Nürnberg" | newline_to_br }}
+          </div>
+        </div>
+
+        <div class="toggle-container">
+          <label for="fau-info-toggle" class="fau-info-toggle">
+            <span class="toggle-text toggle-text-collapsed">
+              {{ site.fau_theme.fau_info_toggle_text | default: "About FAU" }}
+            </span>
+            <span class="toggle-text toggle-text-expanded">
+              {{ site.fau_theme.fau_info_toggle_text_expanded | default: "Close" }}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div id="fau-info-section" class="footer-bottom-row fau-info-section">
+        <section class="fau-claim" aria-labelledby="claim-title">
+          <p id="claim-title">{{ site.fau_theme.fau_claim_title | default: "FAU - Knowledge in Motion" }}</p>
+          <p>{{ site.fau_theme.fau_claim_description | default: "FAU is Germany's most innovative university, ranking second in Europe. With 40,000 students, we are one of the largest universities in Germany with outstanding teaching and excellent research." }}</p>
+        </section>
+
+        {% include components/footer-target-groups.html groups=site.data.navigation.footer_target_groups style="outline" size="small" %}
+      </div>
+    {% endunless %}
+
+    <div class="footer-bottom-row">
+      <div class="footer-left">
+        {% unless page.layout == 'post' and site.fau_theme.hide_copyright_on_single %}
+          {% include components/copyright-info.html %}
+        {% endunless %}
+      </div>
+    </div>
+  </div>
+</section>

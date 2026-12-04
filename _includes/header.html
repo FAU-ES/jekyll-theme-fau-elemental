@@ -1,0 +1,39 @@
+<a class="skip-link" href="#skipto_content">
+  {% if site.lang == "de" %}Zum Hauptinhalt springen{% else %}Skip to main content{% endif %}
+</a>
+
+<div id="page" class="site">
+  <header id="masthead" class="site-header">
+    <nav id="site-navigation" class="main-navigation">
+      <!-- Top Navigation (FAU Meta / Portal Bar) -->
+      <div class="site-header__top">
+        <div class="site-header-top__wrapper">
+          {% include components/fau-navigation.html %}
+        </div>
+      </div>
+
+      <!-- Main Navigation (Site Title, Logo & Primary Menu) -->
+      <div class="site-header__main">
+        {% include components/main-navigation.html %}
+      </div>
+    </nav>
+  </header>
+
+  <!-- Show Logo and Claim for Print -->
+  <div class="print-container" aria-hidden="true">
+    <div class="print-text">
+      <div>Friedrich-Alexander-Universität</div>
+      <div>Erlangen-Nürnberg</div>
+    </div>
+
+    <div class="print-logo">
+      {% assign print_logo = site.fau_theme.print_logo | default: '/assets/static/images/logo-print.svg' %}
+      <img src="{{ print_logo | relative_url }}" alt="FAU Logo">
+    </div>
+  </div>
+
+  {% unless page.layout == 'home' or page.hide_breadcrumbs %}
+    {% include components/breadcrumbs.html %}
+  {% endunless %}
+
+  <div id="skipto_content"></div>

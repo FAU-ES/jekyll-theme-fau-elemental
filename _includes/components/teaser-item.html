@@ -1,0 +1,78 @@
+{% assign item = include.item %}
+{% assign variant = include.variant | default: 'post' %}
+{% assign heading_level = include.heading_level | default: 'h4' %}
+{% assign is_dark = include.dark | default: false %}
+{% assign item_id = include.item_id | default: '1' %}
+
+{% assign title = item.title | default: '' %}
+{% assign excerpt = item.excerpt | default: item.description | default: '' | strip_html | strip %}
+{% assign link = item.url | relative_url %}
+{% assign image = item.teaser_image | default: item.image | default: site.fau_theme.fallback_image | default: '/assets/images/fallback.jpg' %}
+
+<a class="teaser-item-link teaser-item" href="{{ link }}">
+  <article class="{{ variant }}-teaser" data-variant="{{ variant }}" data-href="{{ link }}" tabindex="0" role="button" aria-labelledby="teaser-title-{{ item_id }}">
+
+    <div class="teaser-image-wrapper">
+      <div class="teaser-image">
+        <img src="{{ image | relative_url }}"
+             alt="{{ title | escape }}"
+             loading="lazy"
+             sizes="(max-width: 999px) 100vw, (max-width: 1199px) 50vw, 440px">
+      </div>
+
+      {% if variant == 'post' and item.date %}
+        <div class="teaser-meta">
+          <time datetime="{{ item.date | date_to_xmlschema }}">
+            <span class="date-day">{{ item.date | date: "%d" }}</span>
+            <span class="date-month-year">
+              {% if site.lang == 'de' %}
+                {% assign months_short_de = "JAN,FEB,MÄR,APR,MAI,JUN,JUL,AUG,SEP,OKT,NOV,DEZ" | split: "," %}
+                {% assign m_idx = item.date | date: "%-m" | minus: 1 %}
+                {{ months_short_de[m_idx] }} {{ item.date | date: "%Y" }}
+              {% else %}
+                {{ item.date | date: "%b %Y" | upcase }}
+              {% endif %}
+            </span>
+          </time>
+        </div>
+      {% endif %}
+
+      {% if variant == 'page' and item.date %}
+        <time datetime="{{ item.date | date_to_xmlschema }}"
+              class="date-meta-hidden"
+              data-created="{{ item.date | date_to_xmlschema }}"
+              data-modified="{{ item.last_modified_at | default: item.date | date_to_xmlschema }}"></time>
+      {% endif %}
+    </div>
+
+    <div class="teaser-content-wrapper{% if is_dark %} dark-theme{% endif %}">
+      <div class="teaser-content">
+        <div class="content-column">
+          {% if variant == 'post' and item.categories and item.categories.size > 0 %}
+            <span class="category">{{ item.categories[0] }}</span>
+          {% elsif item.category %}
+            <span class="category">{{ item.category }}</span>
+          {% endif %}
+
+          <{{ heading_level }} class="clamp-3" id="teaser-title-{{ item_id }}">{{ title }}</{{ heading_level }}>
+
+          {% if excerpt != '' %}
+            <div class="excerpt clamp-3">
+              <span class="visually-hidden">{{ excerpt }}</span>
+              <span aria-hidden="true">{{ excerpt }}</span>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="button-teaser">
+          <span class="wp-block-button__link">
+            <span class="screen-reader-text">
+              {% if site.lang == 'de' %}Mehr erfahren über{% else %}Read more about{% endif %} {{ title }}
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </article>
+</a>

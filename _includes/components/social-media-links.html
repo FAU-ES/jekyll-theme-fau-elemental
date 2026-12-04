@@ -1,0 +1,68 @@
+{% assign links = include.links | default: site.data.navigation.social_links %}
+{% if links and links.size > 0 %}
+  <ul class="social-links">
+    {% for item in links %}
+      {% assign url_lower = item.url | downcase %}
+      {% assign platform = item.platform | downcase | default: '' %}
+
+      {% comment %} Auto-detect platform from URL if not explicitly specified in YAML {% endcomment %}
+      {% if platform == '' %}
+        {% if url_lower contains 'mailto:' %}
+          {% assign platform = 'email' %}
+        {% elsif url_lower contains '/feed' %}
+          {% assign platform = 'rss' %}
+        {% elsif url_lower contains '.ics' %}
+          {% assign platform = 'calendar' %}
+        {% elsif url_lower contains 'bsky.app' %}
+          {% assign platform = 'bluesky' %}
+        {% elsif url_lower contains 'twitter.com' or url_lower contains 'x.com' %}
+          {% assign platform = 'twitter' %}
+        {% elsif url_lower contains 'pinterest.com' %}
+          {% assign platform = 'pinterest' %}
+        {% elsif url_lower contains 'reddit.com' %}
+          {% assign platform = 'reddit' %}
+        {% elsif url_lower contains 'community.fau.de' %}
+          {% assign platform = 'community-fau' %}
+        {% elsif url_lower contains 'indeed.com' %}
+          {% assign platform = 'indeed' %}
+        {% elsif url_lower contains 'whatsapp.com' or url_lower contains 'wa.me' %}
+          {% assign platform = 'whatsapp' %}
+        {% elsif url_lower contains 'discord.com' or url_lower contains 'discord.gg' %}
+          {% assign platform = 'discord' %}
+        {% elsif url_lower contains 'twitch.tv' %}
+          {% assign platform = 'twitch' %}
+        {% elsif url_lower contains 'arxiv.org' %}
+          {% assign platform = 'arxiv' %}
+        {% elsif url_lower contains 'academia.edu' %}
+          {% assign platform = 'academia' %}
+        {% elsif url_lower contains 'linkedin.com' %}
+          {% assign platform = 'linkedin' %}
+        {% elsif url_lower contains 'instagram.com' %}
+          {% assign platform = 'instagram' %}
+        {% elsif url_lower contains 'youtube.com' or url_lower contains 'youtu.be' %}
+          {% assign platform = 'youtube' %}
+        {% elsif url_lower contains 'facebook.com' %}
+          {% assign platform = 'facebook' %}
+        {% elsif url_lower contains 'github.com' %}
+          {% assign platform = 'github' %}
+        {% elsif url_lower contains 'mastodon' or url_lower contains 'social.bund.de' or url_lower contains 'wisskomm.social' %}
+          {% assign platform = 'mastodon' %}
+        {% else %}
+          {% assign platform = item.name | slugify %}
+        {% endif %}
+      {% endif %}
+
+      {% assign label = item.name | default: platform | capitalize %}
+      {% assign css_class = platform %}
+      {% if item.custom_icon and item.custom_icon != '' %}
+        {% assign css_class = css_class | append: ' custom-icon' %}
+      {% endif %}
+
+      <li>
+        <a href="{{ item.url }}" class="{{ css_class }}"{% if item.custom_icon and item.custom_icon != '' %} data-custom-icon="{{ item.custom_icon | relative_url }}"{% endif %}>
+          <span class="sr-only">{{ label }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

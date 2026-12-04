@@ -1,0 +1,40 @@
+{% assign headline_level = include.headline_level | default: 'h3' %}
+{% unless headline_level == 'h2' or headline_level == 'h3' or headline_level == 'h4' or headline_level == 'h5' or headline_level == 'h6' %}
+  {% assign headline_level = 'h3' %}
+{% endunless %}
+
+{% assign headline = include.headline | default: '' | truncate: 100, '…' %}
+{% assign teaser_text = include.text | default: include.teaser_text | default: '' | truncate: 200, '…' %}
+{% assign link_text = include.link_text | default: '' | truncate: 40, '…' %}
+{% assign link_url = include.link_url | default: include.url | default: '' %}
+{% assign image_url = include.image | default: '' %}
+{% assign image_alt = include.image_alt | default: headline %}
+{% assign is_dark = include.dark | default: false %}
+
+<section class="wp-block-fau-elemental-fau-big-teaser fau-big-teaser{% if is_dark %} is-style-dark{% endif %}{% if include.align %} align{{ include.align }}{% endif %}">
+  <div class="fau-big-teaser__content">
+    {% if headline != '' %}
+      <{{ headline_level }} class="fau-big-teaser__headline">{{ headline }}</{{ headline_level }}>
+    {% endif %}
+
+    {% if teaser_text != '' %}
+      <p class="fau-big-teaser__teaser-text">{{ teaser_text }}</p>
+    {% endif %}
+
+    {% if link_text != '' and link_url != '' %}
+      <div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+        <div class="wp-block-button is-style-tertiary">
+          <a href="{{ link_url | relative_url }}" class="wp-block-button__link wp-element-button">
+            {{ link_text }}
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if image_url != '' %}
+    <div class="fau-big-teaser__image">
+      <img src="{{ image_url | relative_url }}" alt="{{ image_alt | escape }}" loading="lazy" />
+    </div>
+  {% endif %}
+</section>

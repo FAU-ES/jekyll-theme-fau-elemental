@@ -1,0 +1,47 @@
+{% assign items = include.items %}
+{% assign prefix = include.prefix | default: 'nav' %}
+{% assign depth = include.depth | default: 0 %}
+{% assign hierarchy = include.hierarchy | default: false %}
+{% assign allow_submenus = include.allow_submenus %}
+{% if allow_submenus == nil %}{% assign allow_submenus = true %}{% endif %}
+{% assign next_depth = depth | plus: 1 %}
+
+{% for item in items %}
+  {% assign item_id = prefix | append: '-' | append: forloop.index %}
+  {% assign has_children = false %}
+  {% if item.children and item.children.size > 0 and allow_submenus %}
+    {% assign has_children = true %}
+  {% endif %}
+
+  {% assign item_full_url = item.url | relative_url %}
+  {% assign is_current = false %}
+  {% if page.url == item.url or page.url == item_full_url %}
+    {% assign is_current = true %}
+  {% endif %}
+
+  <li id="menu-item-{{ item_id }}"
+      class="menu-item{% if hierarchy %} menu-item-depth-{{ depth }}{% endif %}{% if has_children %} menu-item-has-children has-children{% if hierarchy %} menu-item-expanded{% endif %}{% endif %}{% if is_current %} current-menu-item{% endif %}"
+      data-menu-url="{{ item_full_url }}"
+      data-menu-item-id="{{ item_id }}">
+
+    {% if has_children %}
+      {% assign submenu_id = 'submenu-' | append: item_id %}
+      <button type="button"
+        class="menu-modal__submenu-toggle menu-modal__submenu-row"
+        aria-expanded="false"
+        {% unless hierarchy %}aria-controls="{{ submenu_id }}" aria-haspopup="true"{% endunless %}
+        aria-label="{% if site.lang == 'de' %}Untermenü {{ item.title }} öffnen{% else %}Open {{ item.title }} submenu{% endif %}"
+        data-parent-url="{{ item_full_url }}"
+        data-parent-title="{{ item.title | escape }}">
+        <span class="menu-modal__item-title">{{ item.title }}</span>
+        <span class="menu-modal__submenu-arrow" aria-hidden="true"></span>
+      </button>
+
+      <ul class="sub-menu{% if hierarchy %} sub-menu--level-{{ depth }}{% endif %}" id="{{ submenu_id }}">
+        {% include components/menu-modal-tree.html items=item.children prefix=item_id depth=next_depth hierarchy=hierarchy allow_submenus=true %}
+      </ul>
+    {% else %}
+      <a href="{{ item_full_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endif %}
+  </li>
+{% endfor %}

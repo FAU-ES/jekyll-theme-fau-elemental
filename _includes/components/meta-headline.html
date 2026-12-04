@@ -1,0 +1,13 @@
+{% assign level = include.level | default: 'h2' %}
+{% unless level == 'h2' or level == 'h3' or level == 'h4' or level == 'h5' or level == 'h6' or level == 'header' %}
+  {% assign level = 'h2' %}
+{% endunless %}
+
+{% assign text = include.text | default: include.headline | default: '' %}
+{% assign slug_id = include.id | default: text | slugify %}
+
+{% if text != '' %}
+  <{{ level }} class="wp-block-fau-elemental-fau-meta-headline{% if include.dark %} is-style-dark{% endif %}" id="headline-{{ slug_id }}">
+    {{ text }}
+  </{{ level }}>
+{% endif %}

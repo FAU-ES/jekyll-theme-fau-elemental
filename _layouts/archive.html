@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<main id="main" class="wp-block-group archive-page">
+  <header class="blog-header is-layout-flow">
+    <h1 class="blog-title">
+      {{ page.title | default: "News & Archive" }}
+    </h1>
+  </header>
+
+  {% if page.description and page.description != "" %}
+    <div class="is-layout-flow">
+      <div class="category-description">
+        {{ page.description | markdownify }}
+      </div>
+    </div>
+  {% elsif content and content != "" %}
+    <div class="is-layout-flow">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  {% include components/archive-grid.html
+     variant="post"
+     category=page.category
+     tag=page.tag
+     author=page.author
+  %}
+</main>

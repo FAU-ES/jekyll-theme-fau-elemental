@@ -1,0 +1,119 @@
+{% unless page.layout == 'home' or page.url == '/' or page.hide_breadcrumbs %}
+  {% assign dark_mode = site.fau_theme.breadcrumb_variant_blue | default: false %}
+  {% if page.breadcrumb_variant_blue != nil %}
+    {% assign dark_mode = page.breadcrumb_variant_blue %}
+  {% endif %}
+
+  {% comment %} Build ancestor trail from URL segments (unless page.breadcrumbs is set in Front Matter) {% endcomment %}
+  {% assign trail_titles = "" | split: "" %}
+  {% assign trail_urls = "" | split: "" %}
+
+  {% if page.breadcrumbs %}
+    {% for crumb in page.breadcrumbs %}
+      {% assign trail_titles = trail_titles | push: crumb.title %}
+      {% assign trail_urls = trail_urls | push: crumb.url %}
+    {% endfor %}
+  {% else %}
+    {% assign segments = page.url | split: '/' %}
+    {% assign cumulative_path = '' %}
+    {% assign last_index = segments.size | minus: 1 %}
+
+    {% for segment in segments %}
+      {% if segment != '' and forloop.index0 < last_index %}
+        {% assign cumulative_path = cumulative_path | append: '/' | append: segment %}
+        {% assign candidate_slash = cumulative_path | append: '/' %}
+        {% assign candidate_html = cumulative_path | append: '.html' %}
+
+        {% assign matched_title = '' %}
+        {% for p in site.pages %}
+          {% if p.url == candidate_slash or p.url == candidate_html or p.url == cumulative_path %}
+            {% if p.title %}
+              {% assign matched_title = p.title %}
+              {% break %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {% if matched_title == '' %}
+          {% assign matched_title = segment | replace: '-', ' ' | replace: '_', ' ' | capitalize %}
+        {% endif %}
+
+        {% assign trail_titles = trail_titles | push: matched_title %}
+        {% assign trail_urls = trail_urls | push: candidate_slash %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% assign total_items = trail_titles.size | plus: 2 %}
+
+  <div class="breadcrumbs-wrapper{% if dark_mode %} is-style-dark{% endif %}">
+    <nav class="breadcrumbs" aria-label="{% if site.lang == 'de' %}Brotkrümelnavigation{% else %}Breadcrumb navigation{% endif %}">
+      <ol class="breadcrumbs__list" itemscope itemtype="https://schema.org">
+
+        {% comment %} Mobile Breadcrumb (always rendered; CSS controls visibility) {% endcomment %}
+        {% if trail_titles.size > 0 %}
+          {% assign parent_idx = trail_titles.size | minus: 1 %}
+          {% assign parent_title = trail_titles[parent_idx] %}
+          {% assign parent_url = trail_urls[parent_idx] %}
+          {% assign mobile_pos = total_items | minus: 1 %}
+
+          <li class="breadcrumbs__item breadcrumbs__item--mobile" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <span class="breadcrumbs__chevron"></span>
+            <a href="{{ parent_url | relative_url }}" class="breadcrumbs__link" itemprop="item" title="{{ parent_title | escape }}">
+              <span itemprop="name">{{ parent_title | truncate: 50, '…' }}</span>
+            </a>
+            <meta itemprop="position" content="{{ mobile_pos }}">
+          </li>
+        {% else %}
+          <li class="breadcrumbs__item breadcrumbs__item--mobile" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <span class="breadcrumbs__chevron"></span>
+            <a href="{{ '/' | relative_url }}" class="breadcrumbs__link" itemprop="item">
+              <span itemprop="name">Start</span>
+            </a>
+            <meta itemprop="position" content="1">
+          </li>
+        {% endif %}
+
+        {% comment %} Desktop Breadcrumb: Home ('Start') {% endcomment %}
+        <li class="breadcrumbs__item breadcrumbs__item--desktop breadcrumbs__item--home" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{{ '/' | relative_url }}" class="breadcrumbs__link" itemprop="item">
+            <span itemprop="name">Start</span>
+          </a>
+          <meta itemprop="position" content="1">
+        </li>
+
+        {% comment %} Desktop Breadcrumb: Intermediate Ancestors {% endcomment %}
+        {% assign position = 2 %}
+        {% for title in trail_titles %}
+          {% assign idx = forloop.index0 %}
+          {% assign url = trail_urls[idx] %}
+          <li class="breadcrumbs__item breadcrumbs__item--desktop" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{{ url | relative_url }}" class="breadcrumbs__link" itemprop="item" title="{{ title | escape }}">
+              <span itemprop="name">{{ title | truncate: 50, '…' }}</span>
+            </a>
+            <meta itemprop="position" content="{{ position }}">
+          </li>
+          {% assign position = position | plus: 1 %}
+        {% endfor %}
+
+        {% comment %} Desktop Breadcrumb: Current Page {% endcomment %}
+        {% assign current_title = page.breadcrumb_title | default: page.title %}
+        {% if page.url == '/404.html' %}
+          {% if site.lang == 'de' %}
+            {% assign current_title = current_title | default: '404 - Seite nicht gefunden' %}
+          {% else %}
+            {% assign current_title = current_title | default: '404 - Page Not Found' %}
+          {% endif %}
+        {% endif %}
+
+        <li class="breadcrumbs__item breadcrumbs__item--current breadcrumbs__item--desktop" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span class="breadcrumbs__current" itemprop="item" title="{{ current_title | escape }}">
+            <span itemprop="name">{{ current_title | truncate: 50, '…' }}</span>
+          </span>
+          <meta itemprop="position" content="{{ position }}">
+        </li>
+
+      </ol>
+    </nav>
+  </div>
+{% endunless %}

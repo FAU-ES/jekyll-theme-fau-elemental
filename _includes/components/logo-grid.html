@@ -1,0 +1,39 @@
+{% assign logos = include.logos | default: include.items %}
+{% if logos and logos.size > 0 %}
+  <div class="wp-block-fau-elemental-fau-logo-grid fau-logo-grid{% if include.dark %} is-style-dark{% endif %}">
+    <div class="fau-logo-grid__container">
+      {% for logo in logos %}
+        {% assign image_url = logo.image | default: logo.imageUrl | default: '' %}
+        {% if image_url != '' %}
+          {% assign link_url = logo.url | default: logo.link | default: '' %}
+          {% assign alt_text = logo.alt | default: logo.name | default: 'Logo' %}
+          {% assign is_external = false %}
+          {% if link_url contains 'http://' or link_url contains 'https://' %}
+            {% assign is_external = true %}
+          {% endif %}
+
+          <div class="fau-logo-grid__item{% if link_url != '' %} fau-logo-grid__item--has-link{% endif %}">
+            {% capture img_tag %}
+              <img src="{{ image_url | relative_url }}"
+                   alt="{{ alt_text | escape }}"
+                   class="fau-logo-grid__image"
+                   loading="lazy"
+                   {% if logo.width %}width="{{ logo.width }}"{% endif %}
+                   {% if logo.height %}height="{{ logo.height }}"{% endif %} />
+            {% endcapture %}
+
+            {% if link_url != '' %}
+              <a href="{{ link_url | relative_url }}"
+                 class="fau-logo-grid__link"
+                 {% if is_external %}rel="noopener noreferrer"{% endif %}>
+                {{ img_tag | strip }}
+              </a>
+            {% else %}
+              {{ img_tag | strip }}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

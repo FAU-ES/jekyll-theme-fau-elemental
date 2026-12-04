@@ -1,0 +1,43 @@
+{% assign display_date = page.last_updated | default: page.date %}
+{% assign show_categories = page.show_categories %}
+{% if show_categories == nil %}{% assign show_categories = true %}{% endif %}
+
+<header class="post-header">
+  <div class="post-header-content">
+    <div class="post-meta-top">
+      {% if display_date %}
+        <div class="wp-block-post-date">
+          <time datetime="{{ display_date | date_to_xmlschema }}">
+            {% if site.lang == 'de' %}
+              {% assign months_de = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," %}
+              {% assign m_idx = display_date | date: "%-m" | minus: 1 %}
+              {{ display_date | date: "%-d." }} {{ months_de[m_idx] }} {{ display_date | date: "%Y" }}
+            {% else %}
+              {{ display_date | date: "%-d. %B %Y" }}
+            {% endif %}
+          </time>
+        </div>
+      {% endif %}
+
+      {% if show_categories and page.categories and page.categories.size > 0 %}
+        <ul class="post-categories">
+          {% for cat in page.categories %}
+            <li>
+              <a href="{{ '/category/' | append: cat | slugify | append: '/' | relative_url }}" rel="category tag">{{ cat }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+    <h1 class="wp-block-post-title">{{ page.title }}</h1>
+  </div>
+
+  {% if page.image %}
+    <figure class="wp-block-post-featured-image alignfull wp-block-image is-style-large">
+      <img src="{{ page.image | relative_url }}"
+           alt="{{ page.image_alt | default: page.title | escape }}"
+           class="wp-post-image">
+    </figure>
+  {% endif %}
+</header>

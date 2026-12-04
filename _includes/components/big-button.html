@@ -1,0 +1,54 @@
+{% assign items = include.items %}
+{% if items and items.size > 0 %}
+  {% assign teaser_size = include.size | default: 'small' %}
+  {% unless teaser_size == 'small' or teaser_size == 'large' %}
+    {% assign teaser_size = 'small' %}
+  {% endunless %}
+
+  {% assign variant = include.variant | default: 'filled' %}
+  {% unless variant == 'filled' or variant == 'outline' %}
+    {% assign variant = 'filled' %}
+  {% endunless %}
+
+  {% assign is_dark_style = include.dark | default: false %}
+  {% assign force_fau_colors = include.force_fau_colors | default: false %}
+  {% assign website_type = site.fau_theme.website_type | default: 'chair' %}
+  {% assign faculty_type = site.fau_theme.faculty | default: 'tf' %}
+
+  <div class="fau-big-button-teaser-group fau-big-button-teaser-group--{{ teaser_size }} fau-big-button-teaser-group--{{ variant }} fau-big-button-teaser-group--faculty-showcase {% if is_dark_style %}fau-big-button-teaser-group--dark{% else %}fau-big-button-teaser-group--light{% endif %}">
+    <div class="fau-big-button-teaser-group__buttons">
+      {% for item in items %}
+        {% assign item_title = item.title | default: '' %}
+        {% assign item_excerpt = item.excerpt | default: item.description | default: '' | strip_html | strip %}
+        {% assign item_url = item.url | default: item.link | default: '' %}
+
+        {% assign effective_faculty_color = '' %}
+        {% if force_fau_colors %}
+          {% assign effective_faculty_color = '' %}
+        {% elsif website_type == 'fau' %}
+          {% if item.faculty_color and item.faculty_color != '' and item.faculty_color != 'default' %}
+            {% assign effective_faculty_color = item.faculty_color %}
+          {% endif %}
+        {% elsif website_type == 'faculty' or website_type == 'chair' %}
+          {% assign effective_faculty_color = faculty_type %}
+        {% endif %}
+
+        {% if item_title != '' and item_url != '' %}
+          <a href="{{ item_url | relative_url }}"
+             class="fau-big-button-teaser-group__button{% if effective_faculty_color != '' %} fau-big-button-teaser-group__button--{{ effective_faculty_color }}{% endif %}"
+             role="button">
+            <p class="big-button-title">
+              {{ item_title }}
+            </p>
+            {% if item_excerpt != '' %}
+              <p>
+                {{ item_excerpt | truncate: 80, '…' }}
+              </p>
+            {% endif %}
+            <span class="arrow-link" aria-hidden="true"></span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

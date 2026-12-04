@@ -1,0 +1,62 @@
+{% assign filtered_posts = site.posts %}
+
+{% if include.category and include.category != '' %}
+  {% assign filtered_posts = filtered_posts | where_exp: "post", "post.categories contains include.category" %}
+{% endif %}
+
+{% if include.tag and include.tag != '' %}
+  {% assign filtered_posts = filtered_posts | where_exp: "post", "post.tags contains include.tag" %}
+{% endif %}
+
+{% if include.author and include.author != '' %}
+  {% assign filtered_posts = filtered_posts | where: "author", include.author %}
+{% endif %}
+
+{% assign post_count = filtered_posts.size %}
+
+{% if post_count > 0 %}
+  <div class="archive-info">
+    <div class="archive-meta-row">
+      <div class="pagination-info">
+        <span class="pagination-number">{{ post_count }}</span>
+        {% if site.lang == 'de' %}insgesamt{% else %}total{% endif %}
+      </div>
+
+      <div class="archive-sorting">
+        <form method="get" class="sorting-form" onsubmit="return false;">
+          <label for="archive-sort">
+            {% if site.lang == 'de' %}Sortieren nach{% else %}Sort by{% endif %}
+          </label>
+          <div class="select-wrapper">
+            <select id="archive-sort" data-archive-sort>
+              <option value="date-DESC" selected>
+                {% if site.lang == 'de' %}Datum - neueste zuerst{% else %}Date - newest first{% endif %}
+              </option>
+              <option value="date-ASC">
+                {% if site.lang == 'de' %}Datum - älteste zuerst{% else %}Date - oldest first{% endif %}
+              </option>
+              <option value="title-ASC">
+                {% if site.lang == 'de' %}Titel - aufsteigend{% else %}Title - ascending{% endif %}
+              </option>
+              <option value="title-DESC">
+                {% if site.lang == 'de' %}Titel - absteigend{% else %}Title - descending{% endif %}
+              </option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% assign grid_variant = include.variant | default: 'post' %}
+
+<section class="content-grid wp-block-post-content" aria-label="{% if site.lang == 'de' %}Beitragsliste{% else %}Posts listing{% endif %}">
+  {% include components/teaser-grid.html
+     items=filtered_posts
+     variant=grid_variant
+     display_style="teaser-grid"
+     layout="3m"
+     heading_level="h2"
+  %}
+</section>

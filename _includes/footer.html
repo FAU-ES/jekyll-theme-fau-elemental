@@ -1,0 +1,79 @@
+  <footer id="colophon" class="site-footer">
+    {% include components/footer-instance.html %}
+  </footer>
+</div><!-- #page -->
+
+<!-- Global theme configuration expected by FAU-Elemental JS (replaces wp_localize_script) -->
+<script>
+  window.fauElemental = {
+    themeUrl: "{{ '' | relative_url }}",
+    websiteType: "{{ site.fau_theme.website_type | default: 'chair' }}",
+    facultyType: "{{ site.fau_theme.faculty | default: 'tf' }}",
+    nonce: "",
+    ajaxUrl: "",
+    searchDebounceDelay: {{ site.fau_theme.search_debounce_delay | default: 300 }},
+    fallbackImageUrl: "{{ site.fau_theme.fallback_image | default: '/assets/images/fallback.jpg' | relative_url }}",
+    locale: "{{ site.lang | default: 'de_DE' }}"
+  };
+
+  window.fauElementalMenuModal = {
+    strings: {
+      {% if site.lang == "de" %}
+        overview: "Übersicht:",
+        menuOpened: "Menü geöffnet",
+        menuClosed: "Menü geschlossen",
+        navigatedTo: "Navigiert zu",
+        submenu: "Untermenü",
+        submenuCollapsed: "Untermenü eingeklappt",
+        submenuExpanded: "Untermenü ausgeklappt",
+        navigatedBack: "Zurück navigiert",
+        movedToLastMenuItem: "Zum letzten Menüpunkt gewechselt",
+        movedToCloseButton: "Zur Schließen-Schaltfläche gewechselt",
+        menuBreadcrumbs: "Menü-Pfad",
+        goTo: "Gehe zu"
+      {% else %}
+        overview: "Overview:",
+        menuOpened: "Menu opened",
+        menuClosed: "Menu closed",
+        navigatedTo: "Navigated to",
+        submenu: "submenu",
+        submenuCollapsed: "submenu collapsed",
+        submenuExpanded: "submenu expanded",
+        navigatedBack: "Navigated back",
+        movedToLastMenuItem: "Moved to last menu item",
+        movedToCloseButton: "Moved to close button",
+        menuBreadcrumbs: "Menu breadcrumbs",
+        goTo: "Go to"
+      {% endif %}
+    }
+  };
+  window.fauTeaserGrid = {
+    ajaxUrl: "",
+    nonce: "",
+    strings: {
+      errorLoadingPosts: "Error loading posts",
+      loadingError: "Loading error"
+    }
+  };
+
+
+
+</script>
+
+<!-- jQuery dependency required by build/js/menu-modal.js -->
+<script src="https://jquery.com" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+
+<!-- Core FAU-Elemental Frontend Scripts -->
+<script src="{{ '/build/js/menu-modal.js' | relative_url }}" defer></script>
+<script src="{{ '/build/js/social-media-icons.js' | relative_url }}" defer></script>
+
+{% if page.layout == 'archive' %}
+  <script src="{{ '/build/js/templates-archive.js' | relative_url }}" defer></script>
+{% endif %}
+
+<!-- Auto-load all compiled block view.js scripts from build/blocks/*/view.js -->
+{% for file in site.static_files %}
+  {% if file.path contains '/build/blocks/' and file.name == 'view.js' %}
+    <script src="{{ file.path | relative_url }}" defer></script>
+  {% endif %}
+{% endfor %}

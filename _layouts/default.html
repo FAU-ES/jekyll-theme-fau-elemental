@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'de' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="profile" href="https://gmpg.org">
+  {% include head.html %}
+</head>
+
+<body class="fau-theme website-type-{{ site.fau_theme.website_type | default: 'chair' }} faculty-{{ site.fau_theme.faculty | default: 'tf' }} {{ site.fau_theme.nav_body_classes }} {{ page.body_class }}">
+
+  {% include header.html %}
+
+  {{ content }}
+
+  {% include footer.html %}
+
+</body>
+</html>

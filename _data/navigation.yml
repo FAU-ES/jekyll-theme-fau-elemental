@@ -1,0 +1,71 @@
+footer_important_links:
+  - title: "University Library"
+    url: "https://fau.de"
+  - title: "Campo Portal"
+    url: "https://fau.de"
+  - title: "StudOn"
+    url: "https://fau.de"
+
+footer_menu:
+  - title: "Imprint"
+    url: "/imprint/"
+  - title: "Privacy"
+    url: "/privacy/"
+  - title: "Accessibility"
+    url: "/accessibility/"
+  - title: "Contact"
+    url: "/contact/"
+
+footer_target_groups:
+  - title: "Prospective Students"
+    description: "Degree programs, application, enrollment, and campus life"
+    link: "https://fau.eu"
+  - title: "Researchers"
+    description: "Research focus areas, funding, and academic careers"
+    link: "https://fau.eu"
+  - title: "Business & Partners"
+    description: "Knowledge transfer, innovation, and collaboration"
+    link: "https://fau.eu"
+  - title: "Press & Public"
+    description: "News, events, experts, and university profile"
+    link: "https://fau.eu"
+
+# Quick top-level links displayed directly in the header bar
+header_direct_links:
+  - title: "Research"
+    url: "/research/"
+  - title: "Teaching"
+    url: "/teaching/"
+  - title: "Team"
+    url: "/team/"
+
+# Full website navigation (triggers the "Menu" button & menu-website-modal)
+main_menu:
+  - title: "Research"
+    url: "/research/"
+    children:
+      - title: "Projects"
+        url: "/research/projects/"
+      - title: "Publications"
+        url: "/research/publications/"
+  - title: "Teaching"
+    url: "/teaching/"
+  - title: "Team"
+    url: "/team/"
+
+social_links:
+  - name: "LinkedIn"
+    platform: "linkedin"
+    url: "https://linkedin.com"
+  - name: "Bluesky"
+    platform: "bluesky"
+    url: "https://bsky.app"
+  - name: "Instagram"
+    platform: "instagram"
+    url: "https://instagram.com"
+  - name: "YouTube"
+    platform: "youtube"
+    url: "https://youtube.com"
+  - name: "GitHub"
+    platform: "github"
+    url: "https://github.com"

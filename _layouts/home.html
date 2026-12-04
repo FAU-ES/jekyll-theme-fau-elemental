@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{% assign show_posts = page.show_posts | default: site.fau_theme.show_posts_on_front | default: false %}
+
+{% if show_posts %}
+  <main id="main" class="wp-block-group blog-homepage archive-page">
+    <header class="blog-header is-layout-flow">
+      <h1 class="blog-title">
+        {{ page.title | default: site.fau_theme.blog_homepage_title | default: site.title }}
+      </h1>
+      {% assign tagline = page.tagline | default: site.description %}
+      {% if tagline and tagline != "" %}
+        <p class="blog-tagline">{{ tagline }}</p>
+      {% endif %}
+    </header>
+
+    {% if content and content != "" %}
+      <div class="is-layout-flow">
+        {{ content }}
+      </div>
+    {% endif %}
+
+    {% include components/archive-grid.html variant="post" %}
+  </main>
+{% else %}
+  <main id="main" class="site-main">
+    <article id="post-{{ page.id | slugify | default: 'front-page' }}" class="page type-page status-publish hentry">
+      <div class="is-layout-flow wp-block-post-content">
+        {{ content }}
+      </div>
+    </article>
+  </main>
+{% endif %}

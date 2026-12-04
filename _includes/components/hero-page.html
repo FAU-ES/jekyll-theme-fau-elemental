@@ -1,0 +1,15 @@
+{% unless page.hide_hero %}
+  <section class="hero-page" aria-labelledby="pagetitle">
+    {% if page.image %}
+      <div class="faue-featured-image">
+        <img src="{{ page.image | relative_url }}"
+             alt="{{ page.image_alt | default: page.title | escape }}"
+             sizes="(max-width: 393px) 100vw, (max-width: 1199px) 90vw, 1320px">
+      </div>
+    {% endif %}
+
+    <div>
+      <h1 id="pagetitle" class="wp-block-post-title">{{ page.title }}</h1>
+    </div>
+  </section>
+{% endunless %}

@@ -1,0 +1,78 @@
+{% assign items = include.items | default: site.posts %}
+{% assign variant = include.variant | default: 'post' %}
+{% assign display_style = include.display_style | default: 'teaser-grid' %}
+{% assign teaser_layout = include.layout | default: '3m' %}
+{% assign heading_level = include.heading_level | default: 'h4' %}
+{% assign limit = include.limit | default: 0 %}
+{% assign is_dark = include.dark | default: false %}
+{% assign grid_id = include.id | default: 'fau-teaser-grid-main' %}
+
+{% if limit > 0 %}
+  {% assign items = items | slice: 0, limit %}
+{% endif %}
+
+{% capture layout_classes %}
+  {% if display_style == 'teaser-grid' %}
+    {% if teaser_layout == '2s-left' or teaser_layout == '2s-right' %}
+      layout-2s layout-{{ teaser_layout }}
+    {% else %}
+      layout-{{ teaser_layout }}
+    {% endif %}
+  {% elsif display_style == 'mini-list' %}
+    style-mini-list
+  {% endif %}
+{% endcapture %}
+
+<section id="{{ grid_id }}"
+         class="wp-block-fau-elemental-fau-teaser-grid fau-list-item"
+         role="region"
+         aria-label="{% if site.lang == 'de' %}Inhaltsraster{% else %}Content grid{% endif %}"
+         data-grid-id="{{ grid_id }}"
+         data-variant="{{ variant }}"
+         data-display-style="{{ display_style }}"
+         data-teaser-layout="{{ teaser_layout }}"
+         data-heading-level="{{ heading_level }}">
+
+  <ul class="fau-teaser-grid {{ display_style }} {{ layout_classes | strip }}"
+      aria-label="{% if site.lang == 'de' %}Inhaltselemente{% else %}Content items{% endif %}"
+      data-variant="{{ variant }}">
+
+    {% if items and items.size > 0 %}
+      {% for item in items %}
+        {% assign idx0 = forloop.index0 %}
+        {% assign group_number = idx0 | divided_by: 3 %}
+        {% assign pos_in_group = idx0 | modulo: 3 | plus: 1 %}
+        {% assign item_uid = grid_id | append: '-' | append: forloop.index %}
+
+        {% if teaser_layout == 'l2s' or teaser_layout == '2sl' %}
+          {% assign li_class = 'teaser-group-item' %}
+          {% if teaser_layout == '2sl' %}
+            {% if pos_in_group == 1 %}
+              {% assign li_class = li_class | append: ' teaser-group-item-2' %}
+            {% elsif pos_in_group == 2 %}
+              {% assign li_class = li_class | append: ' teaser-group-item-3' %}
+            {% else %}
+              {% assign li_class = li_class | append: ' teaser-group-item-1' %}
+            {% endif %}
+          {% else %}
+            {% assign li_class = li_class | append: ' teaser-group-item-' | append: pos_in_group %}
+          {% endif %}
+          {% assign li_class = li_class | append: ' teaser-group-' | append: group_number %}
+
+          <li class="{{ li_class }}" data-group="{{ group_number }}" data-position="{{ pos_in_group }}">
+            {% include components/teaser-item.html item=item variant=variant heading_level=heading_level dark=is_dark item_id=item_uid %}
+          </li>
+        {% else %}
+          <li>
+            {% include components/teaser-item.html item=item variant=variant heading_level=heading_level dark=is_dark item_id=item_uid %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <li class="no-posts">
+        <p>{% if site.lang == 'de' %}Keine Einträge gefunden.{% else %}No items found.{% endif %}</p>
+      </li>
+    {% endif %}
+
+  </ul>
+</section>

@@ -1,0 +1,88 @@
+{% assign website_type = site.fau_theme.website_type | default: 'chair' %}
+{% assign faculty = site.fau_theme.faculty | default: '' %}
+
+{% comment %} Handle invalid faculty selection for faculty or chair website type {% endcomment %}
+{% if faculty == '' and (website_type == 'faculty' or website_type == 'chair') %}
+  {% assign website_type = 'other' %}
+{% endif %}
+
+{% comment %} Determine logo SVG path (blue logo for faculty/chair, white logo otherwise) {% endcomment %}
+{% if website_type == 'faculty' or website_type == 'chair' %}
+  {% assign logo_path = '/assets/static/images/logo.svg' %}
+{% elsif website_type == 'fau' and page.layout == 'home' and site.fau_theme.fau_logo_color == 'blue' %}
+  {% assign logo_path = '/assets/static/images/logo.svg' %}
+{% else %}
+  {% assign logo_path = '/assets/static/images/Logo-white.svg' %}
+{% endif %}
+
+{% assign faulogo = true %}
+{% assign visible_toptitle = 'Friedrich-Alexander-Universität' %}
+{% assign visible_toptitle_secondline = 'Erlangen-Nürnberg' %}
+{% assign visible_shortcut = site.fau_theme.website_shorttitle | default: '' %}
+{% assign visible_title = site.title %}
+
+{% case website_type %}
+  {% when 'fau' %}
+    {% assign visible_shortcut = '' %}
+    {% assign visible_title = '' %}
+  {% when 'cooperation-external' or 'cooperation' %}
+    {% assign visible_toptitle = '' %}
+    {% assign visible_toptitle_secondline = '' %}
+    {% assign visible_shortcut = '' %}
+    {% assign visible_title = '' %}
+    {% assign faulogo = false %}
+  {% else %}
+    {% assign visible_toptitle_secondline = '' %}
+{% endcase %}
+
+{% assign is_cooperation = false %}
+{% if website_type == 'cooperation' or website_type == 'cooperation-external' %}
+  {% assign is_cooperation = true %}
+{% endif %}
+
+{% assign should_show_link = true %}
+{% if page.layout == 'home' and page.has_hero_block %}
+  {% assign should_show_link = false %}
+{% endif %}
+
+<div itemscope itemtype="https://schema.org">
+  {% if should_show_link %}
+    <a itemprop="url" rel="home" class="generated" href="{{ '/' | relative_url }}">
+  {% endif %}
+
+  <span class="textlogo">
+    {% if is_cooperation and site.fau_theme.custom_logo %}
+      <span class="baselogo">
+        <img src="{{ site.fau_theme.custom_logo | relative_url }}" alt="{{ site.title }}" class="custom-logo">
+      </span>
+    {% elsif faulogo %}
+      <span class="baselogo">
+        <img src="{{ logo_path | relative_url }}" alt="{{ site.title }}" class="faubaselogo" width="150" height="58">
+      </span>
+    {% endif %}
+
+    {% if is_cooperation == false and should_show_link %}
+      <span class="text">
+        {% if visible_toptitle != '' %}
+          <span class="fau-title"{% if visible_title != '' %} aria-hidden="true"{% else %} id="website-title"{% endif %}>{{ visible_toptitle }}</span>
+          {% if visible_toptitle_secondline != '' %}
+            <span class="fau-title-place"{% if visible_title != '' %} aria-hidden="true"{% endif %}>{{ visible_toptitle_secondline }}</span>
+          {% endif %}
+        {% endif %}
+
+        {% if visible_title != '' %}
+          <span id="website-title" class="visible-title{% if faculty != '' %} {{ faculty }}{% endif %}" itemprop="name">{{ visible_title }}</span>
+          {% if visible_shortcut != '' %}
+            <span class="separator">|</span> <span class="website-shortcut{% if faculty != '' %} {{ faculty }}{% endif %}">{{ visible_shortcut }}</span>
+          {% endif %}
+        {% elsif visible_shortcut != '' %}
+          <span id="website-title" class="visible-title{% if faculty != '' %} {{ faculty }}{% endif %}" itemprop="name">{{ visible_shortcut }}</span>
+        {% endif %}
+      </span>
+    {% endif %}
+  </span>
+
+  {% if should_show_link %}
+    </a>
+  {% endif %}
+</div>

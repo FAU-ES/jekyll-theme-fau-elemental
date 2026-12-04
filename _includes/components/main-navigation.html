@@ -1,0 +1,44 @@
+{% assign has_website_menu = false %}
+{% if site.data.navigation.main_menu and site.data.navigation.main_menu.size > 0 %}
+  {% assign has_website_menu = true %}
+{% endif %}
+
+<nav class="main-navigation__nav {{ site.fau_theme.header_nav_classes }} {{ page.header_nav_classes }}">
+  <div class="main-navigation__container">
+    <div class="main-navigation__logo">
+      {% include components/logo-display.html %}
+    </div>
+
+    {% if site.data.navigation.header_direct_links and site.data.navigation.header_direct_links.size > 0 %}
+      <div class="main-navigation__direct-links">
+        <ul id="main-direct-links" class="main-navigation__direct-menu">
+          {% for item in site.data.navigation.header_direct_links %}
+            <li class="menu-item {% if page.url == item.url %}current-menu-item{% endif %}">
+              <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if has_website_menu %}
+      <div class="main-navigation__menu-container">
+        <button type="button"
+          class="main-navigation__toggle menu-modal__open-btn"
+          aria-expanded="false"
+          aria-controls="menu-website-modal"
+          data-modal-target="menu-website-modal"
+          aria-label="{% if site.lang == 'de' %}Menü öffnen{% else %}Open menu{% endif %}">
+          <span class="main-navigation__toggle-text">
+            {% if site.lang == "de" %}Menü{% else %}Menu{% endif %}
+          </span>
+          <span class="main-navigation__toggle-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</nav>

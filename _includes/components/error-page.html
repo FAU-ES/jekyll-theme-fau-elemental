@@ -1,0 +1,22 @@
+{% assign error_type = include.error_type | default: '404' %}
+{% assign error_title = include.error_title | default: 'Error: Page not found' %}
+{% assign error_message = include.error_message | default: '' %}
+{% assign search_heading = include.search_heading | default: '' %}
+
+<main id="main" class="wp-block-group alignwide error-page">
+  <div class="error-{{ error_type }}">
+    <h1>{{ error_title }}</h1>
+    {% if error_message != '' %}
+      <p>{{ error_message }}</p>
+    {% endif %}
+
+    {% include components/global-search.html heading=search_heading width="content-size" %}
+  </div>
+
+  {% if site.data.navigation.error_page_menu and site.data.navigation.error_page_menu.size > 0 %}
+    <h2 class="wp-block-fau-elemental-fau-meta-headline" id="headline-error-offers">
+      {% if site.lang == 'de' %}Weitere Angebote{% else %}Other offers{% endif %}
+    </h2>
+    {% include components/portal-menu.html items=site.data.navigation.error_page_menu show_subs=true %}
+  {% endif %}
+</main>

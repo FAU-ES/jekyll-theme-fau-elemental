@@ -1,0 +1,10 @@
+<title>{% if page.title %}{{ page.title }} – {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+{% if page.description or site.description %}
+  <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 }}">
+{% endif %}
+
+<!-- Compiled FAU-Elemental Theme Stylesheet (bundles all components & patterns) -->
+<link rel="stylesheet" id="faue-theme-css" href="{{ '/build/css/theme.css' | relative_url }}" media="all">
+
+<!-- Favicon -->
+<link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="any">

@@ -1,0 +1,30 @@
+{% assign show_meta = page.show_post_meta %}
+{% if show_meta == nil %}
+  {% assign show_meta = site.fau_theme.show_post_meta | default: true %}
+{% endif %}
+
+{% if show_meta %}
+  {% assign dark_theme = page.post_meta_dark_theme | default: site.fau_theme.post_meta_dark_theme | default: false %}
+  {% assign meta_date = page.last_updated | default: page.last_modified_at | default: page.date %}
+
+  {% if meta_date %}
+    <div class="post-meta{% if dark_theme %} is-style-dark{% endif %}">
+      <div class="post-meta-wrapper">
+        <div class="post-meta-inner">
+          <div class="post-last-update">
+            <span class="date-label">
+              {% if site.lang == 'de' %}Letzte Aktualisierung:{% else %}Last update:{% endif %}
+            </span>
+            <time datetime="{{ meta_date | date_to_xmlschema }}" class="post-date">
+              {% if site.lang == 'de' %}
+                {{ meta_date | date: "%d.%m.%Y - %H:%M" }}
+              {% else %}
+                {{ meta_date | date: "%B %-d, %Y - %H:%M" }}
+              {% endif %}
+            </time>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}

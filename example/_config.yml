@@ -1,0 +1,56 @@
+title: "Chair of Distributed Systems"
+description: "Department of Computer Science · Faculty of Engineering"
+lang: "en"
+baseurl: ""
+url: "http://localhost:4000"
+
+theme: jekyll-theme-fau-elemental
+
+fau_theme:
+  website_type: "chair"         # "chair", "faculty", "fau", "other", or "cooperation"
+  faculty: "tf"                 # "phil", "rw", "med", "nat", "tf"
+  website_shorttitle: "CDS"
+  search_enabled: true
+  search_action: "/search/"
+  fallback_image: "/assets/images/logo.svg"
+  print_logo: "/assets/images/logo-print.svg"
+
+  # Instance Footer Settings
+  instance_title: "Chair of Distributed Systems"
+  instance_description: "Department of Computer Science, Faculty of Engineering at FAU Erlangen-Nürnberg"
+  display_footer_address: true
+  instance_university_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  instance_faculty_name: ""
+  contact_address_name: "Chair of Distributed Systems"
+  contact_address_name2: "Department of Computer Science"
+  instance_street: "Martensstr. 3"
+  instance_city: "91058 Erlangen"
+  instance_country: "Germany"
+  instance_phone: "+49 9131 85-27000"
+  instance_email: "info@cds.example.fau.de"
+  instance_directions_link: "/components/#contact"
+  important_links_heading: "Important Links"
+
+  # Expandable FAU Bottom Bar
+  hide_fau_info_section: false
+  footer_logo: "/assets/images/Logo-white.svg"
+  footer_logo_tagline: |
+    Friedrich-Alexander-Universität
+    Erlangen-Nürnberg
+  fau_info_toggle_text: "About FAU"
+  fau_info_toggle_text_expanded: "Close"
+  fau_claim_title: "FAU - Knowledge in Motion"
+  fau_claim_description: "FAU is Germany's most innovative university, ranking second in Europe. With 40,000 students, we are one of the largest universities in Germany with outstanding teaching and excellent research."
+  hide_copyright_on_single: false
+
+  language_switcher:
+    - code: "de"
+      label: "Deutsch"
+      url: "/de/"
+    - code: "en"
+      label: "English"
+      url: "/"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock

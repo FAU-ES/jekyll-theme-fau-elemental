@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign error_type = page.error_type | default: '404' %}
+
+{% if site.lang == 'de' %}
+  {% assign default_title = 'Fehler: Seite nicht gefunden' %}
+  {% assign default_message = 'Die von Ihnen aufgerufene Seite existiert nicht oder ihre Adresse hat sich aufgrund von Änderungen in der Seitenstruktur geändert.' %}
+  {% assign default_search_heading = 'Vielleicht hilft Ihnen die Suche weiter.' %}
+{% else %}
+  {% assign default_title = 'Error: Page not found' %}
+  {% assign default_message = 'The page you are trying to access does not exist or its address has changed due to changes in the page structure.' %}
+  {% assign default_search_heading = 'Perhaps the search will help you further.' %}
+{% endif %}
+
+{% assign final_title = page.error_title | default: default_title %}
+{% assign final_message = page.error_message | default: default_message %}
+{% assign final_search_heading = page.search_heading | default: default_search_heading %}
+
+{% include components/error-page.html
+   error_type=error_type
+   error_title=final_title
+   error_message=final_message
+   search_heading=final_search_heading
+%}

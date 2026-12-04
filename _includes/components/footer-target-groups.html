@@ -1,0 +1,5 @@
+{% assign groups = include.groups | default: site.data.navigation.footer_target_groups %}
+{% assign variant = include.style | default: 'outline' %}
+{% assign size = include.size | default: 'small' %}
+
+{% include components/big-button.html items=groups variant=variant size=size force_fau_colors=true %}

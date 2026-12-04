@@ -1,0 +1,18 @@
+<div class="wp-block-fau-elemental-fau-global-search fau-global-search-block{% if include.width %} is-{{ include.width }}{% endif %}">
+  {% if include.heading and include.heading != '' %}
+    <h2 class="fau-global-search__heading">{{ include.heading }}</h2>
+  {% endif %}
+  <form role="search" method="get" class="fau-global-search" action="{{ site.fau_theme.search_action | default: '/search/' | relative_url }}">
+    <label for="fau-search-{{ include.id | default: 'main' }}" class="screen-reader-text">
+      {% if site.lang == 'de' %}Suchbegriff{% else %}Search for:{% endif %}
+    </label>
+    <input type="search"
+           id="fau-search-{{ include.id | default: 'main' }}"
+           name="q"
+           placeholder="{% if site.lang == 'de' %}Suchbegriff eingeben...{% else %}Enter search term...{% endif %}"
+           required>
+    <button type="submit">
+      {% if site.lang == 'de' %}Suchen{% else %}Search{% endif %}
+    </button>
+  </form>
+</div>

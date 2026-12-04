@@ -1,0 +1,78 @@
+{% if include.items and include.items.size > 0 %}
+  {% assign testimonials = include.items %}
+{% elsif include.quote or include.content %}
+  {% assign single_quote = include.quote | default: include.content %}
+  {% assign single_citation = include.citation | default: include.author | default: '' %}
+  {% assign single_image = include.image | default: '' %}
+  {% assign single_alt = include.image_alt | default: single_citation %}
+{% endif %}
+
+{% if testimonials and testimonials.size == 1 %}
+  {% assign item = testimonials[0] %}
+  <div class="fau-testimonial-item">
+    <div class="testimonial-content">
+      {% if item.image and item.image != '' %}
+        <figure class="testimonial-image">
+          <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.citation | escape }}" loading="lazy" />
+        </figure>
+      {% endif %}
+      <div class="testimonial-text">
+        <blockquote>{{ item.content | default: item.quote }}</blockquote>
+        {% if item.citation and item.citation != '' %}
+          <cite>{{ item.citation }}</cite>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+{% elsif testimonials and testimonials.size > 1 %}
+  <div class="wp-block-fau-elemental-fau-testimonial testimonial-carousel">
+    <div class="carousel-container">
+      {% for item in testimonials %}
+        <div class="testimonial-slide">
+          <div class="fau-testimonial-item">
+            <div class="testimonial-content">
+              {% if item.image and item.image != '' %}
+                <figure class="testimonial-image">
+                  <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.citation | escape }}" loading="lazy" />
+                </figure>
+              {% endif %}
+              <div class="testimonial-text">
+                <blockquote>{{ item.content | default: item.quote }}</blockquote>
+                {% if item.citation and item.citation != '' %}
+                  <cite>{{ item.citation }}</cite>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="carousel-controls">
+      <button type="button" class="carousel-prev" aria-label="{% if site.lang == 'de' %}Vorherige Folie{% else %}Previous slide{% endif %}">
+        ❮
+      </button>
+      <div class="carousel-dots"></div>
+      <button type="button" class="carousel-next" aria-label="{% if site.lang == 'de' %}Nächste Folie{% else %}Next slide{% endif %}">
+        ❯
+      </button>
+    </div>
+  </div>
+
+{% elsif single_quote and single_quote != '' %}
+  <div class="fau-testimonial-item">
+    <div class="testimonial-content">
+      {% if single_image != '' %}
+        <figure class="testimonial-image">
+          <img src="{{ single_image | relative_url }}" alt="{{ single_alt | escape }}" loading="lazy" />
+        </figure>
+      {% endif %}
+      <div class="testimonial-text">
+        <blockquote>{{ single_quote }}</blockquote>
+        {% if single_citation != '' %}
+          <cite>{{ single_citation }}</cite>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

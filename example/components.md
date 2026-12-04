@@ -1,0 +1,65 @@
+---
+layout: page
+title: "FAU-Elemental Component Showcase"
+big_buttons_outline:
+  - title: "Research Publications"
+    excerpt: "Peer-reviewed conference and journal papers."
+    url: "/research/"
+  - title: "Open Theses"
+    excerpt: "Bachelor's and Master's thesis topics available now."
+    url: "/research/"
+testimonials:
+  - content: "The modular FAU-Elemental design system brings a clean, unified identity across all chairs and institutes."
+    citation: "Prof. Dr. Erika Mustermann, Chair Head"
+    image: "/assets/images/logo.svg"
+  - content: "Working on distributed consensus projects at Südgelände gives students hands-on cluster experience."
+    citation: "Max Example, M.Sc. Student"
+    image: "/assets/images/logo.svg"
+partners:
+  - image: "/assets/images/logo.svg"
+    alt: "FAU Erlangen-Nürnberg"
+    url: "https://fau.de"
+  - image: "/assets/images/logo-print.svg"
+    alt: "FAU Print Mark"
+    url: "https://fau.de"
+image_credits:
+  - text: "FAU Corporate Design Assets"
+    url: "https://fau.de"
+---
+
+This page demonstrates every converted **FAU-Elemental** component inside a standard `layout: page` template.
+
+{% include components/meta-headline.html text="1. Big Teaser (Dark Variant)" level="h2" %}
+{% include components/big-teaser.html
+   headline="Big Teaser Component"
+   text="Supports h2–h6 headlines, automatic character clamping, tertiary FAU buttons, and dark/light styling."
+   link_text="Learn more"
+   link_url="/research/"
+   image="/assets/images/logo.svg"
+   dark=true
+%}
+
+{% include components/meta-headline.html text="2. Big Buttons (Outline & Small)" level="h2" %}
+{% include components/big-button.html items=page.big_buttons_outline size="small" variant="outline" %}
+
+{% include components/meta-headline.html text="3. Featured Event Teaser" level="h2" %}
+{% include components/featured-event-teaser.html
+   title="Annual Systems Engineering Workshop"
+   description="Full-day technical workshop hosted at Martensstr. 3, Erlangen."
+   date="2026-12-18"
+   button_text="Register"
+   url="/news/"
+   image="/assets/images/logo.svg"
+%}
+
+{% include components/meta-headline.html text="4. Testimonial Carousel" level="h2" %}
+{% include components/testimonial.html items=page.testimonials %}
+
+{% include components/meta-headline.html text="5. Portal Menu" level="h2" %}
+{% include components/portal-menu.html items=site.data.navigation.main_menu show_subs=true %}
+
+{% include components/meta-headline.html text="6. Logo Grid" level="h2" %}
+{% include components/logo-grid.html logos=page.partners %}
+
+{% include components/meta-headline.html text="7. Global Search Block" level="h2" %}
+{% include components/global-search.html heading="Search this site" width="content-size" id="showcase" %}

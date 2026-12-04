@@ -1,0 +1,83 @@
+<div class="footer-content footer-content--main {% if site.fau_theme.footer_dark_style %}is-style-dark{% endif %}">
+  <div class="footer-main">
+    <section class="fau-claim" aria-labelledby="claim-title">
+      <p id="claim-title">{{ site.fau_theme.footer_title | default: "FAU - Knowledge in Motion" }}</p>
+      <p>{{ site.fau_theme.footer_description | default: "FAU is Germany's most innovative university, ranking second in Europe. With 40,000 students, we are one of the largest universities in Germany with outstanding teaching and excellent research." }}</p>
+    </section>
+
+    <section class="target-groups">
+      {% include components/footer-target-groups.html groups=site.data.navigation.footer_target_groups style="outline" size="small" %}
+    </section>
+
+    <section class="footer-lists">
+      {% if site.data.navigation.footer_lists_menu %}
+        <nav class="footer-lists-container">
+          <ul class="footer-lists-menu columns-layout">
+            {% for group in site.data.navigation.footer_lists_menu %}
+              <li class="menu-item {% if group.children %}menu-item-has-children{% endif %}">
+                <a href="{{ group.url | relative_url }}">{{ group.title }}</a>
+                {% if group.children %}
+                  <ul class="sub-menu">
+                    {% for item in group.children %}
+                      <li class="menu-item">
+                        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+<section class="footer-bottom">
+  <div class="footer-bottom-wrapper">
+    <div class="footer-bottom-top">
+      <div class="footer-left">
+        <div class="footer-logo-container">
+          <div class="footer-logo">
+            {% assign footer_logo = site.fau_theme.footer_logo | default: '/assets/static/images/Logo-white.svg' %}
+            {% if footer_logo %}
+              <img src="{{ footer_logo | relative_url }}" alt="FAU Logo" loading="lazy" decoding="async">
+            {% endif %}
+          </div>
+          <div class="footer-logo-tagline">
+            {{ site.fau_theme.footer_logo_tagline | default: "Friedrich-Alexander-Universität<br>Erlangen-Nürnberg" | newline_to_br }}
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <nav class="footer-links">
+          {% if site.data.navigation.footer_menu %}
+            <ul class="footer-meta-menu">
+              {% for item in site.data.navigation.footer_menu %}
+                <li class="menu-item">
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bottom">
+      <div class="footer-left">
+        {% unless page.layout == 'post' and site.fau_theme.hide_copyright_on_single %}
+          {% include components/copyright-info.html %}
+        {% endunless %}
+      </div>
+
+      <div class="footer-right">
+        <nav class="footer-social" aria-label="Social Media Links">
+          {% include components/social-media-links.html %}
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>

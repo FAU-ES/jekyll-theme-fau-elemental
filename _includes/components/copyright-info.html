@@ -1,0 +1,24 @@
+{% assign credits = include.credits | default: page.image_credits | default: page.copyright_info %}
+
+{% if credits and credits.size > 0 %}
+  <div class="wp-block-fau-elemental-copyright-info">
+    <span class="copyright-info-label">
+      {% if site.lang == 'de' %}Bildquellen:{% else %}Image sources:{% endif %}
+    </span>
+    <ul class="copyright-info-list">
+      {% for item in credits %}
+        {% if item.text %}
+          <li>
+            {% if item.url and item.url != '' %}
+              <a href="{{ item.url | relative_url }}">{{ item.text }}</a>
+            {% else %}
+              {{ item.text }}
+            {% endif %}
+          </li>
+        {% else %}
+          <li>{{ item }}</li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

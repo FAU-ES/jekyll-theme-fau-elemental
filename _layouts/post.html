@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<main id="main" class="site-main" role="main">
+  <article id="post-{{ page.id | slugify | default: 'post' }}" class="post type-post status-publish format-standard hentry">
+    {% include components/hero-post.html %}
+
+    <div class="wp-block-post-content">
+      {{ content }}
+    </div>
+
+    {% include components/post-meta.html %}
+  </article>
+</main>
