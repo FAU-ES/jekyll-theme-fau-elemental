@@ -6,8 +6,12 @@
   <link rel="profile" href="https://gmpg.org">
   {% include head.html %}
 </head>
+{% assign website_type = site.fau_theme.website_type | default: 'chair' %}
+{% assign faculty = site.fau_theme.faculty | default: 'tf' %}
 
-<body class="fau-theme website-type-{{ site.fau_theme.website_type | default: 'chair' }} faculty-{{ site.fau_theme.faculty | default: 'tf' }} {{ site.fau_theme.nav_body_classes }} {{ page.body_class }}">
+{% capture org_classes %}fau-elemental {% case website_type %}{% when 'fau' %}fauorg-home{% when 'faculty' %}fauorg-fakultaet{% if faculty != '' %} faculty-{{ faculty }}{% endif %}{% when 'chair' %}fauorg-unterorg{% if faculty != '' %} faculty-{{ faculty }}{% endif %}{% when 'cooperation' %}fauorg-kooperation{% when 'cooperation-external' %}fauorg-kooperation-extern{% when 'other' %}fauorg-sonstige{% endcase %}{% endcapture %}
+
+<body class="{{ org_classes | strip }} {% if page.layout == 'home' %}home{% endif %} {% if page.layout == 'home' and page.has_hero_block %}has-hero-block{% endif %} {{ page.body_class }}">
 
   {% include header.html %}
 

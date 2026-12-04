@@ -3,7 +3,12 @@
   {% assign has_website_menu = true %}
 {% endif %}
 
-<nav class="main-navigation__nav {{ site.fau_theme.header_nav_classes }} {{ page.header_nav_classes }}">
+{% assign has_hero = false %}
+{% if page.layout == 'home' and page.has_hero_block %}
+  {% assign has_hero = true %}
+{% endif %}
+
+<nav class="main-navigation {% if has_hero %}main-navigation--hero{% else %}main-navigation--standard{% endif %}">
   <div class="main-navigation__container">
     <div class="main-navigation__logo">
       {% include components/logo-display.html %}

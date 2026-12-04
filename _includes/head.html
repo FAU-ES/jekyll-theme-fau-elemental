@@ -3,8 +3,15 @@
   <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 }}">
 {% endif %}
 
-<!-- Compiled FAU-Elemental Theme Stylesheet (bundles all components & patterns) -->
+<!-- Compiled FAU-Elemental Theme Stylesheet -->
 <link rel="stylesheet" id="faue-theme-css" href="{{ '/assets/build/css/theme.css' | relative_url }}" media="all">
+
+<!-- Auto-load all compiled block stylesheets (assets/build/blocks/*/style-index.css) -->
+{% for file in site.static_files %}
+  {% if file.path contains '/assets/build/blocks/' and file.extname == '.css' %}
+    <link rel="stylesheet" href="{{ file.path | relative_url }}" media="all">
+  {% endif %}
+{% endfor %}
 
 <!-- Favicon -->
 <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="any">

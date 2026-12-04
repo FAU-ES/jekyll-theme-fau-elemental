@@ -50,15 +50,17 @@
 
   {% if site.fau_theme.language_switcher and site.fau_theme.language_switcher.size > 0 %}
     <div class="fau-language-switcher-wrapper">
-      <ul>
-        {% for lang in site.fau_theme.language_switcher %}
-          <li class="{% if site.lang == lang.code %}current-lang{% endif %}">
-            <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}">
-              {{ lang.label }}
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
+      <div class="rrze-multilang">
+        <ul>
+          {% for lang in site.fau_theme.language_switcher %}
+            <li class="{% if site.lang == lang.code %}current-lang{% endif %}">
+              <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}">
+                {{ lang.label }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
   {% endif %}
 </nav>
