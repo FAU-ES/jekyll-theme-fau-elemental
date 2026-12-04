@@ -64,16 +64,16 @@
 <script src="https://jquery.com" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
 
 <!-- Core FAU-Elemental Frontend Scripts -->
-<script src="{{ '/build/js/menu-modal.js' | relative_url }}" defer></script>
-<script src="{{ '/build/js/social-media-icons.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/js/menu-modal.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/js/social-media-icons.js' | relative_url }}" defer></script>
 
 {% if page.layout == 'archive' %}
-  <script src="{{ '/build/js/templates-archive.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/build/js/templates-archive.js' | relative_url }}" defer></script>
 {% endif %}
 
 <!-- Auto-load all compiled block view.js scripts from build/blocks/*/view.js -->
 {% for file in site.static_files %}
-  {% if file.path contains '/build/blocks/' and file.name == 'view.js' %}
+  {% if file.path contains '/assets/build/blocks/' and file.name == 'view.js' %}
     <script src="{{ file.path | relative_url }}" defer></script>
   {% endif %}
 {% endfor %}
