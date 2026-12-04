@@ -8,11 +8,11 @@
 
 {% comment %} Determine logo SVG path (blue logo for faculty/chair, white logo otherwise) {% endcomment %}
 {% if website_type == 'faculty' or website_type == 'chair' %}
-  {% assign logo_path = '/assets/static/images/logo.svg' %}
+  {% assign logo_path = '/assets/images/logo.svg' %}
 {% elsif website_type == 'fau' and page.layout == 'home' and site.fau_theme.fau_logo_color == 'blue' %}
-  {% assign logo_path = '/assets/static/images/logo.svg' %}
+  {% assign logo_path = '/assets/images/logo.svg' %}
 {% else %}
-  {% assign logo_path = '/assets/static/images/Logo-white.svg' %}
+  {% assign logo_path = '/assets/images/Logo-white.svg' %}
 {% endif %}
 
 {% assign faulogo = true %}

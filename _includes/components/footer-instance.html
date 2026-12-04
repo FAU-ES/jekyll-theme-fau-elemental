@@ -128,7 +128,7 @@
       <div class="footer-bottom-row footer-controls">
         <div class="footer-logo-container">
           <div class="footer-logo">
-            {% assign footer_logo = site.fau_theme.footer_logo | default: '/assets/static/images/Logo-white.svg' %}
+            {% assign footer_logo = site.fau_theme.footer_logo | default: '/assets/images/Logo-white.svg' %}
             {% if footer_logo %}
               <img src="{{ footer_logo | relative_url }}" alt="FAU Logo" loading="lazy" decoding="async">
             {% endif %}
