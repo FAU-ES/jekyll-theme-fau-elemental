@@ -3,10 +3,10 @@ subtitle: "Faculty of Engineering"
 url: "https://fau.de"
 baseurl: ""
 
-permalink: /:year/:month/:day/:title/
-future: true
 
 fau_theme:
+  permalink: /:year/:month/:day/:title/
+  future: true
   website_type: "chair"      # "chair", "faculty", "fau", "other", or "cooperation"
   faculty: "tf"              # "phil", "rw", "med", "nat", "tf" (required for blue logo on chair/faculty)
   website_shorttitle: ""     # Optional short acronym (e.g., "CS1")
