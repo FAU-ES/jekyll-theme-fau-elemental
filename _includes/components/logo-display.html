@@ -1,5 +1,5 @@
-{% assign website_type = site.fau_theme.website_type | default: "chair" %}
-{% assign faculty = site.fau_theme.faculty | default: "tf" %}
+{% assign website_type = page.website_type | default: site.fau_theme.website_type | default: "chair" %}
+{% assign faculty = page.faculty | default: site.fau_theme.faculty | default: "tf" %}
 {% assign shorttitle = site.fau_theme.website_shorttitle | default: "" %}
 {% assign site_title = site.title | default: "FAU" %}
 

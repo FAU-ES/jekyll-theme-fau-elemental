@@ -6,8 +6,11 @@
   <link rel="profile" href="https://gmpg.org">
   {% include head.html %}
 </head>
-{% assign website_type = site.fau_theme.website_type | default: 'chair' %}
-{% assign faculty = site.fau_theme.faculty | default: 'tf' %}
+
+{% assign website_type = page.website_type | default: site.fau_theme.website_type | default: 'chair' %}
+{% assign faculty = page.faculty | default: site.fau_theme.faculty | default: 'tf' %}
+
+
 
 {% capture org_classes %}fau-elemental {% case website_type %}{% when 'fau' %}fauorg-home{% when 'faculty' %}fauorg-fakultaet{% if faculty != '' %} faculty-{{ faculty }}{% endif %}{% when 'chair' %}fauorg-unterorg{% if faculty != '' %} faculty-{{ faculty }}{% endif %}{% when 'cooperation' %}fauorg-kooperation{% when 'cooperation-external' %}fauorg-kooperation-extern{% when 'other' %}fauorg-sonstige{% endcase %}{% endcapture %}
 {% assign has_hero = false %}
