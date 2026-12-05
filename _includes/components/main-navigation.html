@@ -4,8 +4,13 @@
 {% endif %}
 
 {% assign has_hero = false %}
-{% if page.hero or page.has_hero_block %}
+{% if page.has_hero_block %}
   {% assign has_hero = true %}
+{% elsif page.hero %}
+  {% assign h_type = page.hero.type | default: 'chair' %}
+  {% if h_type == 'chair' or h_type == 'faculty' or h_type == 'other' or h_type == 'fau' %}
+    {% assign has_hero = true %}
+  {% endif %}
 {% endif %}
 
 
