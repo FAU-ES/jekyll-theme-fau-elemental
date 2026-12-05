@@ -6,10 +6,23 @@
 <!-- Compiled FAU-Elemental Theme Stylesheet -->
 <link rel="stylesheet" id="faue-theme-css" href="{{ '/assets/build/css/theme.css' | relative_url }}" media="all">
 
-<!-- Auto-load all compiled block stylesheets (assets/build/blocks/*/style-index.css) -->
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  .site-header__top {
+    top: 0;
+    left: 0;
+  }
+</style>
+
+<!-- Auto-load compiled frontend LTR block stylesheets only (exclude -rtl.css and editor*.css) -->
 {% for file in site.static_files %}
   {% if file.path contains '/assets/build/blocks/' and file.extname == '.css' %}
-    <link rel="stylesheet" href="{{ file.path | relative_url }}" media="all">
+    {% unless file.name contains '-rtl' or file.name contains 'editor' %}
+      <link rel="stylesheet" href="{{ file.path | relative_url }}" media="all">
+    {% endunless %}
   {% endif %}
 {% endfor %}
 

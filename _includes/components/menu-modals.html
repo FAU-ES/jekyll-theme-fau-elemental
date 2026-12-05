@@ -1,0 +1,157 @@
+{% comment %} 1. SERVICES MODAL (if services_menu exists in _data/navigation.yml) {% endcomment %}
+{% if site.data.navigation.services_menu and site.data.navigation.services_menu.size > 0 %}
+  <div id="services-modal" class="menu-meta-nav__modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="services-modal-title" aria-describedby="services-modal-description">
+    <h2 id="services-modal-title" class="screen-reader-text">Services</h2>
+    <div id="services-modal-description" class="screen-reader-text">
+      {% if site.lang == "de" %}Verwenden Sie die Tab-Taste zur Navigation, Enter zur Auswahl, Escape zum Schließen oder die Schließen-Schaltfläche.{% else %}Use Tab to navigate through menu items, Enter to select, Escape to close, or use the Close button.{% endif %}
+    </div>
+    <div class="menu-modal__announcements screen-reader-text" aria-live="polite" aria-atomic="true"></div>
+    <div class="menu-meta-nav__modal__overlay" aria-hidden="true"></div>
+    <div class="menu-meta-nav__modal__container" role="document">
+      <div class="menu-meta-nav__modal__header">
+        <button type="button" class="menu-meta-nav__modal__back-btn u-hidden" aria-label="{% if site.lang == 'de' %}Zurück zum Hauptmenü{% else %}Back to main menu{% endif %}">
+          <span class="menu-meta-nav__modal__back-icon" aria-hidden="true"></span>
+          <span class="menu-meta-nav__modal__back-text">{% if site.lang == "de" %}Zurück{% else %}Back{% endif %}</span>
+        </button>
+        <button type="button" class="menu-meta-nav__modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
+          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span class="menu-meta-nav__modal__close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu-meta-nav__modal__content" role="navigation" aria-label="Services">
+        <ul class="menu-meta-nav__menu menu-meta-nav__menu--top-header-nav-services">
+          {% include components/menu-modal-tree.html items=site.data.navigation.services_menu prefix="services" allow_submenus=true %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% comment %} 2. STRUCTURE MODAL (if structure_menu exists in _data/navigation.yml) {% endcomment %}
+{% if site.data.navigation.structure_menu and site.data.navigation.structure_menu.size > 0 %}
+  <div id="structure-modal" class="menu-meta-nav__modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="structure-modal-title" aria-describedby="structure-modal-description">
+    <h2 id="structure-modal-title" class="screen-reader-text">{% if site.lang == "de" %}Struktur{% else %}Structure{% endif %}</h2>
+    <div id="structure-modal-description" class="screen-reader-text">
+      {% if site.lang == "de" %}Verwenden Sie die Tab-Taste zur Navigation, Enter zur Auswahl, Escape zum Schließen oder die Schließen-Schaltfläche.{% else %}Use Tab to navigate through menu items, Enter to select, Escape to close, or use the Close button.{% endif %}
+    </div>
+    <div class="menu-modal__announcements screen-reader-text" aria-live="polite" aria-atomic="true"></div>
+    <div class="menu-meta-nav__modal__overlay" aria-hidden="true"></div>
+    <div class="menu-meta-nav__modal__container" role="document">
+      <div class="menu-meta-nav__modal__header">
+        <button type="button" class="menu-meta-nav__modal__back-btn u-hidden" aria-label="{% if site.lang == 'de' %}Zurück zum Hauptmenü{% else %}Back to main menu{% endif %}">
+          <span class="menu-meta-nav__modal__back-icon" aria-hidden="true"></span>
+          <span class="menu-meta-nav__modal__back-text">{% if site.lang == "de" %}Zurück{% else %}Back{% endif %}</span>
+        </button>
+        <button type="button" class="menu-meta-nav__modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
+          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span class="menu-meta-nav__modal__close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu-meta-nav__modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Struktur{% else %}Structure{% endif %}">
+        <ul class="menu-meta-nav__menu menu-meta-nav__menu--hierarchy">
+          {% include components/menu-modal-tree.html items=site.data.navigation.structure_menu prefix="structure" hierarchy=true allow_submenus=true %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% comment %} 3. WEBSITE MENU MODAL (driven by main_menu and optional header_menu_links) {% endcomment %}
+{% if site.data.navigation.main_menu and site.data.navigation.main_menu.size > 0 %}
+  <div id="menu-website-modal" class="menu-website-modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="menu-website-modal-title" aria-describedby="menu-website-modal-description">
+    <h2 id="menu-website-modal-title" class="screen-reader-text">{% if site.lang == "de" %}Website-Menü{% else %}Website Menu{% endif %}</h2>
+    <div id="menu-website-modal-description" class="screen-reader-text">
+      {% if site.lang == "de" %}Verwenden Sie die Tab-Taste zur Navigation, Enter zur Auswahl, Escape zum Schließen oder die Schließen-Schaltfläche.{% else %}Use Tab to navigate through menu items, Enter to select, Escape to close, or use the Close button.{% endif %}
+    </div>
+    <div class="menu-modal__announcements screen-reader-text" aria-live="polite" aria-atomic="true"></div>
+    <div class="menu-website-modal__overlay" aria-hidden="true"></div>
+    <div class="menu-website-modal__container" role="document">
+      <div class="menu-website-modal__header">
+        <button type="button" class="menu-website-modal__back-btn u-hidden" aria-label="{% if site.lang == 'de' %}Zurück zum Hauptmenü{% else %}Back to main menu{% endif %}">
+          <span class="menu-website-modal__back-icon" aria-hidden="true"></span>
+          <span class="menu-website-modal__back-text">{% if site.lang == "de" %}Zurück{% else %}Back{% endif %}</span>
+        </button>
+        <button type="button" class="menu-website-modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
+          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span class="menu-website-modal__close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu-website-modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Website-Menü{% else %}Website Menu{% endif %}">
+        <ul class="menu-website-modal__menu menu-website-modal__menu--header-primary-menu">
+          {% include components/menu-modal-tree.html items=site.data.navigation.main_menu prefix="main" allow_submenus=true %}
+        </ul>
+
+        {% if site.data.navigation.header_menu_links and site.data.navigation.header_menu_links.size > 0 %}
+          <ul class="menu-website-modal__menu menu-website-modal__menu--header-menu-links">
+            {% include components/menu-modal-tree.html items=site.data.navigation.header_menu_links prefix="links" allow_submenus=false %}
+          </ul>
+        {% endif %}
+
+        {% if site.fau_theme.language_switcher and site.fau_theme.language_switcher.size > 0 %}
+          <div class="menu-website-modal__language-switcher fau-language-switcher-wrapper">
+            <div class="widget rrze-multilang-widget">
+              <ul>
+                {% for lang in site.fau_theme.language_switcher %}
+                  <li class="{% if site.lang == lang.code %}current-lang{% endif %}">
+                    <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}">{{ lang.label }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% comment %} 4. SEARCH MODAL {% endcomment %}
+{% if site.fau_theme.search_enabled != false %}
+  <div id="search-modal" class="menu-modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="search-modal-title" aria-describedby="search-modal-description">
+    <h2 id="search-modal-title" class="screen-reader-text">{% if site.lang == "de" %}Suche{% else %}Search{% endif %}</h2>
+    <div id="search-modal-description" class="screen-reader-text">
+      {% if site.lang == "de" %}Verwenden Sie die Tab-Taste zur Navigation, Enter zur Auswahl, Escape zum Schließen oder die Schließen-Schaltfläche.{% else %}Use Tab to navigate through menu items, Enter to select, Escape to close, or use the Close button.{% endif %}
+    </div>
+    <div class="menu-modal__announcements screen-reader-text" aria-live="polite" aria-atomic="true"></div>
+    <div class="menu-modal__overlay" aria-hidden="true"></div>
+    <div class="menu-modal__container" role="document">
+      <div class="menu-modal__header">
+        <button type="button" class="menu-modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
+          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span class="menu-modal__close-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu-modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Suche{% else %}Search{% endif %}">
+        <div class="menu-modal__search-wrapper">
+          <h3 class="menu-modal__search-heading">
+            {% if site.lang == "de" %}Alle Seiten und Dokumente durchsuchen:{% else %}Search all pages and documents:{% endif %}
+          </h3>
+          <form role="search" method="get" class="fau-global-search" action="{{ site.fau_theme.search_action | default: '/search/' | relative_url }}">
+            <label for="fau-modal-search-input" class="screen-reader-text">
+              {% if site.lang == "de" %}Suchbegriff{% else %}Search for:{% endif %}
+            </label>
+            <input type="search" id="fau-modal-search-input" name="s" placeholder="{% if site.lang == 'de' %}Suchbegriff eingeben...{% else %}Enter search term...{% endif %}" required>
+            <button type="submit">
+              {% if site.lang == "de" %}Suchen{% else %}Search{% endif %}
+            </button>
+          </form>
+        </div>
+
+        {% if site.data.navigation.search_options_menu and site.data.navigation.search_options_menu.size > 0 %}
+          <div class="menu-modal__search-options">
+            <h4 class="menu-modal__search-options-heading">
+              {{ site.fau_theme.search_options_heading | default: "Additional search options" }}
+            </h4>
+            <ul class="menu-modal__menu menu-modal__search-options-menu">
+              {% for item in site.data.navigation.search_options_menu %}
+                <li class="menu-item">
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

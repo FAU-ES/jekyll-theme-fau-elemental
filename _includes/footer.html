@@ -3,6 +3,8 @@
   </footer>
 </div><!-- #page -->
 
+{% include components/menu-modals.html %}
+
 <!-- Global theme configuration expected by FAU-Elemental JS (replaces wp_localize_script) -->
 <script>
   window.fauElemental = {
@@ -60,8 +62,8 @@
 
 </script>
 
-<!-- jQuery dependency required by build/js/menu-modal.js -->
-<script src="https://jquery.com" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+<!-- Local jQuery dependency required by menu-modal.js and block view scripts -->
+<script src="{{ '/assets/js/jquery.min.js' | relative_url }}" defer></script>
 
 <!-- Core FAU-Elemental Frontend Scripts -->
 <script src="{{ '/assets/build/js/menu-modal.js' | relative_url }}" defer></script>
