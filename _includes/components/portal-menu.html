@@ -5,57 +5,55 @@
 
 {% if items and items.size > 0 %}
   <nav class="fau-portal-menu" aria-label="{% if site.lang == 'de' %}Portalmenü{% else %}Portal Menu{% endif %}">
-    <div class="menu-portal-container">
-      <ul class="menu">
-        {% for item in items %}
-          <li class="fau-portal-item">
-            {% unless no_thumbs %}
-              {% assign thumb_url = item.image | default: '' %}
-              {% if thumb_url == '' and item.url %}
-                {% for p in site.pages %}
-                  {% if p.url == item.url %}
-                    {% assign thumb_url = p.teaser_image | default: p.image | default: '' %}
-                    {% break %}
-                  {% endif %}
-                {% endfor %}
+    <ul class="menu">
+      {% for item in items %}
+        <li class="fau-portal-item">
+          {% unless no_thumbs %}
+            {% assign thumb_url = item.image | default: '' %}
+            {% if thumb_url == '' and item.url %}
+              {% for p in site.pages %}
+                {% if p.url == item.url %}
+                  {% assign thumb_url = p.teaser_image | default: p.image | default: '' %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+
+            <div class="fau-portal-thumbnail">
+              {% if thumb_url != '' %}
+                <img src="{{ thumb_url | relative_url }}"
+                     alt="{% if site.lang == 'de' %}Beitragsbild für {{ item.title | escape }}{% else %}Featured image for {{ item.title | escape }}{% endif %}"
+                     loading="lazy">
+              {% else %}
+                <img src="{{ site.fau_theme.fallback_image | default: '/assets/images/fallback.jpg' | relative_url }}"
+                     alt=""
+                     loading="lazy">
               {% endif %}
-
-              <div class="fau-portal-thumbnail">
-                {% if thumb_url != '' %}
-                  <img src="{{ thumb_url | relative_url }}"
-                       alt="{% if site.lang == 'de' %}Beitragsbild für {{ item.title | escape }}{% else %}Featured image for {{ item.title | escape }}{% endif %}"
-                       loading="lazy">
-                {% else %}
-                  <img src="{{ site.fau_theme.fallback_image | default: '/assets/images/fallback.jpg' | relative_url }}"
-                       alt=""
-                       loading="lazy">
-                {% endif %}
-              </div>
-            {% endunless %}
-
-            <div class="fau-portal-wrapper">
-              <div class="fau-portal-content">
-                <a href="{{ item.url | relative_url }}">
-                  {{ item.title }}<span></span>
-                </a>
-
-                {% if show_subs and item.children and item.children.size > 0 %}
-                  <ul>
-                    {% for child in item.children %}
-                      <li>
-                        <a href="{{ child.url | relative_url }}"
-                           aria-label="{% if site.lang == 'de' %}Gehe zu {{ child.title | escape }}{% else %}Go to {{ child.title | escape }}{% endif %}">
-                          {{ child.title }}
-                        </a>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                {% endif %}
-              </div>
             </div>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
+          {% endunless %}
+
+          <div class="fau-portal-wrapper">
+            <div class="fau-portal-content">
+              <a href="{{ item.url | relative_url }}">
+                {{ item.title }}<span></span>
+              </a>
+
+              {% if show_subs and item.children and item.children.size > 0 %}
+                <ul>
+                  {% for child in item.children %}
+                    <li>
+                      <a href="{{ child.url | relative_url }}"
+                         aria-label="{% if site.lang == 'de' %}Gehe zu {{ child.title | escape }}{% else %}Go to {{ child.title | escape }}{% endif %}">
+                        {{ child.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
   </nav>
 {% endif %}

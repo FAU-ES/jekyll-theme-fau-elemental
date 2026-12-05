@@ -1,4 +1,7 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.3"
-gem "jekyll-theme-fau-elemental", path: ".."
+
+group :jekyll_plugins do
+  gem "jekyll-theme-fau-elemental", path: ".."
+end

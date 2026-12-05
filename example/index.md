@@ -14,6 +14,12 @@ quick_links:
 image_credits:
   - text: "FAU Erlangen-Nürnberg"
     url: "https://fau.de"
+hero:
+  type: chair
+  title: "Chair of Distributed Systems"
+  description: "Department of Computer Science · Faculty of Engineering at FAU Erlangen-Nürnberg"
+  button_text: "Explore Research"
+  button_url: "/research/"
 ---
 
 {% include components/big-teaser.html

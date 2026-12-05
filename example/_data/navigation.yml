@@ -20,8 +20,6 @@ main_menu:
     url: "/components/"
   - title: "News & Archive"
     url: "/news/"
-  - title: "404 Error Page"
-    url: "/404.html"
 
 services_menu:
   - title: "Campo Campus Portal"

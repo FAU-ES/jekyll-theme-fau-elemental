@@ -60,3 +60,32 @@
      heading_level="h2"
   %}
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const sortSelect = document.getElementById('archive-sort');
+    const gridList = document.querySelector('.archive-page .fau-teaser-grid, .blog-homepage .fau-teaser-grid');
+    if (!sortSelect || !gridList) return;
+
+    sortSelect.addEventListener('change', function () {
+      const [orderBy, order] = this.value.split('-');
+      const items = Array.from(gridList.children).filter(li => !li.classList.contains('no-posts'));
+
+      items.sort(function (a, b) {
+        if (orderBy === 'title') {
+          const titleA = (a.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim().toLowerCase();
+          const titleB = (b.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim().toLowerCase();
+          return order === 'ASC'
+            ? titleA.localeCompare(titleB)
+            : titleB.localeCompare(titleA);
+        } else {
+          const dateA = new Date(a.querySelector('time')?.getAttribute('datetime') || 0).getTime();
+          const dateB = new Date(b.querySelector('time')?.getAttribute('datetime') || 0).getTime();
+          return order === 'ASC' ? dateA - dateB : dateB - dateA;
+        }
+      });
+
+      items.forEach(li => gridList.appendChild(li));
+    });
+  });
+</script>

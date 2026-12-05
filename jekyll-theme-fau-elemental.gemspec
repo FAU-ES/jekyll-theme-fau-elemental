@@ -9,8 +9,10 @@ Gem::Specification.new do |spec|
   spec.license       = "GPL-3.0-only"
 
   spec.files         = `git ls-files -z`.split("\x0").select do |f|
-    f.match(%r!^(assets|build|_data|_layouts|_includes|LICENSE|README\.md)!i)
+    f.match(%r!^(assets|build|lib|_data|_layouts|_includes|_config\.yml|LICENSE|README\.md)!i)
   end
+
+  spec.require_paths = ["lib"]
 
   spec.add_runtime_dependency "jekyll", "~> 4.3"
   spec.add_runtime_dependency "jekyll-seo-tag", "~> 2.8"
