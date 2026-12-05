@@ -1,0 +1,39 @@
+{% assign hero_data = include.hero | default: page.hero %}
+
+{% assign title = include.title | default: hero_data.title | default: page.title | default: 'Wir bewegen Wissen' %}
+{% assign description = include.description | default: include.text | default: hero_data.description | default: hero_data.subtitle | default: '' %}
+{% assign button_text = include.button_text | default: hero_data.button_text | default: hero_data.link_text | default: '' %}
+{% assign button_url = include.button_url | default: hero_data.button_url | default: hero_data.link_url | default: '' %}
+{% assign image_url = include.image | default: hero_data.image | default: '/assets/images/hero-fau.webp' %}
+{% assign image_alt = include.image_alt | default: hero_data.image_alt | default: '' %}
+
+<div class="wp-block-group hero-fau">
+  <div class="wp-block-cover">
+    <span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span>
+    <img class="wp-block-cover__image-background"
+         alt="{{ image_alt | escape }}"
+         src="{{ image_url | relative_url }}"
+         data-object-fit="cover">
+    <div class="wp-block-cover__inner-container">
+      <div class="wp-block-group hero-content is-style-dark">
+        <h1 class="wp-block-heading hero-front-page-title">{{ title }}</h1>
+
+        <div class="wp-block-group hero-mobile-optional is-style-dark">
+          {% if description != '' %}
+            <p class="hero-text">{{ description }}</p>
+          {% endif %}
+
+          {% if button_text != '' and button_url != '' %}
+            <div class="wp-block-buttons">
+              <div class="wp-block-button is-style-tertiary">
+                <a class="wp-block-button__link wp-element-button" href="{{ button_url | relative_url }}">
+                  {{ button_text }}
+                </a>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
