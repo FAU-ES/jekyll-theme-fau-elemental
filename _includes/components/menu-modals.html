@@ -107,34 +107,29 @@
 
 {% comment %} 4. SEARCH MODAL {% endcomment %}
 {% if site.fau_theme.search_enabled != false %}
-  <div id="search-modal" class="menu-modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="search-modal-title" aria-describedby="search-modal-description">
+  {% if site.lang == "de" %}
+    {% assign modal_search_heading = "Alle Seiten und Dokumente durchsuchen:" %}
+  {% else %}
+    {% assign modal_search_heading = "Search all pages and documents:" %}
+  {% endif %}
+
+  <div id="search-modal" class="menu-modal menu-meta-nav__modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="search-modal-title" aria-describedby="search-modal-description">
     <h2 id="search-modal-title" class="screen-reader-text">{% if site.lang == "de" %}Suche{% else %}Search{% endif %}</h2>
     <div id="search-modal-description" class="screen-reader-text">
       {% if site.lang == "de" %}Verwenden Sie die Tab-Taste zur Navigation, Enter zur Auswahl, Escape zum Schließen oder die Schließen-Schaltfläche.{% else %}Use Tab to navigate through menu items, Enter to select, Escape to close, or use the Close button.{% endif %}
     </div>
     <div class="menu-modal__announcements screen-reader-text" aria-live="polite" aria-atomic="true"></div>
-    <div class="menu-modal__overlay" aria-hidden="true"></div>
-    <div class="menu-modal__container" role="document">
-      <div class="menu-modal__header">
-        <button type="button" class="menu-modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
+    <div class="menu-modal__overlay menu-meta-nav__modal__overlay" aria-hidden="true"></div>
+    <div class="menu-modal__container menu-meta-nav__modal__container" role="document">
+      <div class="menu-modal__header menu-meta-nav__modal__header">
+        <button type="button" class="menu-modal__close-btn menu-meta-nav__modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
           <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
-          <span class="menu-modal__close-icon" aria-hidden="true"></span>
+          <span class="menu-modal__close-icon menu-meta-nav__modal__close-icon" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="menu-modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Suche{% else %}Search{% endif %}">
-        <div class="menu-modal__search-wrapper">
-          <h3 class="menu-modal__search-heading">
-            {% if site.lang == "de" %}Alle Seiten und Dokumente durchsuchen:{% else %}Search all pages and documents:{% endif %}
-          </h3>
-          <form role="search" method="get" class="fau-global-search" action="{{ site.fau_theme.search_action | default: '/search/' | relative_url }}">
-            <label for="fau-modal-search-input" class="screen-reader-text">
-              {% if site.lang == "de" %}Suchbegriff{% else %}Search for:{% endif %}
-            </label>
-            <input type="search" id="fau-modal-search-input" name="s" placeholder="{% if site.lang == 'de' %}Suchbegriff eingeben...{% else %}Enter search term...{% endif %}" required>
-            <button type="submit">
-              {% if site.lang == "de" %}Suchen{% else %}Search{% endif %}
-            </button>
-          </form>
+      <div class="menu-modal__content menu-meta-nav__modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Suche{% else %}Search{% endif %}">
+        <div class="menu-modal__search-section">
+          {% include components/global-search.html heading=modal_search_heading width="content-size" id="modal" %}
         </div>
 
         {% if site.data.navigation.search_options_menu and site.data.navigation.search_options_menu.size > 0 %}

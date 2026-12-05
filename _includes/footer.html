@@ -84,3 +84,14 @@
     <script src="{{ file.path | relative_url }}" defer></script>
   {% endif %}
 {% endfor %}
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('s') && window.location.pathname === {{ '/' | relative_url | jsonify }}) {
+      const target = new URL({{ site.fau_theme.search_action | default: '/search/' | relative_url | jsonify }}, window.location.origin);
+      target.searchParams.set('s', params.get('s'));
+      window.location.replace(target.toString());
+    }
+  })();
+</script>

@@ -2033,34 +2033,66 @@ Erlangen-Nürnberg<br />
 
 
 
-  <div id="search-modal" class="menu-modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="search-modal-title" aria-describedby="search-modal-description">
+  
+
+  <div id="search-modal" class="menu-modal menu-meta-nav__modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="search-modal-title" aria-describedby="search-modal-description">
     <h2 id="search-modal-title" class="screen-reader-text">Search</h2>
     <div id="search-modal-description" class="screen-reader-text">
       Use Tab to navigate through menu items, Enter to select, Escape to close, or use the Close button.
     </div>
     <div class="menu-modal__announcements screen-reader-text" aria-live="polite" aria-atomic="true"></div>
-    <div class="menu-modal__overlay" aria-hidden="true"></div>
-    <div class="menu-modal__container" role="document">
-      <div class="menu-modal__header">
-        <button type="button" class="menu-modal__close-btn" aria-label="Close menu">
+    <div class="menu-modal__overlay menu-meta-nav__modal__overlay" aria-hidden="true"></div>
+    <div class="menu-modal__container menu-meta-nav__modal__container" role="document">
+      <div class="menu-modal__header menu-meta-nav__modal__header">
+        <button type="button" class="menu-modal__close-btn menu-meta-nav__modal__close-btn" aria-label="Close menu">
           <span>Close</span>
-          <span class="menu-modal__close-icon" aria-hidden="true"></span>
+          <span class="menu-modal__close-icon menu-meta-nav__modal__close-icon" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="menu-modal__content" role="navigation" aria-label="Search">
-        <div class="menu-modal__search-wrapper">
-          <h3 class="menu-modal__search-heading">
-            Search all pages and documents:
-          </h3>
-          <form role="search" method="get" class="fau-global-search" action="/search/">
-            <label for="fau-modal-search-input" class="screen-reader-text">
-              Search for:
-            </label>
-            <input type="search" id="fau-modal-search-input" name="s" placeholder="Enter search term..." required>
-            <button type="submit">
-              Search
-            </button>
-          </form>
+      <div class="menu-modal__content menu-meta-nav__modal__content" role="navigation" aria-label="Search">
+        <div class="menu-modal__search-section">
+          
+
+
+
+
+
+
+
+<div class="fau-global-search__outer-wrapper">
+  <div class="wp-block-fau-elemental-fau-global-search fau-global-search-wrapper fau-global-search-wrapper--content-size">
+    
+      <h3 class="fau-global-search__heading">
+        Search all pages and documents:
+      </h3>
+    
+
+    <form
+      class="fau-global-search fau-global-search__form"
+      method="get"
+      action="/search/"
+      id="fau-global-search-modal"
+      data-advanced-features="true" data-enable-autocomplete="true"
+    >
+      <div class="fau-global-search__input-wrapper">
+        <input
+          type="search"
+          class="fau-global-search__input"
+          name="s"
+          placeholder="Search…"
+          autocomplete="off"
+          id="fau-global-search-modal-input"
+          required
+        />
+        <button type="submit" class="fau-global-search__button">
+          <span class="fau-global-search__button-text">Search</span>
+          <span class="fau-global-search__button-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
         </div>
 
         
@@ -2468,6 +2500,17 @@ Erlangen-Nürnberg<br />
 
   
 
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('s') && window.location.pathname === "/") {
+      const target = new URL("/search/", window.location.origin);
+      target.searchParams.set('s', params.get('s'));
+      window.location.replace(target.toString());
+    }
+  })();
+</script>
 
 
 </body>
