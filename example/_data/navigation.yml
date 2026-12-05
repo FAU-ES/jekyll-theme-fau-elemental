@@ -20,6 +20,17 @@ main_menu:
     url: "/components/"
   - title: "News & Archive"
     url: "/news/"
+  - title: "Heroes"
+    url: "/heroes/"
+    children:
+      - title: "No Hero"
+        url: "/heroes/no-hero/"
+      - title: "Portal Hero"
+        url: "/heroes/portal/"
+      - title: "Faculty Hero"
+        url: "/heroes/faculty/"
+      - title: "FAU Hero"
+        url: "/heroes/fau/"
 
 services_menu:
   - title: "Campo Campus Portal"
