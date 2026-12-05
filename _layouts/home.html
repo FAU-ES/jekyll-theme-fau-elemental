@@ -27,6 +27,20 @@ layout: default
   <main id="main" class="site-main">
     <article id="post-{{ page.id | slugify | default: 'front-page' }}" class="page type-page status-publish hentry">
       <div class="is-layout-flow wp-block-post-content">
+        {% if page.hero %}
+          {% assign hero_type = page.hero.type | default: 'chair' %}
+          {% case hero_type %}
+            {% when 'faculty' or 'other' %}
+              {% include components/hero-faculty.html hero=page.hero %}
+            {% when 'portal' %}
+              {% include components/hero-portal.html hero=page.hero %}
+            {% when 'fau' %}
+              {% include components/hero-fau.html hero=page.hero %}
+            {% else %}
+              {% include components/hero-chair.html hero=page.hero %}
+          {% endcase %}
+        {% endif %}
+
         {{ content }}
       </div>
     </article>

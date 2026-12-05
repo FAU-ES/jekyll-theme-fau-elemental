@@ -3,6 +3,9 @@
   <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 }}">
 {% endif %}
 
+<!-- Official WordPress core block-library stylesheet -->
+<link rel="stylesheet" href="{{ '/assets/vendor/wp-block-library.css' | relative_url }}" media="all">
+
 <!-- Compiled FAU-Elemental Theme Stylesheet -->
 <link rel="stylesheet" id="faue-theme-css" href="{{ '/assets/build/css/theme.css' | relative_url }}" media="all">
 
@@ -16,15 +19,26 @@
     left: 0;
   }
 </style>
-
-<!-- Auto-load compiled frontend LTR block stylesheets only (exclude -rtl.css and editor*.css) -->
+<!-- Auto-load compiled frontend LTR block & pattern stylesheets (exclude -rtl.css and editor*.css) -->
 {% for file in site.static_files %}
-  {% if file.path contains '/assets/build/blocks/' and file.extname == '.css' %}
-    {% unless file.name contains '-rtl' or file.name contains 'editor' %}
-      <link rel="stylesheet" href="{{ file.path | relative_url }}" media="all">
-    {% endunless %}
+  {% if file.extname == '.css' %}
+    {% if file.path contains '/assets/build/blocks/' or file.path contains '/assets/build/patterns/' %}
+      {% unless file.name contains '-rtl' or file.name contains 'editor' %}
+        <link rel="stylesheet" href="{{ file.path | relative_url }}" media="all">
+      {% endunless %}
+    {% endif %}
   {% endif %}
 {% endfor %}
+
+<style>
+  html, body { margin: 0; padding: 0; }
+  .site-header__top { top: 0; left: 0; }
+  /* Minimal WordPress core block-library layout primitives used by upstream patterns */
+  .wp-block-columns { display: flex; flex-wrap: nowrap; box-sizing: border-box; }
+  .wp-block-column { flex-basis: 0; flex-grow: 1; min-width: 0; }
+  .wp-block-cover { position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+  .wp-block-cover__image-background, .wp-block-cover__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>
 
 <!-- Favicon -->
 <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="any">

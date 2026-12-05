@@ -21,15 +21,6 @@ hero:
   button_text: "Explore Research"
   button_url: "/research/"
 ---
-
-{% include components/big-teaser.html
-   headline="Advancing Resilient & Scalable Distributed Systems"
-   text="Our group investigates fault-tolerant consensus, edge-cloud orchestration, and sustainable computing at FAU Erlangen-Nürnberg."
-   link_text="Explore all UI components"
-   link_url="/components/"
-   image="/assets/images/logo.svg"
-%}
-
 {% include components/meta-headline.html text="Quick Navigation" level="h2" %}
 {% include components/big-button.html items=page.quick_links size="large" variant="filled" %}
 

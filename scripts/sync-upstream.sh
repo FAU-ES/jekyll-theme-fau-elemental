@@ -16,6 +16,9 @@ mkdir -p assets/build assets/js
 cp -R upstream/assets/* assets/
 cp -R upstream/build/* assets/build/
 
+mkdir -p assets/vendor
+cp upstream/node_modules/@wordpress/block-library/build-style/style.css assets/vendor/wp-block-library.css
+
 # Rewrite ../../assets/ to ../../ in compiled CSS so fonts/icons resolve cleanly
 find assets/build -name "*.css" -exec sed -i 's|\.\./\.\./assets/|../../|g' {} +
 

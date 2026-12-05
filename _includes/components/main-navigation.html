@@ -4,9 +4,10 @@
 {% endif %}
 
 {% assign has_hero = false %}
-{% if page.layout == 'home' and page.has_hero_block %}
+{% if page.hero or page.has_hero_block %}
   {% assign has_hero = true %}
 {% endif %}
+
 
 <nav class="main-navigation {% if has_hero %}main-navigation--hero{% else %}main-navigation--standard{% endif %}">
   <div class="main-navigation__container">

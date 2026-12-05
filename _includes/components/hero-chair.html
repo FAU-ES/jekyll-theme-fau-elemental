@@ -1,0 +1,55 @@
+{% assign hero_data = include.hero | default: page.hero %}
+{% assign faculty = site.fau_theme.faculty | default: 'tf' %}
+
+{% case faculty %}
+  {% when 'phil' %}{% assign default_img = '/assets/images/hero-faculty-phil.webp' %}
+  {% when 'rw' %}{% assign default_img = '/assets/images/hero-faculty-rw.webp' %}
+  {% when 'tf' %}{% assign default_img = '/assets/images/hero-faculty-tf.webp' %}
+  {% else %}{% assign default_img = '/assets/images/hero-faculty.webp' %}
+{% endcase %}
+
+{% assign title = include.title | default: hero_data.title | default: page.title | default: site.title %}
+{% assign description = include.description | default: include.text | default: hero_data.description | default: hero_data.subtitle | default: site.description %}
+{% assign button_text = include.button_text | default: hero_data.button_text | default: hero_data.link_text | default: '' %}
+{% assign button_url = include.button_url | default: hero_data.button_url | default: hero_data.link_url | default: '' %}
+{% assign image_url = include.image | default: hero_data.image | default: default_img %}
+{% assign image_alt = include.image_alt | default: hero_data.image_alt | default: '' %}
+
+<div class="wp-block-columns alignwide hero-chair-cooperation">
+  <div class="wp-block-column hero-chair-content-wrapper">
+    <div class="wp-block-column hero-chair-content">
+      <h1 class="wp-block-heading">{{ title }}</h1>
+
+      <div class="wp-block-group hero-mobile-optional">
+        {% if description and description != '' %}
+          <p class="hero-text">{{ description }}</p>
+        {% endif %}
+
+        {% if button_text != '' and button_url != '' %}
+          <div class="wp-block-buttons">
+            <div class="wp-block-button is-style-secondary">
+              <a class="wp-block-button__link wp-element-button" href="{{ button_url | relative_url }}">
+                {{ button_text }}
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="wp-block-column hero-chair-bg-left"></div>
+
+  <div class="wp-block-column hero-chair-bg-right">
+    <div class="wp-block-cover is-dark-theme">
+      <span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span>
+      <img class="wp-block-cover__image-background"
+           alt="{{ image_alt | escape }}"
+           src="{{ image_url | relative_url }}"
+           data-object-fit="cover">
+      <div class="wp-block-cover__inner-container">
+        <p class="has-text-align-center has-large-font-size hideParagraph"></p>
+      </div>
+    </div>
+  </div>
+</div>
