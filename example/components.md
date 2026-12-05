@@ -25,6 +25,18 @@ partners:
 image_credits:
   - text: "FAU Corporate Design Assets"
     url: "https://fau.de"
+downloads:
+  - title: "Module Handbook B.Sc. Computer Science (WS 2026/27)"
+    filename: "module-handbook-cs-2026.pdf"
+    size: "1.4 MB"
+    type: "PDF"
+    url: "/assets/images/Demo-Cover.webp"
+    cover: "/assets/images/Demo-Cover.webp"
+  - title: "Thesis Formatting Guidelines & LaTeX Template"
+    filename: "thesis-guidelines.zip"
+    size: "420 KB"
+    type: "ZIP"
+    url: "/assets/images/Demo-Cover.webp"
 ---
 
 This page demonstrates every converted **FAU-Elemental** component inside a standard `layout: page` template.
@@ -63,3 +75,6 @@ This page demonstrates every converted **FAU-Elemental** component inside a stan
 
 {% include components/meta-headline.html text="7. Global Search Block" level="h2" %}
 {% include components/global-search.html heading="Search this site" width="content-size" id="showcase" %}
+
+
+{% include components/mini-list-file.html files=page.downloads headline="Downloads & Documents" more_text="All publications" more_url="/research/" %}

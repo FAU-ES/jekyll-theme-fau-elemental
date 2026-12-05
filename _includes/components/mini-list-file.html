@@ -1,0 +1,95 @@
+{% assign files = include.files | default: include.items %}
+{% if files and files.size > 0 %}
+  {% if site.lang == 'de' %}
+    {% assign default_headline = 'Dateien' %}
+  {% else %}
+    {% assign default_headline = 'Files' %}
+  {% endif %}
+
+  {% assign headline = include.headline | default: default_headline %}
+  {% assign more_text = include.more_text | default: '' %}
+  {% assign more_url = include.more_url | default: '' %}
+  {% assign is_dark = include.dark | default: false %}
+
+  <div class="wp-block-group mini-list-file{% if is_dark %} is-style-dark{% endif %}">
+    {% if headline != '' %}
+      {% include components/meta-headline.html text=headline level="h2" %}
+    {% endif %}
+
+    {% for file in files %}
+      {% assign file_url = file.url | default: file.href | default: '' %}
+      {% assign file_title = file.title | default: file.name | default: 'Document' %}
+      {% assign file_name = file.filename | default: file.name | default: file_title %}
+      {% assign file_size = file.size | default: '' %}
+      {% assign file_type = file.type | default: '' %}
+      {% assign cover_url = file.cover | default: file.image | default: '' %}
+      {% assign uid = 'wp-block-file--media-' | append: forloop.index %}
+
+      {% if file_url != '' %}
+        <div class="wp-block-file">
+          <div class="wp-block-file__content-wrapper">
+            <figure class="file-cover-image" aria-label="{% if site.lang == 'de' %}Titelbild für Datei{% else %}Cover image for file{% endif %}">
+              {% if cover_url != '' %}
+                <img src="{{ cover_url | relative_url }}" alt="{{ file.cover_alt | default: '' | escape }}" loading="lazy">
+              {% endif %}
+            </figure>
+
+            <section class="wp-block-file">
+              <div class="file-content">
+                <div class="wp-block-file">
+                  <a id="{{ uid }}"
+                     href="{{ file_url | relative_url }}"
+                     aria-label="{{ file_name | escape }} Download"
+                     aria-describedby="{{ uid }}">
+                    {{ file_title }}
+                  </a>
+                  <a href="{{ file_url | relative_url }}"
+                     class="wp-block-file__button wp-element-button"
+                     download
+                     aria-describedby="{{ uid }}"
+                     aria-label="{{ file_name | escape }} Download"
+                     role="button"></a>
+                </div>
+
+                {% if file_name != '' or file_size != '' or file_type != '' %}
+                  <div class="file-info-wrapper">
+                    <dl class="file-info-list">
+                      {% if file_name != '' %}
+                        <div class="file-info-item">
+                          <dt class="file-info-term">{% if site.lang == 'de' %}Dateiname{% else %}File Name{% endif %}</dt>
+                          <dd class="file-info-definition">{{ file_name }}</dd>
+                        </div>
+                      {% endif %}
+                      {% if file_size != '' %}
+                        <div class="file-info-item">
+                          <dt class="file-info-term">{% if site.lang == 'de' %}Dateigröße{% else %}File Size{% endif %}</dt>
+                          <dd class="file-info-definition">{{ file_size }}</dd>
+                        </div>
+                      {% endif %}
+                      {% if file_type != '' %}
+                        <div class="file-info-item">
+                          <dt class="file-info-term">{% if site.lang == 'de' %}Dateityp{% else %}File Type{% endif %}</dt>
+                          <dd class="file-info-definition">{{ file_type | upcase }}</dd>
+                        </div>
+                      {% endif %}
+                    </dl>
+                  </div>
+                {% endif %}
+              </div>
+            </section>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if more_text != '' and more_url != '' %}
+      <div class="wp-block-buttons is-content-justification-right is-layout-flex">
+        <div class="wp-block-button">
+          <a class="wp-block-button__link wp-element-button" href="{{ more_url | relative_url }}">
+            {{ more_text }}
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
