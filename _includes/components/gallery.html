@@ -9,7 +9,7 @@
 {% assign caption = img.caption | default: '' %}
 <figure class="wp-block-image size-full">
 <div>
-<img src="{{ src | relative_url }}" alt="{{ alt | escape }}" loading="lazy" decoding="async">
+<img src="{{ src | relative_url }}" alt="{{ alt | escape }}" decoding="async" onload="window.dispatchEvent(new Event('resize'));">
 </div>
 {% if caption != '' or total > 1 %}
 <figcaption class="wp-element-caption">{% if caption != '' %}{{ caption }} {% endif %}{% if total > 1 %}<span class="gallery-index-display">{{ forloop.index }}/{{ total }}</span>{% endif %}</figcaption>
@@ -19,4 +19,3 @@
 </figure>
 </div>
 {% endif %}
-

@@ -4,7 +4,7 @@ title: "Research"
 portal_menu: "main_menu"
 show_subs: true
 no_thumbs: false
-is_dark: false
+is_dark: true
 ---
 
 {% include components/hero-portal.html

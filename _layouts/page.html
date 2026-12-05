@@ -1,10 +1,14 @@
 ---
 layout: default
 ---
-{% include components/hero-page.html %}
-
 <main id="main" class="site-main">
-  <div class="wp-block-post-content">
-    {{ content }}
-  </div>
+  <article id="post-{{ page.id | slugify | default: 'page' }}" class="page type-page status-publish hentry">
+    {% unless page.hide_hero %}
+      {% include components/hero-page.html %}
+    {% endunless %}
+
+    <div class="is-layout-flow wp-block-post-content">
+      {{ content }}
+    </div>
+  </article>
 </main>
