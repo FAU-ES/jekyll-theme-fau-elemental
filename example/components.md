@@ -101,3 +101,18 @@ This page demonstrates every converted **FAU-Elemental** component inside a stan
 {% include components/meta-headline.html text="9. Image Gallery Slider" level="h2" %}
 {% include components/gallery.html images=page.gallery_images %}
 
+{% include components/meta-headline.html text="10. Image Block (Large & Scientific)" level="h2" %}
+{% include components/image.html
+   src="/assets/images/hero-faculty-tf.webp"
+   alt="Südgelände Campus Erlangen"
+   caption="Südgelände Campus at the Faculty of Engineering"
+   copyright="FAU / Giulia Iannicelli"
+   style="large"
+%}
+
+{% include components/image.html
+   src="/assets/images/Demo-Cover.webp"
+   alt="System Architecture Diagram"
+   caption="Figure 1: Scientific style image without overlay or fullscreen button."
+   style="scientific"
+%}

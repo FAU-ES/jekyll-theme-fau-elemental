@@ -1,0 +1,24 @@
+{% assign src = include.src | default: include.image | default: '' %}
+{% if src != '' %}
+{% assign style_name = include.style | default: 'large' %}
+{% assign alt = include.alt | default: '' %}
+{% assign caption = include.caption | default: '' %}
+{% assign copyright = include.copyright | default: '' %}
+{% assign has_overlay = include.overlay %}
+{% if has_overlay == nil and style_name != 'scientific' %}{% assign has_overlay = true %}{% endif %}
+{% assign fullscreen = include.fullscreen %}
+{% if fullscreen == nil and style_name != 'scientific' %}{% assign fullscreen = true %}{% endif %}
+{% assign resolved_src = src | relative_url %}
+
+<figure class="wp-block-image size-full is-style-{{ style_name }}{% if has_overlay %} has-overlay{% endif %}{% if include.dark %} is-style-dark{% endif %}">
+<div class="image-wrapper">
+<img src="{{ resolved_src }}" alt="{{ alt | escape }}" loading="lazy" decoding="async">
+{% if fullscreen %}
+<button type="button" class="image-fullscreen-btn" aria-label="{% if site.lang == 'de' %}Bild im Vollbild öffnen{% else %}Open image in fullscreen{% endif %}" onclick="if(window.openImageFullscreen){window.openImageFullscreen('{{ resolved_src }}');}"></button>
+{% endif %}
+</div>
+{% if caption != '' or copyright != '' %}
+<figcaption class="wp-element-caption">{{ caption }}{% if caption != '' and copyright != '' %} · {% endif %}{% if copyright != '' %}© {{ copyright }}{% endif %}</figcaption>
+{% endif %}
+</figure>
+{% endif %}
