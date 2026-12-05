@@ -37,6 +37,12 @@ downloads:
     size: "420 KB"
     type: "ZIP"
     url: "/assets/images/Demo-Cover.webp"
+accordion:
+  - summary: "How do I apply for a Bachelor's or Master's thesis?"
+    text: "Please contact the respective research group lead with your current transcript of records and a brief statement of research interests."
+    open: true
+  - summary: "Where are the lecture rooms located?"
+    text: "All lectures and lab exercises take place at Martensstr. 3, 91058 Erlangen (Südgelände)."
 ---
 
 This page demonstrates every converted **FAU-Elemental** component inside a standard `layout: page` template.
@@ -78,3 +84,6 @@ This page demonstrates every converted **FAU-Elemental** component inside a stan
 
 
 {% include components/mini-list-file.html files=page.downloads headline="Downloads & Documents" more_text="All publications" more_url="/research/" %}
+
+{% include components/meta-headline.html text="8. Collapsible Details / Accordion" level="h2" %}
+{% include components/details.html items=page.accordion %}
