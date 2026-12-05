@@ -13,3 +13,7 @@ hero:
 {% include components/meta-headline.html text="FAU Hero Demo" level="h2" %}
 This page demonstrates `hero.type: fau` (`hero-fau`) with `website_type: "fau"`.
 
+{% include components/big-buttons-faculties.html
+   heading="Five Faculties, One University"
+   description="Explore research and degree programs across FAU's five faculties."
+%}

@@ -1,0 +1,53 @@
+{% if site.lang == 'de' %}
+  {% assign default_meta = 'Fakultäten' %}
+{% else %}
+  {% assign default_meta = 'Faculties' %}
+{% endif %}
+
+{% assign meta_headline = include.meta_headline | default: default_meta %}
+{% assign heading = include.heading | default: '' %}
+{% assign description = include.description | default: include.text | default: '' %}
+{% assign teaser_size = include.size | default: 'large' %}
+{% assign variant = include.variant | default: 'filled' %}
+{% assign is_dark = include.dark | default: false %}
+
+<div class="wp-block-group big-buttons-faculties{% if is_dark %} is-style-dark{% endif %}">
+  {% if meta_headline != '' %}
+    {% include components/meta-headline.html text=meta_headline level="h2" %}
+  {% endif %}
+
+  {% if heading != '' %}
+    <h2 class="wp-block-heading">{{ heading }}</h2>
+  {% endif %}
+
+  {% if description != '' %}
+    <p>{{ description }}</p>
+  {% endif %}
+
+  {% if include.items and include.items.size > 0 %}
+    {% include components/big-button.html items=include.items size=teaser_size variant=variant dark=is_dark %}
+  {% else %}
+    {% if site.lang == 'de' %}
+      {% assign default_faculties = "phil|Philosophische Fakultät und Fachbereich Theologie|https://fau.de;;rw|Rechts- und Wirtschaftswissenschaftliche Fakultät|https://fau.de;;med|Medizinische Fakultät|https://fau.de;;nat|Naturwissenschaftliche Fakultät|https://fau.de;;tf|Technische Fakultät|https://fau.de" | split: ";;" %}
+    {% else %}
+      {% assign default_faculties = "phil|Faculty of Humanities, Social Sciences, and Theology|https://fau.eu;;rw|Faculty of Business, Economics, and Law|https://fau.eu;;med|Faculty of Medicine|https://fau.eu;;nat|Faculty of Sciences|https://fau.eu;;tf|Faculty of Engineering|https://fau.eu" | split: ";;" %}
+    {% endif %}
+
+    <div class="fau-big-button-teaser-group fau-big-button-teaser-group--{{ teaser_size }} fau-big-button-teaser-group--{{ variant }} fau-big-button-teaser-group--faculty-showcase {% if is_dark %}fau-big-button-teaser-group--dark{% else %}fau-big-button-teaser-group--light{% endif %}">
+      <div class="fau-big-button-teaser-group__buttons">
+        {% for entry in default_faculties %}
+          {% assign parts = entry | split: "|" %}
+          {% assign f_code = parts[0] %}
+          {% assign f_title = parts[1] %}
+          {% assign f_url = parts[2] %}
+          <a href="{{ f_url }}"
+             class="fau-big-button-teaser-group__button fau-big-button-teaser-group__button--{{ f_code }}"
+             role="button">
+            <p class="big-button-title">{{ f_title }}</p>
+            <span class="arrow-link" aria-hidden="true"></span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
