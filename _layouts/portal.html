@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign hide_title = page.hide_title | default: false %}
+{% assign show_subs = page.show_subs %}
+{% if show_subs == nil %}{% assign show_subs = true %}{% endif %}
+{% assign no_thumbs = page.no_thumbs | default: false %}
+{% assign is_dark = page.is_dark | default: false %}
+
+{% if page.portal_items and page.portal_items.size > 0 %}
+  {% assign menu_items = page.portal_items %}
+{% elsif page.portal_menu and site.data.navigation[page.portal_menu] %}
+  {% assign menu_items = site.data.navigation[page.portal_menu] %}
+{% else %}
+  {% assign menu_items = site.data.navigation.main_menu %}
+{% endif %}
+
+<main id="main" class="site-main">
+  <div class="wp-block-post-content">
+    {% if page.hero %}
+      {% include components/hero-portal.html hero=page.hero %}
+    {% elsif hide_title == false %}
+      <header class="portal-page__header">
+        <h1 class="portal-page__title">{{ page.title }}</h1>
+      </header>
+    {% endif %}
+
+    {{ content }}
+
+    {% if menu_items and menu_items.size > 0 %}
+      {% if is_dark %}
+        <div class="wp-block-group is-style-dark">
+      {% endif %}
+
+      {% include components/portal-menu.html items=menu_items show_subs=show_subs no_thumbs=no_thumbs %}
+
+      {% if is_dark %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</main>

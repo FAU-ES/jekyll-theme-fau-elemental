@@ -1,7 +1,5 @@
 ---
-layout: page
+layout: search
 title: "Search"
+permalink: /search/
 ---
-
-{% include components/global-search.html heading="Search all pages and posts" width="content-size" id="page-search" %}
-

@@ -1,0 +1,205 @@
+---
+layout: default
+---
+{% assign is_de = false %}
+{% if site.lang == 'de' %}{% assign is_de = true %}{% endif %}
+
+<main id="main" class="site-main search-results-page">
+  <div class="wp-block-post-content">
+    <div class="search-header">
+      <h1 class="search-title" id="fau-search-heading">
+        {% if is_de %}Suchergebnisse{% else %}Search Results{% endif %}
+      </h1>
+
+      <div class="search-form-container">
+        {% assign search_label = "Search" %}
+        {% if is_de %}{% assign search_label = "Suche" %}{% endif %}
+        {% include components/global-search.html heading=search_label width="content-size" id="results-page" %}
+      </div>
+    </div>
+
+    <div id="fau-search-results-wrapper" class="search-results u-hidden" itemscope itemtype="https://schema.org">
+      <div class="archive-info">
+        <div class="archive-meta-row">
+          <div class="pagination-info" id="fau-search-count"></div>
+
+          <div class="archive-sorting">
+            <form method="get" class="sorting-form" onsubmit="return false;">
+              <label for="archive-sort">{% if is_de %}Sortieren nach{% else %}Sort by{% endif %}</label>
+              <div class="select-wrapper">
+                <select name="sort" id="archive-sort">
+                  <option value="date-DESC" selected>{% if is_de %}Datum - neueste zuerst{% else %}Date - newest first{% endif %}</option>
+                  <option value="date-ASC">{% if is_de %}Datum - älteste zuerst{% else %}Date - oldest first{% endif %}</option>
+                  <option value="title-ASC">{% if is_de %}Titel - aufsteigend{% else %}Title - ascending{% endif %}</option>
+                  <option value="title-DESC">{% if is_de %}Titel - absteigend{% else %}Title - descending{% endif %}</option>
+                </select>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="screen-reader-text">{% if is_de %}Liste der Suchergebnisse{% else %}Search Results List{% endif %}</h2>
+      <div class="search-results-list" id="fau-search-results-list"></div>
+    </div>
+
+    <div id="fau-no-results" class="no-results u-hidden" role="region" aria-labelledby="no-results-heading">
+      <h2 id="no-results-heading" class="screen-reader-text">{% if is_de %}Keine Suchergebnisse{% else %}No Search Results{% endif %}</h2>
+      <p class="no-results-message">
+        {% if is_de %}Leider konnten wir keine passenden Suchergebnisse für folgende Suchanfrage finden:{% else %}Unfortunately, we were unable to find any matching search results for the following query:{% endif %}
+      </p>
+      <p class="search-query" id="fau-no-results-query"></p>
+
+      {% if site.data.navigation.search_options_menu and site.data.navigation.search_options_menu.size > 0 %}
+        <div class="search-options-menu">
+          <h4>{{ site.fau_theme.search_options_heading | default: "Additional search options" }}</h4>
+          <ul class="search-options-menu__list">
+            {% for item in site.data.navigation.search_options_menu %}
+              <li class="menu-item"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const isDe = {{ is_de | jsonify }};
+  const indexUrl = {{ '/search.json' | relative_url | jsonify }};
+  const headingEl = document.getElementById('fau-search-heading');
+  const resultsWrapper = document.getElementById('fau-search-results-wrapper');
+  const resultsList = document.getElementById('fau-search-results-list');
+  const countEl = document.getElementById('fau-search-count');
+  const noResultsEl = document.getElementById('fau-no-results');
+  const noResultsQueryEl = document.getElementById('fau-no-results-query');
+  const sortSelect = document.getElementById('archive-sort');
+  const searchForm = document.querySelector('.search-form-container form');
+  const searchInput = document.querySelector('.search-form-container input');
+
+  const params = new URLSearchParams(window.location.search);
+  let currentQuery = (params.get('s') || params.get('q') || '').trim();
+  if (searchInput) {
+    searchInput.name = 's';
+    if (currentQuery) searchInput.value = currentQuery;
+  }
+
+  let allDocs = [];
+  let matchedDocs = [];
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function renderResults() {
+    const [orderby, order] = (sortSelect ? sortSelect.value : 'date-DESC').split('-');
+    const sorted = [...matchedDocs].sort((a, b) => {
+      if (orderby === 'title') {
+        const cmp = a.title.toLowerCase().localeCompare(b.title.toLowerCase());
+        return order === 'ASC' ? cmp : -cmp;
+      }
+      const dA = new Date(a.date || 0).getTime();
+      const dB = new Date(b.date || 0).getTime();
+      return order === 'ASC' ? dA - dB : dB - dA;
+    });
+
+    if (currentQuery) {
+      headingEl.innerHTML = (isDe ? 'Suchergebnisse für: ' : 'Search Results for: ') +
+        '<span class="search-query">' + escapeHtml(currentQuery) + '</span>';
+    } else {
+      headingEl.textContent = isDe ? 'Alle Beiträge & Seiten' : 'All Posts & Pages';
+    }
+
+    if (sorted.length === 0) {
+      resultsWrapper.classList.add('u-hidden');
+      noResultsEl.classList.remove('u-hidden');
+      noResultsQueryEl.textContent = currentQuery;
+      return;
+    }
+
+    noResultsEl.classList.add('u-hidden');
+    resultsWrapper.classList.remove('u-hidden');
+    countEl.innerHTML = '<span class="pagination-number">' + sorted.length + '</span> ' + (isDe ? 'insgesamt' : 'total');
+
+    resultsList.innerHTML = sorted.map((item, idx) => {
+      const catHtml = item.category
+        ? `<span class="result-separator" aria-hidden="true">|</span><span class="result-category result-category--${escapeHtml(item.typeKey)}" itemprop="articleSection">${escapeHtml(item.category)}</span>`
+        : '';
+      const imgHtml = item.image
+        ? `<div class="result-image"><a href="${escapeHtml(item.url)}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="result-thumbnail" itemprop="image" loading="lazy"></a></div>`
+        : '';
+      const readMore = isDe ? 'Weiterlesen' : 'Read more';
+
+      return `
+        <article class="search-result-item search-result-item--current-site" itemscope itemtype="https://schema.org">
+          <h3 class="screen-reader-text">${isDe ? 'Suchergebnis' : 'Search Result'} ${idx + 1}</h3>
+          <header class="result-header">
+            <time class="result-date" datetime="${escapeHtml(item.isoDate)}" itemprop="datePublished">
+              <span class="result-date-icon"></span>${escapeHtml(item.displayDate)}
+            </time>
+            <span class="result-separator" aria-hidden="true">|</span>
+            <span class="result-content-type">${escapeHtml(item.typeLabel)}</span>
+            ${catHtml}
+          </header>
+          <div class="result-content">
+            ${imgHtml}
+            <div class="result-text">
+              <h2 class="result-title" itemprop="headline">
+                <a href="${escapeHtml(item.url)}" class="result-link" itemprop="url">${escapeHtml(item.title)}</a>
+              </h2>
+              ${item.excerpt ? `<p class="result-excerpt" itemprop="description">${escapeHtml(item.excerpt)}</p>` : ''}
+              <div class="wp-block-buttons">
+                <div class="wp-block-button is-style-tertiary">
+                  <a href="${escapeHtml(item.url)}" class="wp-block-button__link result-read-more">
+                    <span class="screen-reader-text">${readMore}: ${escapeHtml(item.title)}</span>
+                    <span aria-hidden="true">${readMore}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  function filterDocs() {
+    const terms = currentQuery.toLowerCase().split(/\s+/).filter(t => t.length >= 2);
+    if (terms.length === 0) {
+      matchedDocs = allDocs;
+    } else {
+      matchedDocs = allDocs.filter(doc => {
+        const haystack = (doc.title + ' ' + doc.excerpt + ' ' + doc.content + ' ' + doc.category).toLowerCase();
+        return terms.every(term => haystack.includes(term));
+      });
+    }
+    renderResults();
+  }
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      currentQuery = searchInput.value.trim();
+      const nextUrl = new URL(window.location.href);
+      if (currentQuery) {
+        nextUrl.searchParams.set('s', currentQuery);
+        nextUrl.searchParams.delete('q');
+      } else {
+        nextUrl.searchParams.delete('s');
+        nextUrl.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', nextUrl);
+      filterDocs();
+    });
+  }
+
+  fetch(indexUrl)
+    .then(r => r.json())
+    .then(data => {
+      allDocs = data;
+      filterDocs();
+    });
+
+  if (sortSelect) sortSelect.addEventListener('change', renderResults);
+});
+</script>
