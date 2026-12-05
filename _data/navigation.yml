@@ -69,3 +69,32 @@ social_links:
   - name: "GitHub"
     platform: "github"
     url: "https://github.com"
+
+footer_lists_menu:
+  - title: "Study & Teaching"
+    url: "https://fau.eu"
+    children:
+      - title: "Degree Programs"
+        url: "https://fau.eu"
+      - title: "Application & Enrollment"
+        url: "https://fau.eu"
+      - title: "International Students"
+        url: "https://fau.eu"
+  - title: "Research & Transfer"
+    url: "https://fau.eu"
+    children:
+      - title: "Key Research Priorities"
+        url: "https://fau.eu"
+      - title: "Collaborative Research Centers"
+        url: "https://fau.eu"
+      - title: "Innovation & Entrepreneurship"
+        url: "https://fau.eu"
+  - title: "University & Campuses"
+    url: "https://fau.eu"
+    children:
+      - title: "Faculties & Departments"
+        url: "https://fau.eu"
+      - title: "Erlangen & Nürnberg Campuses"
+        url: "https://fau.eu"
+      - title: "Job Offers & Careers"
+        url: "https://fau.eu"

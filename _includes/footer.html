@@ -1,5 +1,10 @@
+  {% assign active_website_type = page.website_type | default: site.fau_theme.website_type | default: 'chair' %}
   <footer id="colophon" class="site-footer">
-    {% include components/footer-instance.html %}
+    {% if active_website_type == 'fau' %}
+      {% include components/footer-main.html %}
+    {% else %}
+      {% include components/footer-instance.html %}
+    {% endif %}
   </footer>
 </div><!-- #page -->
 
