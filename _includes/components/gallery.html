@@ -1,0 +1,22 @@
+{% assign images = include.images | default: include.items %}
+{% if images and images.size > 0 %}
+{% assign total = images.size %}
+<div class="wp-block-gallery-container{% if include.dark %} is-style-dark{% endif %}">
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-is-layout-flex">
+{% for img in images %}
+{% assign src = img.src | default: img.image | default: img.url | default: img %}
+{% assign alt = img.alt | default: '' %}
+{% assign caption = img.caption | default: '' %}
+<figure class="wp-block-image size-full">
+<div>
+<img src="{{ src | relative_url }}" alt="{{ alt | escape }}" loading="lazy" decoding="async">
+</div>
+{% if caption != '' or total > 1 %}
+<figcaption class="wp-element-caption">{% if caption != '' %}{{ caption }} {% endif %}{% if total > 1 %}<span class="gallery-index-display">{{ forloop.index }}/{{ total }}</span>{% endif %}</figcaption>
+{% endif %}
+</figure>
+{% endfor %}
+</figure>
+</div>
+{% endif %}
+

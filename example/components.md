@@ -43,6 +43,16 @@ accordion:
     open: true
   - summary: "Where are the lecture rooms located?"
     text: "All lectures and lab exercises take place at Martensstr. 3, 91058 Erlangen (Südgelände)."
+gallery_images:
+  - src: "/assets/images/hero-faculty-tf.webp"
+    alt: "Faculty of Engineering Campus"
+    caption: "Südgelände Campus in Erlangen"
+  - src: "/assets/images/hero-portal.webp"
+    alt: "FAU Students"
+    caption: "Collaborative research and teaching at FAU"
+  - src: "/assets/images/hero-fau.webp"
+    alt: "FAU Erlangen-Nürnberg"
+    caption: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
 ---
 
 This page demonstrates every converted **FAU-Elemental** component inside a standard `layout: page` template.
@@ -87,3 +97,7 @@ This page demonstrates every converted **FAU-Elemental** component inside a stan
 
 {% include components/meta-headline.html text="8. Collapsible Details / Accordion" level="h2" %}
 {% include components/details.html items=page.accordion %}
+
+{% include components/meta-headline.html text="9. Image Gallery Slider" level="h2" %}
+{% include components/gallery.html images=page.gallery_images %}
+
