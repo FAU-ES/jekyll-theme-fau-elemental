@@ -16,6 +16,8 @@ main_menu:
         url: "/research/#distributed-ai"
       - title: "Edge Computing"
         url: "/research/#edge-computing"
+  - title: "Core-block Showcase"
+    url: "/core-blocks/"
   - title: "Component Showcase"
     url: "/components/"
   - title: "News & Archive"
