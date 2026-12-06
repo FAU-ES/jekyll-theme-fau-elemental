@@ -55,3 +55,11 @@ fau_theme:
     - code: "en"
       label: "English"
       url: "/"
+
+exclude:
+  - assets/build/elements/assets/svg
+  - upstream
+  - upstream-elements
+  - scripts
+  - example
+  - vendor

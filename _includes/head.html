@@ -19,16 +19,18 @@
     left: 0;
   }
 </style>
-<!-- Auto-load compiled frontend LTR block & pattern stylesheets (exclude -rtl.css and editor*.css) -->
-{% for file in site.static_files %}
-  {% if file.extname == '.css' %}
-    {% if file.path contains '/assets/build/blocks/' or file.path contains '/assets/build/patterns/' %}
-      {% unless file.name contains '-rtl' or file.name contains 'editor' %}
-        <link rel="stylesheet" href="{{ file.path | relative_url }}" media="all">
-      {% endunless %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
+
+<!-- FAU-Elemental Block Styles -->
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-big-button/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-big-teaser/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-copyright-info/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-featured-event-teaser/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-global-search/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-logo-grid/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-meta-headline/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-portalmenu/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-teaser-grid/style-theme.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/blocks/fau-testimonial/style-theme.css' | relative_url }}" media="all">
 
 <style>
   html, body { margin: 0; padding: 0; }
@@ -42,3 +44,10 @@
 
 <!-- Favicon -->
 <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="any">
+
+
+<!-- RRZE Elements Blocks Styles -->
+<link rel="stylesheet" href="{{ '/assets/build/elements/assets/css/rrze-elements-blocks.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/elements/assets/css/rrze-elements-blocks-elemental-compatibility.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/elements/blocks/collapse/style-index.css' | relative_url }}" media="all">
+<link rel="stylesheet" href="{{ '/assets/build/elements/blocks/media-accordion/style-index.css' | relative_url }}" media="all">

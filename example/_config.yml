@@ -54,3 +54,5 @@ fau_theme:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - assets/build/elements/assets/svg
+  - vendor

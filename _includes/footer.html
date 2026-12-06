@@ -82,11 +82,9 @@
 {% endif %}
 
 <!-- Auto-load all compiled block view.js scripts from build/blocks/*/view.js -->
-{% for file in site.static_files %}
-  {% if file.path contains '/assets/build/blocks/' and file.name == 'view.js' %}
-    <script src="{{ file.path | relative_url }}" defer></script>
-  {% endif %}
-{% endfor %}
+<script src="{{ '/assets/build/js/template-parts-post-meta.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/blocks/fau-teaser-grid/view.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/blocks/fau-testimonial/view.js' | relative_url }}" defer></script>
 
 <script>
   (function () {
@@ -100,8 +98,26 @@
 </script>
 
 <!-- RRZE Elements Blocks Frontend Scripts -->
-{% for file in site.static_files %}
-  {% if file.path contains '/assets/build/elements/assets/js/' and file.path contains '.min.js' %}
-    <script src="{{ file.path | relative_url }}" defer></script>
-  {% endif %}
-{% endfor %}
+<script>
+  window.wp = window.wp || {};
+  window.wp.i18n = window.wp.i18n || {
+    __: function (s) { return s; },
+    _x: function (s) { return s; },
+    _n: function (s, p, n) { return n === 1 ? s : p; },
+    sprintf: function (f) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      return f.replace(/%[sd]/g, function () { return args.shift(); });
+    }
+  };
+</script>
+<script src="{{ '/assets/build/elements/assets/js/gsap/gsap.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/gsap/ScrollTrigger.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/gsap/ScrollToPlugin.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/accordion/rrze-accordion.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/carousel/rrze-carousel.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/content-slider/rrze-content-slider.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/counter/rrze-counter.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/info-card/rrze-info-card.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/media-accordion/rrze-media-accordion.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/tabs/rrze-tabs.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/build/elements/assets/js/timeline/rrze-timeline.min.js' | relative_url }}" defer></script>

@@ -51,6 +51,14 @@ if [ -d "upstream-elements" ]; then
     mkdir -p assets/build/elements/assets
     rsync -av upstream-elements/assets/ assets/build/elements/assets/
   fi
+
+  if [ -d "upstream-elements/src/_shared/icons/sprites/material-symbols" ]; then
+    mkdir -p assets/build/elements/assets/svg/symbols
+    rsync -av --include='*.svg' --exclude='*' \
+      upstream-elements/src/_shared/icons/sprites/material-symbols/ \
+      assets/build/elements/assets/svg/symbols/
+  fi
+
 fi
 
 echo "Upstream assets/ and assets/build/ synced successfully."

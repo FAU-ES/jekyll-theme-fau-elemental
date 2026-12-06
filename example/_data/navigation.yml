@@ -20,6 +20,8 @@ main_menu:
     url: "/core-blocks/"
   - title: "Component Showcase"
     url: "/components/"
+  - title: "Element Showcase"
+    url: "/elements/"
   - title: "News & Archive"
     url: "/news/"
   - title: "Heroes"
