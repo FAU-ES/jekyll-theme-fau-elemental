@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rrze-elements/collapse",
+  "version": "1.4.0",
+  "title": "Accordion-item",
+  "category": "rrze_elements",
+  "description": "Creates an accordion block",
+  "parent": [
+    "rrze-elements/collapsibles"
+  ],
+  "keywords": [
+    "accordion",
+    "collapse",
+    "expand",
+    "toggle"
+  ],
+  "attributes": {
+    "loadOpen": {
+      "type": "boolean",
+      "default": false
+    },
+    "expandAllLink": {
+      "type": "boolean",
+      "default": false
+    },
+    "hstart": {
+      "type": "integer",
+      "default": 2
+    },
+    "register": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "color": {
+      "type": "string",
+      "default": ""
+    },
+    "jumpName": {
+      "type": "string",
+      "default": ""
+    },
+    "icon": {
+      "type": "string",
+      "default": ""
+    },
+    "svgString": {
+      "type": "string",
+      "default": ""
+    },
+    "isCustomJumpname": {
+      "type": "boolean",
+      "default": false
+    },
+    "materialSymbol": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaAccordionImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaAccordionImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaAccordionImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaAccordionImageCaption": {
+      "type": "string"
+    }
+  },
+  "providesContext": {
+    "rrze-elements/collapseColor": "color"
+  },
+  "usesContext": [
+    "rrze-elements/accordion-hstart",
+    "rrze-elements/faq-schema"
+  ],
+  "supports": {
+    "html": false
+  },
+  "textdomain": "rrze-elements-blocks",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

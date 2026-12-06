@@ -98,3 +98,10 @@
     }
   })();
 </script>
+
+<!-- RRZE Elements Blocks Frontend Scripts -->
+{% for file in site.static_files %}
+  {% if file.path contains '/assets/build/elements/assets/js/' and file.path contains '.min.js' %}
+    <script src="{{ file.path | relative_url }}" defer></script>
+  {% endif %}
+{% endfor %}
