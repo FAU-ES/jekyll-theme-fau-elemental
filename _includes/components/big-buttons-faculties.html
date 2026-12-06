@@ -10,7 +10,7 @@
 {% assign teaser_size = include.size | default: 'large' %}
 {% assign variant = include.variant | default: 'filled' %}
 {% assign is_dark = include.dark | default: false %}
-
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
 <div class="wp-block-group big-buttons-faculties{% if is_dark %} is-style-dark{% endif %}">
   {% if meta_headline != '' %}
     {% include components/meta-headline.html text=meta_headline level="h2" %}
@@ -51,3 +51,4 @@
     </div>
   {% endif %}
 </div>
+{% if is_dark %}</div>{% endif %}

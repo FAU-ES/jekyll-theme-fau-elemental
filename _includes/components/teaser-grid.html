@@ -32,7 +32,8 @@
          data-display-style="{{ display_style }}"
          data-teaser-layout="{{ teaser_layout }}"
          data-heading-level="{{ heading_level }}">
-
+{% assign is_dark = include.dark | default: false %}
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
   <ul class="fau-teaser-grid {{ display_style }} {{ layout_classes | strip }}"
       aria-label="{% if site.lang == 'de' %}Inhaltselemente{% else %}Content items{% endif %}"
       data-variant="{{ variant }}">
@@ -75,4 +76,5 @@
     {% endif %}
 
   </ul>
+{% if is_dark %}</div>{% endif %}
 </section>

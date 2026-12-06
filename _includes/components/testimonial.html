@@ -26,6 +26,8 @@
   </div>
 
 {% elsif testimonials and testimonials.size > 1 %}
+{% assign is_dark = include.dark | default: false %}
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
   <div class="wp-block-fau-elemental-fau-testimonial testimonial-carousel">
     <div class="carousel-container">
       {% for item in testimonials %}
@@ -58,6 +60,7 @@
       </button>
     </div>
   </div>
+{% if is_dark %}</div>{% endif %}
 
 {% elsif single_quote and single_quote != '' %}
   <div class="fau-testimonial-item">

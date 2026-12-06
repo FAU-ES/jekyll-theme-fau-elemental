@@ -1,21 +1,24 @@
-{% assign images = include.images | default: include.items %}
-{% if images and images.size > 0 %}
-{% assign total = images.size %}
-<div class="wp-block-gallery-container{% if include.dark %} is-style-dark{% endif %}">
+{%- assign images = include.images | default: include.items -%}
+{%- if images and images.size > 0 -%}
+{%- assign total = images.size -%}
+{%- assign is_dark = include.dark | default: false -%}
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="wp-block-gallery-container">
 <figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-is-layout-flex">
-{% for img in images %}
-{% assign src = img.src | default: img.image | default: img.url | default: img %}
-{% assign alt = img.alt | default: '' %}
-{% assign caption = img.caption | default: '' %}
+{%- for img in images -%}
+{%- assign src = img.src | default: img.image | default: img.url | default: img -%}
+{%- assign alt = img.alt | default: '' -%}
+{%- assign caption = img.caption | default: '' -%}
 <figure class="wp-block-image size-full">
 <div>
 <img src="{{ src | relative_url }}" alt="{{ alt | escape }}" decoding="async" onload="window.dispatchEvent(new Event('resize'));">
 </div>
-{% if caption != '' or total > 1 %}
+{%- if caption != '' or total > 1 -%}
 <figcaption class="wp-element-caption">{% if caption != '' %}{{ caption }} {% endif %}{% if total > 1 %}<span class="gallery-index-display">{{ forloop.index }}/{{ total }}</span>{% endif %}</figcaption>
-{% endif %}
+{%- endif -%}
 </figure>
-{% endfor %}
+{%- endfor -%}
 </figure>
 </div>
-{% endif %}
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}

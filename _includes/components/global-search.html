@@ -1,47 +1,33 @@
 {% assign width = include.width | default: 'content-size' %}
 {% assign heading = include.heading | default: '' %}
 {% assign uid = include.id | default: 'global' %}
+{% assign is_dark = include.dark | default: false %}
 
 {% if site.lang == 'de' %}
-  {% assign default_placeholder = 'Suche…' %}
-  {% assign default_btn = 'Suchen' %}
+{% assign default_placeholder = 'Suche…' %}
+{% assign default_btn = 'Suchen' %}
 {% else %}
-  {% assign default_placeholder = 'Search…' %}
-  {% assign default_btn = 'Search' %}
+{% assign default_placeholder = 'Search…' %}
+{% assign default_btn = 'Search' %}
 {% endif %}
 
 {% assign placeholder = include.placeholder | default: default_placeholder %}
 
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
 <div class="fau-global-search__outer-wrapper">
-  <div class="wp-block-fau-elemental-fau-global-search fau-global-search-wrapper fau-global-search-wrapper--{{ width }}{% if include.dark %} is-style-dark{% endif %}">
-    {% if heading != '' %}
-      <h3 class="fau-global-search__heading{% if width == 'full-grid' %} fau-global-search__heading--full-grid{% endif %}">
-        {{ heading }}
-      </h3>
-    {% endif %}
-
-    <form
-      class="fau-global-search fau-global-search__form"
-      method="get"
-      action="{{ site.fau_theme.search_action | default: '/search/' | relative_url }}"
-      id="fau-global-search-{{ uid }}"
-      {% if width == 'content-size' %}data-advanced-features="true" data-enable-autocomplete="true"{% endif %}
-    >
-      <div class="fau-global-search__input-wrapper{% if width == 'full-grid' %} fau-global-search__input-wrapper--full-grid{% endif %}">
-        <input
-          type="search"
-          class="fau-global-search__input"
-          name="s"
-          placeholder="{{ placeholder | escape }}"
-          autocomplete="off"
-          id="fau-global-search-{{ uid }}-input"
-          required
-        />
-        <button type="submit" class="fau-global-search__button">
-          <span class="fau-global-search__button-text">{{ default_btn }}</span>
-          <span class="fau-global-search__button-icon" aria-hidden="true"></span>
-        </button>
-      </div>
-    </form>
-  </div>
+<div class="wp-block-fau-elemental-fau-global-search fau-global-search-wrapper fau-global-search-wrapper--{{ width }}">
+{% if heading != '' %}
+<h3 class="fau-global-search__heading{% if width == 'full-grid' %} fau-global-search__heading--full-grid{% endif %}">{{ heading }}</h3>
+{% endif %}
+<form class="fau-global-search fau-global-search__form" method="get" action="{{ site.fau_theme.search_action | default: '/search/' | relative_url }}" id="fau-global-search-{{ uid }}"{% if width == 'content-size' %} data-advanced-features="true" data-enable-autocomplete="true"{% endif %}>
+<div class="fau-global-search__input-wrapper{% if width == 'full-grid' %} fau-global-search__input-wrapper--full-grid{% endif %}">
+<input type="search" class="fau-global-search__input" name="s" placeholder="{{ placeholder | escape }}" autocomplete="off" id="fau-global-search-{{ uid }}-input" required />
+<button type="submit" class="fau-global-search__button">
+<span class="fau-global-search__button-text">{{ default_btn }}</span>
+<span class="fau-global-search__button-icon" aria-hidden="true"></span>
+</button>
 </div>
+</form>
+</div>
+</div>
+{% if is_dark %}</div>{% endif %}

@@ -1,57 +1,32 @@
-{% assign event_title = include.title | default: '' %}
-{% assign event_description = include.description | default: include.text | default: '' %}
-{% assign event_date = include.date | default: 'now' %}
-{% assign button_url = include.url | default: include.button_url | default: '#' %}
-{% assign image_url = include.image | default: '' %}
-{% assign image_alt = include.image_alt | default: event_title %}
+{% assign title = include.title | default: '' %}
+{% assign description = include.description | default: '' %}
+{% assign date_str = include.date | default: '' %}
+{% assign button_text = include.button_text | default: 'More details' %}
+{% assign url = include.url | default: '' %}
+{% assign image_url = include.image | default: site.fau_theme.fallback_image | default: '/assets/images/logo.svg' %}
+{% assign image_alt = include.image_alt | default: title %}
+{% assign is_dark = include.dark | default: false %}
 
-{% if include.button_text %}
-  {% assign button_text = include.button_text %}
-{% elsif site.lang == 'de' %}
-  {% assign button_text = 'Mehr erfahren' %}
-{% else %}
-  {% assign button_text = 'Learn more' %}
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
+<section class="wp-block-fau-elemental-fau-featured-event-teaser fau-featured-event-teaser">
+<div class="fau-featured-event-teaser__content">
+{% if date_str != '' %}
+<time class="fau-featured-event-teaser__date" datetime="{{ date_str | date_to_xmlschema }}">{{ date_str | date: "%d.%m.%Y" }}</time>
 {% endif %}
-
-{% assign day = event_date | date: "%-d" %}
-{% assign month_year = event_date | date: "%b %Y" %}
-{% assign datetime_attr = event_date | date: "%Y-%m-%d" %}
-
-<div class="wp-block-fau-elemental-featured-event-teaser{% if include.dark %} is-style-dark{% endif %}">
-  <div class="featured-event-content">
-
-    <!-- Left content -->
-    <div class="content-left">
-      {% if event_title != '' %}
-        <h2>{{ event_title }}</h2>
-      {% endif %}
-
-      {% if event_description != '' %}
-        <p>{{ event_description }}</p>
-      {% endif %}
-
-      <div class="wp-block-buttons">
-        <div class="wp-block-button">
-          <a class="wp-block-button__link" href="{{ button_url | relative_url }}">
-            {{ button_text }}
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right content -->
-    <div class="content-right">
-      <time datetime="{{ datetime_attr }}">
-        <span class="date-day">{{ day }}</span>
-        <span class="date-month-year">{{ month_year }}</span>
-      </time>
-
-      {% if image_url != '' %}
-        <div class="featured-event-image">
-          <img src="{{ image_url | relative_url }}" alt="{{ image_alt | escape }}" loading="lazy" />
-        </div>
-      {% endif %}
-    </div>
-
-  </div>
+{% if title != '' %}<h2 class="fau-featured-event-teaser__title">{{ title }}</h2>{% endif %}
+{% if description != '' %}<p class="fau-featured-event-teaser__description">{{ description }}</p>{% endif %}
+{% if url != '' %}
+<div class="wp-block-buttons">
+<div class="wp-block-button is-style-tertiary">
+<a class="wp-block-button__link wp-element-button" href="{{ url | relative_url }}">{{ button_text }}</a>
 </div>
+</div>
+{% endif %}
+</div>
+{% if image_url != '' %}
+<div class="fau-featured-event-teaser__image">
+<img src="{{ image_url | relative_url }}" alt="{{ image_alt | escape }}" loading="lazy" />
+</div>
+{% endif %}
+</section>
+{% if is_dark %}</div>{% endif %}

@@ -4,6 +4,8 @@
 {% assign no_thumbs = include.no_thumbs | default: false %}
 
 {% if items and items.size > 0 %}
+{% assign is_dark = include.dark | default: false %}
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
   <nav class="fau-portal-menu" aria-label="{% if site.lang == 'de' %}Portalmenü{% else %}Portal Menu{% endif %}">
     <ul class="menu">
       {% for item in items %}
@@ -56,4 +58,5 @@
       {% endfor %}
     </ul>
   </nav>
+{% if is_dark %}</div>{% endif %}
 {% endif %}

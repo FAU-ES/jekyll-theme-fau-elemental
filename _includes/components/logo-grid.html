@@ -1,5 +1,7 @@
 {% assign logos = include.logos | default: include.items %}
 {% if logos and logos.size > 0 %}
+{% assign is_dark = include.dark | default: false %}
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
   <div class="wp-block-fau-elemental-fau-logo-grid fau-logo-grid{% if include.dark %} is-style-dark{% endif %}">
     <div class="fau-logo-grid__container">
       {% for logo in logos %}
@@ -36,4 +38,5 @@
       {% endfor %}
     </div>
   </div>
+{% if is_dark %}</div>{% endif %}
 {% endif %}
