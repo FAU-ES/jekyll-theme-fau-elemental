@@ -67,7 +67,6 @@ testimonials:
 ---
 
 
-
 {% include components/meta-headline.html text="1. Meta Headline (Light & Dark)" level="h2" %}
 {% include components/meta-headline.html text="Dark Meta Headline (dark=true)" level="h3" dark=true %}
 
@@ -125,6 +124,7 @@ testimonials:
    role="Chair of Distributed Systems"
    image="/assets/images/Demo-Cover.webp"
 %}
+
 {% include components/testimonial.html
    quote="Dark-mode testimonial variant for high-contrast highlight sections."
    author="Dr. Sarah Lindner"
