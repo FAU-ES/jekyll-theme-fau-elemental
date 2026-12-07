@@ -17,6 +17,43 @@ facts:
     button_url: "/research/"
   - symbol: "groups"
     description: "Over 650 professors and 6,000 academic staff driving interdisciplinary innovation."
+accordion_items:
+  - title: "Admission Requirements & Application Deadlines"
+    symbol: "school"
+    open: true
+    content: |
+      Applicants must hold a [Bachelor's degree]({{page.title}}) in Computer Science or a closely related discipline.
+      * **Winter Semester:** Apply by July 15
+      * **Summer Semester:** Apply by January 15
+  - title: "Module Handbook & Examination Regulations"
+    symbol: "menu_book"
+    suffix: "PO 2024"
+    content: |
+      The current module handbook and examination regulations (*Prüfungsordnung*) are published in **Campo** and **StudOn**.
+  - title: "Contact & Student Advisory Service"
+    symbol: "support_agent"
+    content: |
+      For individual study plan counseling, contact our academic advisors during Tuesday and Thursday office hours.
+
+tab_items:
+  - title: "Overview"
+    symbol: "info"
+    content: |
+      ### Research Focus
+      Our chair investigates fault-tolerant distributed systems, deterministic edge networking, and energy-proportional cloud architectures.
+  - title: "Publications"
+    symbol: "article"
+    suffix: "2026"
+    content: |
+      ### Selected Recent Papers
+      * **Deterministic Consensus over Time-Sensitive Networks**, IEEE ICDCS 2026
+      * **Carbon-Aware Scheduling for Heterogeneous Edge Clusters**, ACM EuroSys 2026
+  - title: "Teaching"
+    symbol: "science"
+    content: |
+      ### Core Lectures & Labs
+      * Distributed Systems Architecture (5 ECTS)
+      * Cloud-Native Infrastructure & Edge Computing (5 ECTS)
 ---
 
 {% include components/meta-headline.html text="1. Fact-grid" level="h2" %}
@@ -85,3 +122,10 @@ This body paragraph flows alongside the right-aligned `<aside class="pull-right"
 
 
 
+{% include components/meta-headline.html text="Accordion (Collapsible Sections)" level="h2" %}
+
+{% include elements/accordion.html id="faq-accordion" expand_all=true expand_label="Expand all" items=page.accordion_items %}
+
+{% include components/meta-headline.html text="Tabs (Tabbed Content)" level="h2" %}
+
+{% include elements/tabs.html id="chair-tabs" items=page.tab_items %}
