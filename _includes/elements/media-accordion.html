@@ -1,0 +1,85 @@
+{%- assign items = include.items | default: '' -%}
+{%- if items and items.size > 0 -%}
+{%- assign accordion_id = include.id | default: 'media-accordion-1' -%}
+{%- assign heading_level = include.heading_level | default: 3 -%}
+{%- assign view_ratio = include.view_ratio | default: '' | replace: ':', '-' -%}
+{%- assign media_align = include.media_alignment | default: 'top' | downcase | strip -%}
+{%- assign caption_align = include.caption_alignment | default: 'left' | downcase | strip -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- assign has_any_image = false -%}
+{%- assign initial_index = -1 -%}
+{%- for item in items -%}
+  {%- if item.image and item.image != '' -%}
+    {%- assign has_any_image = true -%}
+    {%- if initial_index == -1 -%}{%- assign initial_index = forloop.index0 -%}{%- endif -%}
+    {%- if item.open == true -%}{%- assign initial_index = forloop.index0 -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="{{ 'wp-block-rrze-elements-media-accordion ' | append: extra_class | strip }}">
+<div class="media-accordion {% if has_any_image %}has-images{% else %}has-no-images{% endif %}{% if view_ratio != '' %} media-accordion-{{ view_ratio }}{% endif %} media-accordion-align-{{ media_align }} media-accordion-caption-align-{{ caption_align }}">
+<div class="media-accordion__accordions">
+<div class="wp-block-rrze-elements-accordions">
+<div class="accordion" id="{{ accordion_id }}">
+{%- for item in items -%}
+{%- assign panel_id = item.id | default: accordion_id | append: '-panel-' | append: forloop.index -%}
+{%- if item.id -%}{%- assign panel_id = item.id -%}{%- endif -%}
+{%- assign button_id = panel_id | append: '-button' -%}
+{%- assign item_open = item.open | default: false -%}
+{%- if forloop.index0 == initial_index and initial_index != -1 -%}{%- assign item_open = true -%}{%- endif -%}
+{%- assign img_url = item.image | default: '' -%}
+{%- assign img_alt = item.alt | default: '' -%}
+{%- assign img_caption = item.caption | default: '' -%}
+{%- assign img_id = forloop.index -%}
+<div class="wp-block-rrze-elements-accordion">
+<div class="accordion-group">
+<h{{ heading_level }} class="accordion-heading">
+<span class="read-mode-only">{{ item.title | strip_html }}</span>
+<button class="accordion-toggle{% if item_open %} active{% endif %}" data-toggle="collapse" data-name="{{ panel_id }}" data-href="#{{ panel_id }}" type="button" aria-expanded="{% if item_open %}true{% else %}false{% endif %}" aria-controls="{{ panel_id }}" id="{{ button_id }}" data-media-accordion-image-id="{{ img_id }}" data-media-accordion-image-url="{% if img_url != '' %}{{ img_url | relative_url }}{% endif %}" data-media-accordion-image-alt="{{ img_alt | escape }}" data-media-accordion-image-caption="{{ img_caption | escape }}">{{ item.title | default: '…' }}</button>
+</h{{ heading_level }}>
+<div id="{{ panel_id }}" class="accordion-body{% if item_open %} open{% endif %}" aria-labelledby="{{ button_id }}" role="region">
+<div class="accordion-inner clearfix">
+{{ item.content | markdownify }}
+</div>
+</div>
+</div>
+</div>
+{%- endfor -%}
+</div>
+</div>
+</div>
+{%- if has_any_image -%}
+{%- for item in items -%}
+{%- if forloop.index0 == initial_index -%}
+{%- assign init_url = item.image | relative_url -%}
+{%- assign init_alt = item.alt | default: '' -%}
+{%- assign init_caption = item.caption | default: '' -%}
+{%- assign init_id = forloop.index -%}
+<figure class="wp-block-image size-large is-style-large has-overlay media-accordion__media" data-media-accordion-media data-media-accordion-image-id="{{ init_id }}" data-media-accordion-image-url="{{ init_url }}" data-media-accordion-image-alt="{{ init_alt | escape }}" data-media-accordion-image-caption="{{ init_caption | escape }}">
+<img src="{{ init_url }}" alt="{{ init_alt | escape }}" class="media-accordion__image wp-image-{{ init_id }}" data-media-accordion-image loading="lazy" decoding="async" />
+{%- if init_caption != '' -%}<figcaption class="wp-element-caption">{{ init_caption }}</figcaption>{%- endif -%}
+</figure>
+{%- endif -%}
+{%- endfor -%}
+{%- for item in items -%}
+{%- if item.image and item.image != '' -%}
+{%- assign tpl_url = item.image | relative_url -%}
+{%- assign tpl_alt = item.alt | default: '' -%}
+{%- assign tpl_caption = item.caption | default: '' -%}
+{%- assign tpl_id = forloop.index -%}
+<template data-media-accordion-template data-media-accordion-image-id="{{ tpl_id }}" data-media-accordion-image-url="{{ tpl_url }}" data-media-accordion-image-alt="{{ tpl_alt | escape }}" data-media-accordion-image-caption="{{ tpl_caption | escape }}">
+<figure class="wp-block-image size-large is-style-large has-overlay media-accordion__media" data-media-accordion-media data-media-accordion-image-id="{{ tpl_id }}" data-media-accordion-image-url="{{ tpl_url }}" data-media-accordion-image-alt="{{ tpl_alt | escape }}" data-media-accordion-image-caption="{{ tpl_caption | escape }}">
+<img src="{{ tpl_url }}" alt="{{ tpl_alt | escape }}" class="media-accordion__image wp-image-{{ tpl_id }}" data-media-accordion-image loading="lazy" decoding="async" />
+{%- if tpl_caption != '' -%}<figcaption class="wp-element-caption">{{ tpl_caption }}</figcaption>{%- endif -%}
+</figure>
+</template>
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+</div>
+</div>
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}

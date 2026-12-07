@@ -115,12 +115,43 @@ carousel_cards:
     scientific_text: "Deterministic networking and fault-tolerant edge infrastructure."
     modal_content: |
       ### Distributed Systems & Edge Lab
-      Explore our testbed hardware, open-source consensus prototypes, and current DFG research projects.
+      Explore our testbed hardware, [open-source]() consensus prototypes, and current DFG research projects.
   - subtitle: "Innovation"
     title: "Patent Leader Among German Universities"
     background_color: "#005a9f"
     url: "/news/"
-      
+media_accordion_items:
+  - title: "1. Südgelände Engineering Campus"
+    open: true
+    image: "/assets/images/hero-faculty-tf.webp"
+    alt: "Südgelände Campus"
+    caption: "Faculty of Engineering buildings on the Südgelände campus in Erlangen."
+    content: |
+      Home to Computer Science, Electrical Engineering, Mechanical Engineering, and Materials Science laboratories.
+  - title: "2. Student Life & Library Services"
+    image: "/assets/images/hero-portal.webp"
+    alt: "Students at FAU"
+    caption: "Collaborative learning spaces and digital library access."
+    content: |
+      Students collaborate across interdisciplinary project rooms, makerspaces, and digital research archives.
+
+process_items:
+  - step_label: "Step 1"
+    title: "Select Thesis Topic"
+    content: |
+      Browse open research topics or propose your own distributed systems project with a chair advisor.
+  - step_label: "Step 2"
+    title: "Official Registration"
+    content: |
+      Submit the signed registration form to the Examinations Office (*Prüfungsamt*).
+  - step_label: "Step 3"
+    title: "Implementation & Evaluation"
+    content: |
+      Build your prototype on our testbed and evaluate performance, fault tolerance, and energy efficiency.
+  - step_label: "Step 4"
+    title: "Thesis Defense"
+    content: |
+      Submit your written thesis and present your findings at the chair colloquium.
 ---
 
 {% include components/meta-headline.html text="1. Fact-grid" level="h2" %}
@@ -254,3 +285,13 @@ This paragraph is wrapped inside `content-width-limiter.html` (`width=520`, `ali
 {% endcapture %}
 
 {% include elements/content-width-limiter.html width=520 alignment="left" content=limited_copy %}
+
+
+
+{% include components/meta-headline.html text="Media Accordion (Synchronized Image + Accordion)" level="h2" %}
+
+{% include elements/media-accordion.html id="campus-media-accordion" items=page.media_accordion_items %}
+
+{% include components/meta-headline.html text="Process Steps (Numbered Workflow)" level="h2" %}
+
+{% include elements/process.html items=page.process_items %}
