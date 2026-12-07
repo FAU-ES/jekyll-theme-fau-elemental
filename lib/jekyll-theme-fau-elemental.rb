@@ -53,7 +53,7 @@ module Jekyll
         view_box = svg_content[/viewBox="([^"]+)"/, 1] || '0 0 24 24'
         inner = svg_content.sub(/\A.*?<svg[^>]*>/m, '').sub(/<\/svg>.*\z/m, '').strip
 
-        %(<svg class="#{class_attr}" viewBox="#{view_box}" fill="currentColor" aria-hidden="true">#{inner}</svg>)
+        %(<svg class="#{class_attr}" viewBox="#{view_box}" style="fill:currentColor" aria-hidden="true">#{inner}</svg>)
       end
     end
   end

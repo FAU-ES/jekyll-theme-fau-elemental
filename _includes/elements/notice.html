@@ -1,0 +1,50 @@
+{%- assign notice_content = include.content | default: include.text | default: '' -%}
+{%- if notice_content != '' -%}
+{%- assign raw_style = include.style | default: 'notice-hinweis' | downcase | strip -%}
+{%- unless raw_style contains 'notice-' -%}
+  {%- assign variation = 'notice-' | append: raw_style -%}
+{%- else -%}
+  {%- assign variation = raw_style -%}
+{%- endunless -%}
+
+{%- case variation -%}
+  {%- when 'notice-attention' -%}{%- assign mapped_icon = 'symbols warning' -%}
+  {%- when 'notice-hinweis' -%}{%- assign mapped_icon = 'symbols notifications' -%}
+  {%- when 'notice-baustelle' -%}{%- assign mapped_icon = 'symbols construction' -%}
+  {%- when 'notice-question' -%}{%- assign mapped_icon = 'symbols question_mark' -%}
+  {%- when 'notice-minus' -%}{%- assign mapped_icon = 'symbols block' -%}
+  {%- when 'notice-plus' -%}{%- assign mapped_icon = 'symbols add' -%}
+  {%- when 'notice-idea' -%}{%- assign mapped_icon = 'symbols lightbulb' -%}
+  {%- when 'notice-download' -%}{%- assign mapped_icon = 'symbols download' -%}
+  {%- when 'notice-faubox' -%}{%- assign mapped_icon = 'symbols cloud_download' -%}
+  {%- when 'notice-audio' -%}{%- assign mapped_icon = 'symbols headphones' -%}
+  {%- when 'notice-video' -%}{%- assign mapped_icon = 'symbols video_library' -%}
+  {%- when 'notice-thumbs-up' -%}{%- assign mapped_icon = 'symbols thumb_up' -%}
+  {%- when 'notice-thumbs-down' -%}{%- assign mapped_icon = 'symbols thumb_down' -%}
+  {%- else -%}{%- assign mapped_icon = 'symbols notifications' -%}
+{%- endcase -%}
+
+{%- assign custom_symbol = include.symbol | default: include.materialSymbol | default: '' | strip -%}
+{%- if custom_symbol != '' -%}
+  {%- if custom_symbol contains ' ' or custom_symbol contains '/' -%}
+    {%- assign icon_ref = custom_symbol -%}
+  {%- else -%}
+    {%- assign icon_ref = 'symbols ' | append: custom_symbol -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign icon_ref = mapped_icon -%}
+{%- endif -%}
+
+{%- assign extra_class = include.class | default: '' | strip -%}
+
+<div class="wp-block-rrze-elements-notice{% if extra_class != '' %} {{ extra_class }}{% endif %}">
+<div class="notice {{ variation }}">
+<div class="icon-box">
+{% rrze_icon name=icon_ref %}
+</div>
+<div>
+{{ notice_content | markdownify }}
+</div>
+</div>
+</div>
+{%- endif -%}

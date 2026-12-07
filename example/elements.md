@@ -22,3 +22,29 @@ facts:
 {% include components/meta-headline.html text="1. Fact-grid" level="h2" %}
 
 {% include elements/facts-grid.html title="Facts & Figures" facts=page.facts %}
+
+{% include components/meta-headline.html text="Alerts (Default, Semantic & Custom)" level="h2" %}
+
+{% include elements/alert.html style="default" content="**Default Alert:** Neutral highlight box for general announcements." %}
+{% include elements/alert.html style="info" content="**Info Alert:** Registration for the winter semester colloquium is now open." %}
+{% include elements/alert.html style="success" content="**Success Alert:** Your thesis submission has been recorded." %}
+{% include elements/alert.html style="warning" content="**Warning Alert:** Scheduled cluster maintenance this Saturday from 08:00 to 14:00." %}
+{% include elements/alert.html style="danger" content="**Danger Alert:** Access to legacy VPN endpoints will be disabled next week." %}
+{% include elements/alert.html title="Example" content="**Example Alert:** Setting `title=\"Example\"` automatically switches the alert into the labeled `.alert-example` style." %}
+{% include elements/alert.html color="#002F6C" border_color="#002F6C" light_text=true content="**Custom Color Alert:** Custom FAU blue background (`color=\"#002F6C\"`) with `light_text=true`." %}
+
+{% include components/meta-headline.html text="Notices (Icon Callouts)" level="h2" %}
+
+{% include elements/notice.html style="notice-hinweis" content="**Hinweis (`notice-hinweis`):** General notice with bell icon." %}
+{% include elements/notice.html style="notice-attention" content="**Attention (`notice-attention`):** Important deadline or prerequisite warning." %}
+{% include elements/notice.html style="notice-idea" content="**Idea / Tip (`notice-idea`):** Helpful hint for students or researchers." %}
+{% include elements/notice.html style="notice-question" content="**Question / FAQ (`notice-question`):** Clarification on common examination questions." %}
+{% include elements/notice.html style="notice-download" content="**Download (`notice-download`):** Course slides and exercise sheets are available in StudOn." %}
+{% include elements/notice.html style="notice-faubox" content="**FAUbox (`notice-faubox`):** Shared research dataset archive link." %}
+{% include elements/notice.html style="notice-baustelle" content="**Under Construction (`notice-baustelle`):** This documentation page is currently being updated." %}
+{% include elements/notice.html style="notice-plus" content="**Pro / Advantage (`notice-plus`):** Supported feature or recommended configuration." %}
+{% include elements/notice.html style="notice-minus" content="**Con / Limitation (`notice-minus`):** Deprecated option or unsupported environment." %}
+{% include elements/notice.html style="notice-audio" content="**Audio (`notice-audio`):** Recorded lecture podcast episode." %}
+{% include elements/notice.html style="notice-video" content="**Video (`notice-video`):** Walkthrough video tutorial available." %}
+{% include elements/notice.html style="notice-thumbs-up" content="**Recommended (`notice-thumbs-up`):** Best practice verified by the chair." %}
+{% include elements/notice.html style="notice-thumbs-down" content="**Not Recommended (`notice-thumbs-down`):** Known anti-pattern to avoid." %}

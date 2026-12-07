@@ -1,0 +1,46 @@
+{%- assign alert_content = include.content | default: include.text | default: '' -%}
+{%- if alert_content != '' -%}
+{%- assign raw_style = include.style | default: 'default' | downcase | strip -%}
+{%- case raw_style -%}
+  {%- when 'default', 'success', 'info', 'warning', 'danger', 'example' -%}
+    {%- assign style = raw_style -%}
+  {%- else -%}
+    {%- assign style = 'default' -%}
+{%- endcase -%}
+
+{%- assign title = include.title | default: '' | strip -%}
+{%- if title != '' -%}
+  {%- assign style = 'example' -%}
+{%- endif -%}
+
+{%- assign bg_color = include.color | default: '' | downcase | strip -%}
+{%- assign border_color = include.border_color | default: include.borderColor | default: '' | downcase | strip -%}
+{%- assign text_color = include.text_color | default: include.textColor | default: '' | downcase | strip -%}
+
+{%- assign classes = 'alert clearfix clear alert-' | append: style -%}
+{%- assign inline_styles = '' -%}
+
+{%- if style == 'default' -%}
+  {%- if bg_color != '' and bg_color != '#e9edf2' -%}
+    {%- assign inline_styles = inline_styles | append: 'background-color:' | append: bg_color | append: ';' -%}
+    {%- if text_color == '' -%}
+      {%- if include.light_text == true -%}
+        {%- assign text_color = '#ffffff' -%}
+      {%- else -%}
+        {%- assign text_color = '#000000' -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- assign inline_styles = inline_styles | append: 'color:' | append: text_color | append: ';' -%}
+    {%- if text_color == '#fff' or text_color == '#ffffff' -%}
+      {%- assign classes = classes | append: ' font-light' -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if border_color != '' -%}
+    {%- assign inline_styles = inline_styles | append: 'border:1px solid ' | append: border_color | append: ';' -%}
+  {%- endif -%}
+{%- endif -%}
+
+<div class="{{ classes }}"{% if inline_styles != '' %} style="{{ inline_styles }}"{% endif %}{% if title != '' %} title="{{ title | escape }}"{% endif %}>
+{{ alert_content | markdownify }}
+</div>
+{%- endif -%}
