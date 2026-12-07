@@ -22,7 +22,7 @@ accordion_items:
     symbol: "school"
     open: true
     content: |
-      Applicants must hold a [Bachelor's degree]({{page.title}}) in Computer Science or a closely related discipline.
+      Applicants must hold a [Bachelor's degree](page.title) in Computer Science or a closely related discipline.
       * **Winter Semester:** Apply by July 15
       * **Summer Semester:** Apply by January 15
   - title: "Module Handbook & Examination Regulations"
@@ -54,6 +54,36 @@ tab_items:
       ### Core Lectures & Labs
       * Distributed Systems Architecture (5 ECTS)
       * Cloud-Native Infrastructure & Edge Computing (5 ECTS)
+counter_items:
+  - title: "40000"
+    description: "Enrolled Students"
+    button_text: "Study Programs"
+    button_url: "/research/"
+  - title: "650"
+    description: "Professors & Chairs"
+    button_text: "Faculties"
+    button_url: "/research/"
+  - title: "265"
+    description: "Degree Programs"
+  - title: "1743"
+    description: "Year Founded"
+
+iconbox_items:
+  - symbol: "memory"
+    title: "Edge & Cloud Systems"
+    description: "Low-latency distributed architectures for industrial cyber-physical systems."
+    button_text: "Projects"
+    button_url: "/research/"
+  - symbol: "shield"
+    title: "Byzantine Fault Tolerance"
+    description: "Resilient consensus protocols verified under adversarial network conditions."
+    button_text: "Publications"
+    button_url: "/research/"
+  - symbol: "eco"
+    title: "Sustainable Computing"
+    description: "Carbon-aware workload scheduling across heterogeneous compute clusters."
+    button_text: "Lab Setup"
+    button_url: "/research/"
 ---
 
 {% include components/meta-headline.html text="1. Fact-grid" level="h2" %}
@@ -129,3 +159,11 @@ This body paragraph flows alongside the right-aligned `<aside class="pull-right"
 {% include components/meta-headline.html text="Tabs (Tabbed Content)" level="h2" %}
 
 {% include elements/tabs.html id="chair-tabs" items=page.tab_items %}
+
+{% include components/meta-headline.html text="Animated Counters (Counter Row)" level="h2" %}
+
+{% include elements/counter.html columns=4 items=page.counter_items %}
+
+{% include components/meta-headline.html text="Icon Boxes (IconBox Row)" level="h2" %}
+
+{% include elements/iconbox.html columns=3 items=page.iconbox_items %}

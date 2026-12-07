@@ -1,0 +1,36 @@
+{%- assign items = include.items | default: '' -%}
+{%- if items and items.size > 0 -%}
+{%- assign columns = include.columns | default: items.size -%}
+{%- if columns > 4 -%}{%- assign columns = 4 -%}{%- endif -%}
+{%- assign start_value = include.start_value | default: '' -%}
+{%- assign stagger = include.stagger | default: '' -%}
+{%- assign default_duration = include.duration | default: '' -%}
+{%- assign default_font_size = include.font_size | default: 'large' -%}
+{%- assign extra_class = include.class | default: '' -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="{{ 'wp-block-rrze-elements-counter-row rrze-elements-column-' | append: columns | append: ' ' | append: extra_class | strip }}">
+<section{% if start_value != '' %} data-startvalue="{{ start_value }}"{% endif %}{% if stagger != '' %} data-stagger="{{ stagger }}"{% endif %} class="rrze--counter-element">
+{%- for item in items -%}
+{%- assign item_title = item.title | default: item.value | default: '' -%}
+{%- assign item_desc = item.description | default: item.label | default: '' -%}
+{%- assign item_font = item.font_size | default: default_font_size -%}
+{%- assign item_duration = item.duration | default: default_duration -%}
+{%- assign item_stagger = item.stagger | default: stagger -%}
+{%- assign btn_url = item.button_url | default: item.url | default: '' -%}
+{%- assign btn_text = item.button_text | default: '' -%}
+{%- assign aria_label = item.aria_label | default: '' -%}
+<div class="wp-block-rrze-elements-rrze-counter">
+<div class="rrze--counter-element-container">
+<dl class="rrze-elements-counter">
+<dt><span class="fau-counter-data rrze-counter-{{ item_font }}" data-duration="{{ item_duration }}" data-stagger="{{ item_stagger }}">{{ item_title }}</span></dt>
+<dd>{{ item_desc }}{%- if btn_url != '' and btn_text != '' -%}<br /><a class="standard-btn ghost-btn" href="{{ btn_url | relative_url }}"{% if aria_label != '' %} aria-label="{{ aria_label | escape }}"{% endif %}>{{ btn_text }}</a>{%- endif -%}</dd>
+</dl>
+</div>
+</div>
+{%- endfor -%}
+</section>
+</div>
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}

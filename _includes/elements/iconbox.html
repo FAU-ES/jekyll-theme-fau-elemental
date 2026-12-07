@@ -1,0 +1,47 @@
+{%- assign items = include.items | default: '' -%}
+{%- if items and items.size > 0 -%}
+{%- assign columns = include.columns | default: items.size -%}
+{%- if columns > 4 -%}{%- assign columns = 4 -%}{%- endif -%}
+{%- assign default_font_size = include.font_size | default: 'large' -%}
+{%- assign extra_class = include.class | default: '' -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="{{ 'wp-block-rrze-elements-iconbox-row rrze-elements-column-' | append: columns | append: ' ' | append: extra_class | strip }}">
+<section class="rrze--iconbox-element">
+{%- for item in items -%}
+{%- assign item_title = item.title | default: '' -%}
+{%- assign item_desc = item.description | default: '' -%}
+{%- assign item_font = item.font_size | default: default_font_size -%}
+{%- assign btn_url = item.button_url | default: item.url | default: '' -%}
+{%- assign btn_text = item.button_text | default: '' -%}
+{%- assign aria_label = item.aria_label | default: '' -%}
+{%- assign raw_icon = item.symbol | default: item.icon | default: '' -%}
+{%- assign icon_ref = '' -%}
+{%- assign icon_class = '' -%}
+{%- if raw_icon != '' -%}
+  {%- if raw_icon contains ' ' or raw_icon contains '/' -%}
+    {%- assign icon_ref = raw_icon -%}
+    {%- assign icon_class = 'fa fa-' | append: raw_icon | replace: ' ', ' fa-' -%}
+  {%- else -%}
+    {%- assign icon_ref = 'symbols ' | append: raw_icon -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if item_title != '' and item_desc != '' and icon_ref != '' -%}
+<div class="rrze--iconbox-entry">
+<div class="rrze--iconbox-element-container">
+<div class="rrze-iconbox-icon"><span>{% rrze_icon name=icon_ref class=icon_class %}</span></div>
+<div class="rrze-iconbox-content">
+<dl class="rrze-elements-iconbox">
+<dt><span class="fau-iconbox-data rrze-iconbox-{{ item_font }}">{{ item_title }}</span></dt>
+<dd>{{ item_desc }}{%- if btn_url != '' and btn_text != '' -%}<br /><a class="standard-btn ghost-btn" href="{{ btn_url | relative_url }}"{% if aria_label != '' %} aria-label="{{ aria_label | escape }}"{% endif %}>{{ btn_text }}</a>{%- endif -%}</dd>
+</dl>
+</div>
+</div>
+</div>
+{%- endif -%}
+{%- endfor -%}
+</section>
+</div>
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}
