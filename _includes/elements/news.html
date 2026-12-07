@@ -1,0 +1,98 @@
+{%- assign posts_source = include.posts | default: site.posts -%}
+{%- assign filter_cat = include.category | default: include.cat | default: '' | strip -%}
+{%- assign filter_tag = include.tag | default: '' | strip -%}
+{%- assign max_posts = include.number | default: include.num | default: 6 | plus: 0 -%}
+{%- assign display = include.display | default: '' | downcase | strip -%}
+{%- assign columns = include.columns | default: 0 | plus: 0 -%}
+{%- assign section_title = include.title | default: '' | strip -%}
+{%- assign hstart = include.hstart | default: 2 | plus: 0 -%}
+{%- assign hide_meta = include.hide_meta | default: false -%}
+{%- assign hide_date = include.hide_date | default: hide_meta -%}
+{%- assign hide_category = include.hide_category | default: hide_meta -%}
+{%- assign hide_thumbnail = include.hide_thumbnail | default: false -%}
+{%- assign hide_teaser = include.hide_teaser | default: false -%}
+{%- assign img_float = include.imgfloat | default: 'left' | downcase | strip -%}
+{%- assign img_first = include.img_first | default: false -%}
+{%- assign more_url = include.more_url | default: '' | strip -%}
+{%- assign more_label = include.more_label | default: 'More news' | strip -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if filter_cat != '' -%}
+  {%- assign posts_source = posts_source | where_exp: "p", "p.categories contains filter_cat" -%}
+{%- endif -%}
+{%- if filter_tag != '' -%}
+  {%- assign posts_source = posts_source | where_exp: "p", "p.tags contains filter_tag" -%}
+{%- endif -%}
+
+{%- assign float_class = 'float-left' -%}
+{%- if img_float == 'right' -%}{%- assign float_class = 'float-right' -%}{%- endif -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+{%- if posts_source and posts_source.size > 0 -%}
+  {%- if display == 'list' or display == 'table' -%}
+    {%- if section_title != '' -%}<h{{ hstart }} class="section-title">{{ section_title }}</h{{ hstart }}>{%- endif -%}
+    <ul class="rrze-elements-news{% if display == 'table' %} news-table{% endif %}{% if extra_class != '' %} {{ extra_class }}{% endif %}">
+    {%- for post in posts_source limit: max_posts -%}
+      {%- assign post_url = post.external_link | default: post.url -%}
+      <li>
+      {%- unless hide_date -%}<span class="news-date">{{ post.date | date: "%d.%m.%Y" }}: </span>{%- endunless -%}
+      <a href="{{ post_url | relative_url }}" rel="bookmark" class="news-title">{{ post.title }}</a>
+      </li>
+    {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <section class="{{ 'rrze-elements-news blogroll ' | append: extra_class | strip }}">
+    {%- if section_title != '' -%}
+      <h{{ hstart }} class="section-title">{{ section_title }}</h{{ hstart }}>
+      {%- assign hstart = hstart | plus: 1 -%}
+    {%- endif -%}
+    {%- if more_url != '' -%}
+      <div class="more-posts"><a class="standard-btn xsmall-btn primary-btn" href="{{ more_url | relative_url }}">{{ more_label }}{% rrze_icon name="symbols arrow_forward" class="news-link-icon" %}</a></div>
+    {%- endif -%}
+    {%- if columns > 0 -%}<div class="rrze-elements elements-columns cols-{{ columns }}">{%- endif -%}
+    {%- for post in posts_source limit: max_posts -%}
+      {%- assign post_url = post.external_link | default: post.url -%}
+      {%- assign post_img = post.image | default: post.teaser_image | default: '' -%}
+      {%- assign aria_id = 'aria-news-' | append: forloop.index -%}
+      {%- if columns > 0 -%}<div class="column colspan-1">{%- endif -%}
+      <article class="news-item clear clearfix post cf" aria-labelledby="{{ aria_id }}" itemscope itemtype="http://schema.org">
+      {%- if post_img != '' and hide_thumbnail == false and img_first -%}
+        <div class="entry-thumbnail ratio-landscape {{ float_class }}" aria-hidden="true" role="presentation">
+        <meta itemprop="image" content="{{ post_img | relative_url }}">
+        <a href="{{ post_url | relative_url }}" tabindex="-1"><img src="{{ post_img | relative_url }}" alt="{{ post.title | escape }}" loading="lazy"></a>
+        </div>
+      {%- endif -%}
+      <header class="entry-header">
+      <h{{ hstart }} class="entry-title" id="{{ aria_id }}" itemprop="headline"><a href="{{ post_url | relative_url }}" rel="bookmark" itemprop="url">{{ post.title }}</a></h{{ hstart }}>
+      </header>
+      <div class="entry-meta">
+      {%- unless hide_date -%}
+        <div class="entry-date" itemprop="datePublished" content="{{ post.date | date: '%Y-%m-%d' }}">{% rrze_icon name="symbols calendar_month" class="news-meta-icon" %}{{ post.date | date: "%d.%m.%Y" }}</div>
+      {%- endunless -%}
+      {%- if hide_category == false and post.categories.size > 0 -%}
+        <div class="entry-cats">{% rrze_icon name="symbols sell" class="news-meta-icon" %}<span>{{ post.categories | join: ' / ' }}</span></div>
+      {%- endif -%}
+      </div>
+      {%- if post_img != '' and hide_thumbnail == false and img_first == false -%}
+        <div class="entry-thumbnail ratio-landscape {{ float_class }}">
+        <meta itemprop="image" content="{{ post_img | relative_url }}">
+        <img src="{{ post_img | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
+        </div>
+      {%- endif -%}
+      {%- unless hide_teaser -%}
+        <div class="entry-content" itemprop="description">
+        {{ post.excerpt | strip_html | truncatewords: 40 }}
+        <a class="read-more-link" href="{{ post_url | relative_url }}">Read more{% rrze_icon name="symbols arrow_forward" class="news-link-icon" %}</a>
+        </div>
+      {%- endunless -%}
+      </article>
+      {%- if columns > 0 -%}</div>{%- endif -%}
+    {%- endfor -%}
+    {%- if columns > 0 -%}</div>{%- endif -%}
+    </section>
+  {%- endif -%}
+{%- else -%}
+  <p>{% if site.lang == 'de' %}Keine Beiträge gefunden.{% else %}No posts found.{% endif %}</p>
+{%- endif -%}
+{%- if is_dark -%}</div>{%- endif -%}

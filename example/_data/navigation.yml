@@ -24,6 +24,8 @@ main_menu:
     url: "/elements/"
   - title: "News & Archive"
     url: "/news/"
+  - title: "News Elements"
+    url: "/news-elements/"
   - title: "Heroes"
     url: "/heroes/"
     children:
