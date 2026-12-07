@@ -48,3 +48,40 @@ facts:
 {% include elements/notice.html style="notice-video" content="**Video (`notice-video`):** Walkthrough video tutorial available." %}
 {% include elements/notice.html style="notice-thumbs-up" content="**Recommended (`notice-thumbs-up`):** Best practice verified by the chair." %}
 {% include elements/notice.html style="notice-thumbs-down" content="**Not Recommended (`notice-thumbs-down`):** Known anti-pattern to avoid." %}
+
+{% include components/meta-headline.html text="Call to Action (CTA)" level="h2" %}
+
+{% include elements/cta.html
+   title="Apply for the Master's Program in Computer Science"
+   subtitle="Applications for the upcoming winter semester are open until July 15."
+   button_text="Start Application"
+   button_url="/research/"
+%}
+
+{% include elements/cta.html
+   title="Join Our Distributed Systems Research Group"
+   subtitle="We regularly offer student assistantships (HiWi) and Bachelor's/Master's thesis topics."
+   image="/assets/images/hero-faculty-tf.webp"
+   alt="Südgelände Campus"
+   button_text="View Open Topics"
+   button_url="/research/"
+   dark=true
+%}
+
+{% include components/meta-headline.html text="Insertion (Pull-Aside Box)" level="h2" %}
+
+{% capture insertion_body %}
+* **Location:** Martensstr. 3, Erlangen
+* **Office Hours:** Tue & Thu, 10:00–12:00
+{% endcapture %}
+
+{% include elements/insertion.html
+   alignment="right"
+   title="Quick Facts"
+   content=insertion_body
+%}
+
+This body paragraph flows alongside the right-aligned `<aside class="pull-right">` insertion block. Insertion boxes highlight tangential notes, definitions, or contact details without interrupting the main reading column.
+
+
+

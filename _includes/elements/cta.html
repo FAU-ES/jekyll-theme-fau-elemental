@@ -1,0 +1,65 @@
+{%- assign title = include.title | default: '' | strip -%}
+{%- assign subtitle = include.subtitle | default: '' | strip -%}
+{%- assign button_text = include.button_text | default: include.buttonText | default: '' | strip -%}
+{%- assign button_url = include.button_url | default: include.buttonUrl | default: '' | strip -%}
+{%- assign image_url = include.image | default: include.url | default: '' | strip -%}
+{%- assign image_alt = include.alt | default: '' | strip -%}
+{%- assign background = include.background | default: '' | strip -%}
+{%- assign wrapper_class = include.class | default: '' | strip -%}
+{%- assign aria_label = include.aria_label | default: include.ariaLabel | default: '' | strip -%}
+{%- assign is_search = include.is_search | default: include.isSearch | default: false -%}
+{%- assign show_button = include.show_button | default: true -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if include.icon == '' -%}
+  {%- assign icon_ref = '' -%}
+{%- else -%}
+  {%- assign icon_ref = include.icon | default: 'solid arrow-right' | strip -%}
+{%- endif -%}
+
+{%- if image_url != '' -%}
+  {%- assign url_class = 'has-image' -%}
+{%- else -%}
+  {%- assign url_class = 'no-image' -%}
+{%- endif -%}
+
+{%- assign new_tab = false -%}
+{%- if include.new_tab == true or include.target == '_blank' -%}
+  {%- assign new_tab = true -%}
+{%- endif -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="{{ 'wp-block-rrze-elements-cta ' | append: wrapper_class | strip }}">
+<div class="{{ 'rrze-elements-cta ' | append: url_class | append: ' ' | append: background | strip }}">
+<div class="cta-content">
+{%- if title != '' -%}<span class="cta-title">{{ title }}</span>{%- endif -%}
+{%- if subtitle != '' -%}<span class="cta-subtitle">{{ subtitle }}</span>{%- endif -%}
+</div>
+{%- if image_url != '' -%}
+<div class="cta-image"><img src="{{ image_url | relative_url }}" alt="{{ image_alt | escape }}" decoding="async" loading="lazy" /></div>
+{%- endif -%}
+{%- if is_search -%}
+{%- assign search_action = include.search_action | default: button_url | default: '/' -%}
+{%- assign search_param = include.search_parameter | default: 'q' -%}
+{%- assign placeholder = include.placeholder | default: 'Search for...' -%}
+{%- assign add_link = include.additional_link | default: '' -%}
+{%- assign add_link_text = include.additional_link_text | default: add_link -%}
+{%- assign input_id = include.id | default: 'cta-search-input' -%}
+<div class="cta-search-container">
+<form role="search" aria-label="Search on {{ search_action }}" method="get" class="cta-search searchform" action="{{ search_action | relative_url }}">
+<label for="{{ input_id }}">Please enter the search term:</label>
+<input id="{{ input_id }}" type="text" value="" name="{{ search_param }}" placeholder="{{ placeholder | escape }}" required>
+<button type="submit" enterkeyhint="search">{% if icon_ref != '' %}{% rrze_icon name=icon_ref class="rrze-elements-cta-icon" %}{% endif %}<span class="sr-only">Find</span></button>
+</form>
+{%- if add_link != '' -%}
+<div class="extended-search-link"><a href="{{ add_link | relative_url }}" class="standard-btn primary-btn xsmall-btn">{{ add_link_text }}</a></div>
+{%- endif -%}
+</div>
+{%- elsif show_button and button_text != '' -%}
+<div class="cta-button-container">
+<a href="{{ button_url | relative_url }}" class="btn cta-button"{% if aria_label != '' %} aria-label="{{ aria_label | escape }}"{% endif %}{% if new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ button_text }}{% if icon_ref != '' %}{% rrze_icon name=icon_ref class="rrze-elements-cta-icon" %}{% endif %}</a>
+</div>
+{%- endif -%}
+</div>
+</div>
+{%- if is_dark -%}</div>{%- endif -%}

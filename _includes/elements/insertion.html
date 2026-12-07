@@ -1,0 +1,15 @@
+{%- assign insertion_title = include.title | default: '' | strip -%}
+{%- assign insertion_content = include.content | default: include.text | default: '' -%}
+{%- if insertion_title != '' or insertion_content != '' -%}
+{%- assign alignment = include.alignment | default: 'right' | downcase | strip -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign classes = 'wp-block-rrze-elements-insertion pull-' | append: alignment -%}
+{%- if extra_class != '' -%}
+  {%- assign classes = classes | append: ' ' | append: extra_class -%}
+{%- endif -%}
+
+<aside class="{{ classes | strip }}">
+{%- if insertion_title != '' -%}<h3>{{ insertion_title }}</h3>{%- endif -%}
+{%- if insertion_content != '' -%}{{ insertion_content | markdownify }}{%- endif -%}
+</aside>
+{%- endif -%}
