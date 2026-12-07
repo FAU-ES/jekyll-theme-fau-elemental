@@ -1,0 +1,56 @@
+{%- assign items = include.items | default: '' -%}
+{%- if items and items.size > 0 -%}
+{%- assign title = include.title | default: '' | strip -%}
+{%- assign heading_level = include.heading_level | default: 2 -%}
+{%- assign card_height = include.height | default: 420 -%}
+{%- assign card_style = include.style | default: 'scientific' -%}
+{%- assign uid = include.id | default: 'content-slider-1' -%}
+{%- assign label = title -%}
+{%- if label == '' -%}
+  {%- if site.lang == 'de' -%}{%- assign label = 'Inhalts-Slider' -%}{%- else -%}{%- assign label = 'Content Slider' -%}{%- endif -%}
+{%- endif -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<section class="{{ 'rrze-elements-blocks__content-slider wp-block-rrze-elements-content-slider ' | append: extra_class | strip }}" aria-label="{{ label | escape }}" aria-roledescription="{% if site.lang == 'de' %}Karussell{% else %}Carousel{% endif %}">
+{%- if title != '' -%}
+<h{{ heading_level }} class="rrze-elements-blocks__content-slider-heading">{{ title }}</h{{ heading_level }}>
+{%- endif -%}
+<div class="rrze-elements-blocks__content-slider-viewport" id="{{ uid }}" tabindex="0" role="group" aria-label="{{ label | escape }}">
+<div class="rrze-elements-blocks__content-slider-track">
+{%- for item in items -%}
+{%- assign item_modal_id = uid | append: '-modal-' | append: forloop.index -%}
+{%- assign item_style = item.style | default: card_style -%}
+{% include elements/info-card.html
+   id=item_modal_id
+   style=item_style
+   height=card_height
+   title=item.title
+   subtitle=item.subtitle
+   image=item.image
+   tablet_image=item.tablet_image
+   mobile_image=item.mobile_image
+   alt=item.alt
+   url=item.url
+   modal_content=item.modal_content
+   scientific_text=item.scientific_text
+   background_color=item.background_color
+   text_color=item.text_color
+   overlay=item.overlay
+%}
+{%- endfor -%}
+</div>
+</div>
+<div class="rrze-elements-blocks__content-slider-navigation">
+<button type="button" data-slider-direction="-1" aria-controls="{{ uid }}" aria-label="{% if site.lang == 'de' %}Vorherige Karte{% else %}Previous card{% endif %}">
+<span aria-hidden="true">&larr;</span>
+</button>
+<span class="rrze-elements-blocks__content-slider-position" aria-live="polite" aria-atomic="true"></span>
+<button type="button" data-slider-direction="1" aria-controls="{{ uid }}" aria-label="{% if site.lang == 'de' %}Nächste Karte{% else %}Next card{% endif %}">
+<span aria-hidden="true">&rarr;</span>
+</button>
+</div>
+</section>
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}

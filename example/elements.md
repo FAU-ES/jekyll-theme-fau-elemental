@@ -96,6 +96,31 @@ timeline_items:
     content: |
       Expansion of interdisciplinary research clusters in distributed computing, AI, and sustainable energy systems.
 
+carousel_cards:
+  - subtitle: "Campus Erlangen"
+    title: "Faculty of Engineering"
+    image: "/assets/images/hero-faculty-tf.webp"
+    alt: "Südgelände Campus"
+    overlay: true
+    url: "/research/"
+  - subtitle: "Student Life"
+    title: "Over 40,000 Students Worldwide"
+    image: "/assets/images/hero-portal.webp"
+    alt: "Students at FAU"
+    overlay: true
+    url: "/research/"
+  - subtitle: "Research Excellence"
+    title: "Distributed Systems & Edge Lab"
+    background_color: "#04316a"
+    scientific_text: "Deterministic networking and fault-tolerant edge infrastructure."
+    modal_content: |
+      ### Distributed Systems & Edge Lab
+      Explore our testbed hardware, open-source consensus prototypes, and current DFG research projects.
+  - subtitle: "Innovation"
+    title: "Patent Leader Among German Universities"
+    background_color: "#005a9f"
+    url: "/news/"
+      
 ---
 
 {% include components/meta-headline.html text="1. Fact-grid" level="h2" %}
@@ -212,3 +237,20 @@ Our testbed combines deterministic Time-Sensitive Networking (TSN) switches with
 {% include components/meta-headline.html text="Timeline (Chronological Milestones)" level="h2" %}
 
 {% include elements/timeline.html items=page.timeline_items %}
+
+
+{% include components/meta-headline.html text="Carousel (Feature Card Slider)" level="h2" %}
+
+{% include elements/carousel.html id="fau-carousel" title="Discover FAU" items=page.carousel_cards %}
+
+{% include components/meta-headline.html text="Content Slider (Scientific Card Track)" level="h2" %}
+
+{% include elements/content-slider.html id="fau-content-slider" title="Research Highlights" items=page.carousel_cards %}
+
+{% include components/meta-headline.html text="Content Width Limiter" level="h2" %}
+
+{% capture limited_copy %}
+This paragraph is wrapped inside `content-width-limiter.html` (`width=520`, `alignment="left"`), constraining line length to an optimal reading measure (`~65ch`) even inside full-width sections.
+{% endcapture %}
+
+{% include elements/content-width-limiter.html width=520 alignment="left" content=limited_copy %}

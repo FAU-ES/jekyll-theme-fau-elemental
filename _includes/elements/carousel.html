@@ -1,0 +1,62 @@
+{%- assign items = include.items | default: '' -%}
+{%- if items and items.size > 0 -%}
+{%- assign title = include.title | default: '' | strip -%}
+{%- assign heading_level = include.heading_level | default: 2 -%}
+{%- assign card_height = include.height | default: 520 -%}
+{%- assign card_style = include.style | default: 'marketing' -%}
+{%- assign uid = include.id | default: 'carousel-1' -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<section class="{{ 'rrze-elements-blocks__carousel wp-block-rrze-elements-carousel ' | append: extra_class | strip }}" style="--card-height: {{ card_height }}px;" data-hover-overlay-target="0.5">
+{%- if title != '' -%}
+<div class="rrze-elements-blocks__carousel-section-header">
+<h{{ heading_level }} class="rrze-elements-blocks__carousel-section-header-headline" id="{{ uid }}-header">{{ title }}</h{{ heading_level }}>
+</div>
+{%- endif -%}
+<div id="{{ uid }}-content" class="rrze-elements-blocks__carousel-container">
+<div class="rrze-elements-blocks__carousel-content">
+<ul{% if title != '' %} aria-labelledby="{{ uid }}-header"{% endif %} role="list" class="rrze-elements-blocks__carousel-content-list">
+{%- for item in items -%}
+{%- assign item_modal_id = uid | append: '-modal-' | append: forloop.index -%}
+{%- assign item_style = item.style | default: card_style -%}
+{% include elements/info-card.html
+   list_item=true
+   id=item_modal_id
+   style=item_style
+   height=card_height
+   title=item.title
+   subtitle=item.subtitle
+   image=item.image
+   tablet_image=item.tablet_image
+   mobile_image=item.mobile_image
+   alt=item.alt
+   url=item.url
+   modal_content=item.modal_content
+   scientific_text=item.scientific_text
+   background_color=item.background_color
+   text_color=item.text_color
+   overlay=item.overlay
+%}
+{%- endfor -%}
+</ul>
+</div>
+<div class="rrze-elements-blocks__carousel-navigation">
+<ul class="rrze-elements-blocks__carousel-navigation-container">
+<li class="rrze-elements-blocks__carousel_navigation-button-container">
+<button class="rrze-elements-blocks_carousel_navigation_button" aria-label="{% if site.lang == 'de' %}Zurück im {{ title }} Karussell{% else %}Previous in {{ title }} carousel{% endif %}" type="button">
+<svg xmlns="http://w3.org" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>
+</button>
+</li>
+<li class="rrze-elements-blocks__carousel_navigation-button-container">
+<button class="rrze-elements-blocks_carousel_navigation_button" aria-label="{% if site.lang == 'de' %}Weiter im {{ title }} Karussell{% else %}Next in {{ title }} carousel{% endif %}" type="button">
+<svg xmlns="http://w3.org" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>
+</button>
+</li>
+</ul>
+</div>
+</div>
+</section>
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}

@@ -23,6 +23,16 @@
 {%- assign extra_class = include.class | default: '' | strip -%}
 {%- assign is_dark = include.dark | default: false -%}
 
+{%- assign is_list_item = include.list_item | default: false -%}
+{%- assign tag = 'div' -%}
+{%- assign layout_attr = 'standalone' -%}
+{%- assign list_classes = '' -%}
+{%- if is_list_item -%}
+  {%- assign tag = 'li' -%}
+  {%- assign layout_attr = 'list' -%}
+  {%- assign list_classes = ' rrze-elements-blocks__carousel-content-list-item' -%}
+{%- endif -%}
+
 {%- assign has_action = false -%}
 {%- if url != '' or modal_content != '' -%}{%- assign has_action = true -%}{%- endif -%}
 {%- assign has_bg_img = false -%}
@@ -33,7 +43,7 @@
 {%- endcapture -%}
 
 {%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
-<div class="{{ 'rrze-elements-blocks__info-card wp-block-rrze-elements-info-card is-style-' | append: card_style | append: ' ' | append: extra_class | strip }}" style="{{ card_vars | strip }}" data-card-layout="standalone" data-card-appearance="{{ card_style }}" data-card-has-action="{{ has_action }}">
+<{{ tag }} class="{{ 'rrze-elements-blocks__info-card wp-block-rrze-elements-info-card is-style-' | append: card_style | append: list_classes | append: ' ' | append: extra_class | strip }}" style="{{ card_vars | strip }}" data-card-layout="{{ layout_attr }}" data-card-appearance="{{ card_style }}" data-card-has-action="{{ has_action }}"{% if is_list_item %} role="listitem"{% endif %}>
 <div class="rrze-elements-blocks__carousel_feature-card-bg">
 <div class="rrze-elements-blocks__carousel_feature_card-content" style="--marketing-content-justify: {{ justify }}; --marketing-content-align: {{ align }}; --marketing-content-text-align: {{ text_align }};">
 {%- if subtitle != '' -%}<h3 class="rrze-elements-blocks__carousel_feature_card_subtitle">{{ subtitle }}</h3>{%- endif -%}
@@ -87,6 +97,5 @@
 </div>
 </dialog>
 {%- endif -%}
-</div>
+</{{ tag }}>
 {%- if is_dark -%}</div>{%- endif -%}
-

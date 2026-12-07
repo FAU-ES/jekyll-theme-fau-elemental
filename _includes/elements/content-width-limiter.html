@@ -1,0 +1,18 @@
+{%- assign limiter_content = include.content | default: include.text | default: '' -%}
+{%- if limiter_content != '' -%}
+{%- assign width = include.width | default: 560 | plus: 0 -%}
+{%- assign char_width = width | times: 0.125 | round -%}
+{%- assign alignment = include.alignment | default: 'center' | downcase | strip -%}
+{%- if alignment == 'left' -%}
+  {%- assign margin_css = 'margin-right: auto;' -%}
+{%- elsif alignment == 'right' -%}
+  {%- assign margin_css = 'margin-left: auto;' -%}
+{%- else -%}
+  {%- assign margin_css = 'margin: 0 auto;' -%}
+{%- endif -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+
+<div class="{{ 'limit-width wp-block-rrze-elements-contentwidthlimiter ' | append: extra_class | strip }}" style="max-width: min({{ char_width }}ch, 100%); {{ margin_css }}">
+{{ limiter_content | markdownify }}
+</div>
+{%- endif -%}
