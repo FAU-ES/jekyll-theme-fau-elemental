@@ -1,0 +1,102 @@
+{%- assign items = include.items | default: nil -%}
+{%- assign single_title = include.title | default: '' | strip -%}
+{%- assign single_content = include.content | default: '' -%}
+{%- assign base_id = include.id | default: 'collapse-1' -%}
+{%- assign accordion_id = include.accordion_id | default: base_id | append: '-group' -%}
+{%- assign heading_level = include.heading_level | default: 3 -%}
+{%- assign faq_schema = include.faq_schema | default: false -%}
+{%- assign expand_all = include.expand_all | default: false -%}
+{%- assign expand_label = include.expand_label | default: 'Expand all' -%}
+{%- assign default_color = include.color | default: '' | strip -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign accordion_class = include.accordion_class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- if items and items.size > 0 -%}
+  {%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+  <div class="{{ 'wp-block-rrze-elements-collapsibles ' | append: extra_class | strip }}"{% if faq_schema %} itemscope itemtype="https://schema.org"{% endif %}>
+  <div class="{{ 'accordion ' | append: accordion_class | strip }}" id="{{ accordion_id }}">
+  {%- if expand_all -%}
+  <div class="button-container-right">
+  <button class="expand-all standard-btn primary-btn xsmall-btn" data-status="closed" type="button">{{ expand_label }}</button>
+  </div>
+  {%- endif -%}
+  {%- for item in items -%}
+    {%- assign item_title = item.title | default: '…' -%}
+    {%- assign item_suffix = item.suffix | default: '' | strip -%}
+    {%- assign item_color = item.color | default: default_color | strip -%}
+    {%- assign item_open = item.open | default: false -%}
+    {%- assign jump_name = item.id | default: base_id | append: '-' | append: forloop.index -%}
+    {%- if item.id -%}{%- assign jump_name = item.id -%}{%- endif -%}
+    {%- assign button_id = jump_name -%}
+    {%- assign region_id = jump_name | append: '-section' -%}
+    {%- assign raw_icon = item.symbol | default: item.icon | default: '' | strip -%}
+    {%- assign icon_ref = '' -%}
+    {%- assign icon_class = '' -%}
+    {%- if raw_icon != '' -%}
+      {%- if raw_icon contains ' ' or raw_icon contains '/' -%}
+        {%- assign icon_ref = raw_icon -%}
+        {%- assign icon_class = 'fa fa-' | append: raw_icon | replace: ' ', ' fa-' -%}
+      {%- else -%}
+        {%- assign icon_ref = 'symbols ' | append: raw_icon -%}
+      {%- endif -%}
+    {%- endif -%}
+    <div class="wp-block-rrze-elements-collapse">
+    <div class="{{ 'accordion-group ' | append: item_color | strip }}"{% if faq_schema %} itemscope itemprop="mainEntity" itemtype="https://schema.org"{% endif %}>
+    <h{{ heading_level }} class="accordion-heading">
+    <button class="accordion-toggle{% if item_open %} active{% endif %}" data-toggle="collapse" data-name="{{ jump_name }}" data-href="#{{ jump_name }}" type="button" aria-expanded="{% if item_open %}true{% else %}false{% endif %}" aria-controls="{{ region_id }}" id="{{ button_id }}">
+    {%- if icon_ref != '' -%}{% rrze_icon name=icon_ref class=icon_class %}{%- endif -%}
+    {%- if faq_schema -%}<span itemprop="name">{{ item_title }}</span>{%- else -%}{{ item_title }}{%- endif -%}
+    {%- if item_suffix != '' -%}<span class="accordion-suffix">{{ item_suffix }}</span>{%- endif -%}
+    </button>
+    </h{{ heading_level }}>
+    <div id="{{ region_id }}" class="accordion-body{% if item_open %} open{% endif %}" aria-labelledby="{{ button_id }}" role="region" name="{{ jump_name }}"{% if faq_schema %} itemscope itemprop="acceptedAnswer" itemtype="https://schema.org"{% endif %}>
+    <div class="accordion-inner clearfix"{% if faq_schema %} itemprop="text"{% endif %}>
+    {{ item.content | markdownify }}
+    </div>
+    </div>
+    </div>
+    </div>
+  {%- endfor -%}
+  </div>
+  </div>
+  {%- if is_dark -%}</div>{%- endif -%}
+{%- elsif single_title != '' or single_content != '' -%}
+  {%- assign item_suffix = include.suffix | default: '' | strip -%}
+  {%- assign item_open = include.open | default: false -%}
+  {%- assign button_id = base_id -%}
+  {%- assign region_id = base_id | append: '-section' -%}
+  {%- assign raw_icon = include.symbol | default: include.icon | default: '' | strip -%}
+  {%- assign icon_ref = '' -%}
+  {%- assign icon_class = '' -%}
+  {%- if raw_icon != '' -%}
+    {%- if raw_icon contains ' ' or raw_icon contains '/' -%}
+      {%- assign icon_ref = raw_icon -%}
+      {%- assign icon_class = 'fa fa-' | append: raw_icon | replace: ' ', ' fa-' -%}
+    {%- else -%}
+      {%- assign icon_ref = 'symbols ' | append: raw_icon -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+  <div class="{{ 'wp-block-rrze-elements-collapsibles ' | append: extra_class | strip }}"{% if faq_schema %} itemscope itemtype="https://schema.org"{% endif %}>
+  <div class="{{ 'accordion ' | append: accordion_class | strip }}" id="{{ accordion_id }}">
+  <div class="wp-block-rrze-elements-collapse">
+  <div class="{{ 'accordion-group ' | append: default_color | strip }}"{% if faq_schema %} itemscope itemprop="mainEntity" itemtype="https://schema.org"{% endif %}>
+  <h{{ heading_level }} class="accordion-heading">
+  <button class="accordion-toggle{% if item_open %} active{% endif %}" data-toggle="collapse" data-name="{{ base_id }}" data-href="#{{ base_id }}" type="button" aria-expanded="{% if item_open %}true{% else %}false{% endif %}" aria-controls="{{ region_id }}" id="{{ button_id }}">
+  {%- if icon_ref != '' -%}{% rrze_icon name=icon_ref class=icon_class %}{%- endif -%}
+  {%- if faq_schema -%}<span itemprop="name">{{ single_title | default: '…' }}</span>{%- else -%}{{ single_title | default: '…' }}{%- endif -%}
+  {%- if item_suffix != '' -%}<span class="accordion-suffix">{{ item_suffix }}</span>{%- endif -%}
+  </button>
+  </h{{ heading_level }}>
+  <div id="{{ region_id }}" class="accordion-body{% if item_open %} open{% endif %}" aria-labelledby="{{ button_id }}" role="region" name="{{ base_id }}"{% if faq_schema %} itemscope itemprop="acceptedAnswer" itemtype="https://schema.org"{% endif %}>
+  <div class="accordion-inner clearfix"{% if faq_schema %} itemprop="text"{% endif %}>
+  {{ single_content | markdownify }}
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  {%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}

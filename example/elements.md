@@ -295,3 +295,30 @@ This paragraph is wrapped inside `content-width-limiter.html` (`width=520`, `ali
 {% include components/meta-headline.html text="Process Steps (Numbered Workflow)" level="h2" %}
 
 {% include elements/process.html items=page.process_items %}
+
+
+
+{% include components/meta-headline.html text="Standalone Collapse (With FAQ Microdata)" level="h2" %}
+
+{% capture collapse_answer %}
+Yes. All `_includes/elements/` components accept standard Markdown inside `content` and automatically inherit FAU-Elemental typography and dark-mode styles.
+{% endcapture %}
+
+{% include elements/collapse.html
+   id="faq-single-collapse"
+   symbol="help"
+   title="Can standalone collapsible panels include Schema.org FAQ microdata?"
+   suffix="FAQ"
+   faq_schema=true
+   content=collapse_answer
+%}
+
+{% include components/meta-headline.html text="Text Columns (Multi-Column Flowing Text)" level="h2" %}
+
+{% capture flowing_columns_text %}
+Multi-column text layout (`columns.html`) automatically balances long narrative passages across multiple newspaper-style columns separated by a subtle vertical rule (`column-rule`). When the viewport narrows on tablet or mobile screens, CSS `columns` collapses gracefully back into a single readable column without requiring manual column breaks.
+
+This is ideal for conference abstracts, chair histories, legal notices, or structured overview text where balanced vertical height improves scanability.
+{% endcapture %}
+
+{% include elements/columns.html columns=2 width=240 content=flowing_columns_text %}

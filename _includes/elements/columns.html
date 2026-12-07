@@ -1,0 +1,72 @@
+{%- assign col_content = include.content | default: include.text | default: '' -%}
+{%- if col_content != '' -%}
+{%- assign num_cols = include.columns | default: 2 -%}
+{%- assign col_width = include.width | default: '240px' -%}
+{%- unless col_width contains 'px' or col_width contains 'em' or col_width contains 'rem' or col_width contains 'ch' or col_width contains '%' -%}
+  {%- assign col_width = col_width | append: 'px' -%}
+{%- endunless -%}
+{%- assign variation = include.style | default: '' | downcase | strip -%}
+{%- assign has_alert = false -%}
+{%- case variation -%}
+  {%- when 'success', 'info', 'warning', 'danger', 'example' -%}
+    {%- assign has_alert = true -%}
+{%- endcase -%}
+
+{%- assign show_rule = include.rule | default: true -%}
+{%- assign border_color = include.border_color | default: '' | downcase | strip -%}
+{%- assign rule_color = include.rule_color | default: border_color | default: 'var(--color-ContentBorders, #C3C3CB)' | strip -%}
+{%- assign has_border = false -%}
+{%- if has_alert == false and border_color != '' -%}
+  {%- assign has_border = true -%}
+{%- endif -%}
+
+{%- assign bg_color = include.color | default: '' | downcase | strip -%}
+{%- assign color_slug = include.color_slug | default: '' | strip -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- assign styles = 'columns:' | append: col_width | append: ' ' | append: num_cols | append: ';' -%}
+{%- if show_rule -%}
+  {%- assign styles = styles | append: 'column-rule:1px solid ' | append: rule_color | append: ';' -%}
+{%- else -%}
+  {%- assign styles = styles | append: 'column-rule:none;' -%}
+{%- endif -%}
+{%- if has_border -%}
+  {%- assign styles = styles | append: 'border:1px solid ' | append: border_color | append: ';' -%}
+{%- endif -%}
+
+{%- assign inner_class = 'rrze-elements-blocks-text-column' -%}
+{%- unless has_border -%}{%- assign inner_class = inner_class | append: ' no-border' -%}{%- endunless -%}
+{%- if has_alert == false and color_slug != '' -%}{%- assign inner_class = inner_class | append: ' bg-' | append: color_slug -%}{%- endif -%}
+
+{%- if has_alert == false and bg_color != '' -%}
+  {%- assign styles = styles | append: 'background-color:' | append: bg_color | append: ';' -%}
+  {%- if include.light_text == true -%}
+    {%- assign styles = styles | append: 'color:#ffffff;' -%}
+    {%- assign inner_class = inner_class | append: ' has-custom-background font-light' -%}
+  {%- else -%}
+    {%- assign styles = styles | append: 'color:#000000;' -%}
+    {%- assign inner_class = inner_class | append: ' has-custom-background' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if has_alert == false and (bg_color != '' or has_border) -%}
+  {%- assign styles = styles | append: 'padding:0.8em;' -%}
+{%- endif -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="{{ 'elements-textcolumns ' | append: extra_class | strip }}">
+{%- if has_alert -%}
+  <div class="alert clearfix clear alert-{{ variation }}">
+  <div class="{{ inner_class }}" style="{{ styles }}">
+  {{ col_content | markdownify }}
+  </div>
+  </div>
+{%- else -%}
+  <div class="{{ inner_class }}" style="{{ styles }}">
+  {{ col_content | markdownify }}
+  </div>
+{%- endif -%}
+</div>
+{%- if is_dark -%}</div>{%- endif -%}
+{%- endif -%}
