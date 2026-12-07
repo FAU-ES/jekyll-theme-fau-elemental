@@ -84,6 +84,18 @@ iconbox_items:
     description: "Carbon-aware workload scheduling across heterogeneous compute clusters."
     button_text: "Lab Setup"
     button_url: "/research/"
+
+timeline_items:
+  - title: "1743 — University Foundation"
+    content: |
+      Friedrich, Margrave of Brandenburg-Bayreuth, founds the university in Bayreuth before relocating it to Erlangen.
+  - title: "1966 — Faculty of Engineering Established"
+    content: |
+      FAU becomes the first classical German university to integrate a full Faculty of Engineering (*Technische Fakultät*).
+  - title: "2026 — High-Tech Agenda & Edge Labs"
+    content: |
+      Expansion of interdisciplinary research clusters in distributed computing, AI, and sustainable energy systems.
+
 ---
 
 {% include components/meta-headline.html text="1. Fact-grid" level="h2" %}
@@ -167,3 +179,36 @@ This body paragraph flows alongside the right-aligned `<aside class="pull-right"
 {% include components/meta-headline.html text="Icon Boxes (IconBox Row)" level="h2" %}
 
 {% include elements/iconbox.html columns=3 items=page.iconbox_items %}
+
+{% include components/meta-headline.html text="Info Cards (Link & Modal Variants)" level="h2" %}
+
+{% include elements/info-card.html
+   id="info-card-link"
+   subtitle="Research Infrastructure"
+   title="High-Performance Edge & Cloud Testbed"
+   image="/assets/images/hero-faculty-tf.webp"
+   alt="Südgelände Campus"
+   overlay=true
+   url="/research/"
+%}
+
+{% capture info_card_modal %}
+### Cluster Hardware & Capabilities
+
+Our testbed combines deterministic Time-Sensitive Networking (TSN) switches with heterogeneous ARM and x86 edge nodes for reproducible distributed systems experiments.
+{% endcapture %}
+
+{% include elements/info-card.html
+   id="info-card-modal"
+   style="scientific"
+   subtitle="Interactive Modal Card"
+   title="Click '+' to Open Fullscreen Details"
+   image="/assets/images/hero-portal.webp"
+   alt="Students at FAU"
+   scientific_text="Figure 1: Interactive scientific InfoCard with expandable modal dialog."
+   modal_content=info_card_modal
+%}
+
+{% include components/meta-headline.html text="Timeline (Chronological Milestones)" level="h2" %}
+
+{% include elements/timeline.html items=page.timeline_items %}

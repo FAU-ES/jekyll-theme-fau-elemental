@@ -1,0 +1,92 @@
+{%- assign title = include.title | default: '' | strip -%}
+{%- assign subtitle = include.subtitle | default: '' | strip -%}
+{%- assign desktop_img = include.image | default: include.desktop_image | default: '' | strip -%}
+{%- assign tablet_img = include.tablet_image | default: '' | strip -%}
+{%- assign mobile_img = include.mobile_image | default: '' | strip -%}
+{%- assign alt = include.alt | default: '' | strip -%}
+{%- assign url = include.url | default: '' | strip -%}
+{%- assign modal_content = include.modal_content | default: include.content | default: '' -%}
+{%- assign scientific_text = include.scientific_text | default: '' | strip -%}
+{%- assign card_style = include.style | default: 'marketing' | downcase | strip -%}
+{%- assign bg_color = include.background_color | default: '#04316a' | strip -%}
+{%- assign text_color = include.text_color | default: '#fff' | strip -%}
+{%- assign card_height = include.height | default: 380 -%}
+{%- assign content_width = include.content_width | default: 360 -%}
+{%- assign object_fit = include.object_fit | default: 'cover' | strip -%}
+{%- assign text_shadow = include.text_shadow | default: true -%}
+{%- assign overlay_enabled = include.overlay | default: false -%}
+{%- assign overlay_gradient = include.overlay_gradient | default: 'linear-gradient(160deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.05) 70%)' -%}
+{%- assign justify = include.justify | default: 'center' -%}
+{%- assign align = include.align | default: 'flex-start' -%}
+{%- assign text_align = include.text_align | default: 'left' -%}
+{%- assign modal_id = include.id | default: 'rrze-elements-modal-1' -%}
+{%- assign extra_class = include.class | default: '' | strip -%}
+{%- assign is_dark = include.dark | default: false -%}
+
+{%- assign has_action = false -%}
+{%- if url != '' or modal_content != '' -%}{%- assign has_action = true -%}{%- endif -%}
+{%- assign has_bg_img = false -%}
+{%- if desktop_img != '' or tablet_img != '' or mobile_img != '' -%}{%- assign has_bg_img = true -%}{%- endif -%}
+
+{%- capture card_vars -%}
+--card-height: {{ card_height }}px;--background-color: {{ bg_color }};--desktop-text-color: {{ text_color }};--tablet-text-color: {{ text_color }};--mobile-text-color: {{ text_color }};--image-object-fit: {{ object_fit }};--rrze-card-overlay-gradient: {{ overlay_gradient }};--rrze-card-size: {{ content_width }}px;--desktop-object-position: 50% 50%;--tablet-object-position: 50% 50%;--mobile-object-position: 50% 50%;{% if text_shadow and has_bg_img %}--card-text-shadow: 1px 1px 2px #222;{% else %}--card-text-shadow: none;{% endif %}
+{%- endcapture -%}
+
+{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="{{ 'rrze-elements-blocks__info-card wp-block-rrze-elements-info-card is-style-' | append: card_style | append: ' ' | append: extra_class | strip }}" style="{{ card_vars | strip }}" data-card-layout="standalone" data-card-appearance="{{ card_style }}" data-card-has-action="{{ has_action }}">
+<div class="rrze-elements-blocks__carousel_feature-card-bg">
+<div class="rrze-elements-blocks__carousel_feature_card-content" style="--marketing-content-justify: {{ justify }}; --marketing-content-align: {{ align }}; --marketing-content-text-align: {{ text_align }};">
+{%- if subtitle != '' -%}<h3 class="rrze-elements-blocks__carousel_feature_card_subtitle">{{ subtitle }}</h3>{%- endif -%}
+{%- if title != '' -%}<p class="rrze-elements-blocks__carousel_feature_card_text">{{ title }}</p>{%- endif -%}
+<div class="rrze-elements-blocks__carousel_feature_card_bg"{% if overlay_enabled %} data-background-overlay="true"{% endif %} style="--rrze-card-overlay-gradient: {{ overlay_gradient }};">
+<figure class="rrze-elements-blocks__carousel_feature_card_bg_figure">
+<picture class="rrze-elements-blocks__carousel_feature_card_bg_figure_picture">
+{%- if mobile_img != '' -%}<source srcset="{{ mobile_img | relative_url }}" media="(max-width: 734px)" />{%- endif -%}
+{%- if tablet_img != '' -%}<source srcset="{{ tablet_img | relative_url }}" media="(max-width: 1024px)" />{%- endif -%}
+{%- if desktop_img != '' -%}<img src="{{ desktop_img | relative_url }}" alt="{{ alt | escape }}" loading="lazy" />{%- endif -%}
+</picture>
+</figure>
+<span class="rrze-elements-blocks__carousel_feature_card_bg_overlay" aria-hidden="true"></span>
+</div>
+{%- if has_action -%}
+{%- if url != '' -%}
+<a href="{{ url | relative_url }}" class="rrze-elements-blocks__carousel_feature_card_link" aria-label="Open card link">
+<div class="rrze-elements-blocks__carousel_feature_card_link_control_container">
+<span class="rrze-elements-blocks__carousel_feature_card_link_control_icon-container">
+<svg class="rrze-elements-blocks__carousel_feature_card_link_control_icon" xmlns="http://w3.org" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>
+</span>
+</div>
+</a>
+{%- else -%}
+<button type="button" class="rrze-elements-blocks__carousel_feature_card_link" aria-haspopup="dialog" aria-controls="{{ modal_id }}" data-modal-id="{{ modal_id }}" aria-label="Show more information">
+<span class="rrze-elements-blocks__carousel_feature_card_link_control_container">
+<span class="rrze-elements-blocks__carousel_feature_card_link_control_icon-container">
+<svg class="rrze-elements-blocks__carousel_feature_card_link_control_icon" xmlns="http://w3.org" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-120v-320H120v-80h320v-320h80v320h320v80H520v320h-80Z"/></svg>
+</span>
+</span>
+</button>
+{%- endif -%}
+{%- endif -%}
+</div>
+</div>
+{%- if scientific_text != '' -%}
+<div class="rrze-elements-blocks__carousel_feature_card_scientific-text">
+{{ scientific_text | markdownify }}
+</div>
+{%- endif -%}
+{%- if url == '' and modal_content != '' -%}
+<dialog id="{{ modal_id }}" class="rrze-elements-blocks-fullscreen-modal">
+<div class="rrze-elements-blocks-modal-overlay" data-modal-overlay>
+<div class="rrze-elements-blocks-modal-content" tabindex="-1">
+<button type="button" class="rrze-elements-blocks-close-modal rrze-elements-blocks-close-modal--icon" aria-label="Close">
+<svg xmlns="http://w3.org" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+</button>
+{{ modal_content | markdownify }}
+<button type="button" class="rrze-elements-blocks-close-modal"><svg xmlns="http://w3.org" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg> Close</button>
+</div>
+</div>
+</dialog>
+{%- endif -%}
+</div>
+{%- if is_dark -%}</div>{%- endif -%}
+
