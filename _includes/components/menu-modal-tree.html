@@ -12,36 +12,43 @@
   {% if item.children and item.children.size > 0 and allow_submenus %}
     {% assign has_children = true %}
   {% endif %}
-
   {% assign item_full_url = item.url | relative_url %}
   {% assign is_current = false %}
   {% if page.url == item.url or page.url == item_full_url %}
     {% assign is_current = true %}
   {% endif %}
+  {% assign faculty_slug = item.faculty | default: item.color | default: '' | downcase | strip %}
+  {% assign li_classes = 'menu-item' %}
+  {% if has_children %}
+    {% assign li_classes = li_classes | append: ' menu-item-has-children' %}
+  {% endif %}
+  {% if is_current %}
+    {% assign li_classes = li_classes | append: ' current-menu-item' %}
+  {% endif %}
+  {% if faculty_slug != '' %}
+    {% assign li_classes = li_classes | append: ' faculty-' | append: faculty_slug %}
+  {% endif %}
+  {% if item.class %}
+    {% assign li_classes = li_classes | append: ' ' | append: item.class %}
+  {% endif %}
 
-  <li id="menu-item-{{ item_id }}"
-      class="menu-item{% if hierarchy %} menu-item-depth-{{ depth }}{% endif %}{% if has_children %} menu-item-has-children has-children{% if hierarchy %} menu-item-expanded{% endif %}{% endif %}{% if is_current %} current-menu-item{% endif %}"
-      data-menu-url="{{ item_full_url }}"
-      data-menu-item-id="{{ item_id }}">
-
+  <li class="{{ li_classes | strip }}" data-menu-item-id="{{ item_id }}"{% if item.url %} data-menu-url="{{ item_full_url }}"{% endif %}>
     {% if has_children %}
       {% assign submenu_id = 'submenu-' | append: item_id %}
       <button type="button"
-        class="menu-modal__submenu-toggle menu-modal__submenu-row"
+        class="menu-modal__submenu-toggle"
         aria-expanded="false"
-        {% unless hierarchy %}aria-controls="{{ submenu_id }}" aria-haspopup="true"{% endunless %}
-        aria-label="{% if site.lang == 'de' %}Untermenü {{ item.title }} öffnen{% else %}Open {{ item.title }} submenu{% endif %}"
-        data-parent-url="{{ item_full_url }}"
-        data-parent-title="{{ item.title | escape }}">
+        aria-controls="{{ submenu_id }}"
+        data-parent-title="{{ item.title | escape }}"
+        {% if item.url %}data-parent-url="{{ item_full_url }}"{% endif %}>
         <span class="menu-modal__item-title">{{ item.title }}</span>
         <span class="menu-modal__submenu-arrow" aria-hidden="true"></span>
       </button>
-
-      <ul class="sub-menu{% if hierarchy %} sub-menu--level-{{ depth }}{% endif %}" id="{{ submenu_id }}">
+      <ul id="{{ submenu_id }}" class="sub-menu" style="display: none;">
         {% include components/menu-modal-tree.html items=item.children prefix=item_id depth=next_depth hierarchy=hierarchy allow_submenus=true %}
       </ul>
     {% else %}
-      <a href="{{ item_full_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      <a href="{{ item_full_url }}"{% if is_current %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
     {% endif %}
   </li>
 {% endfor %}

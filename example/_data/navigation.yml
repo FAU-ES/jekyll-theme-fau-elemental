@@ -46,16 +46,6 @@ services_menu:
   - title: "University Library"
     url: "https://fau.de"
 
-structure_menu:
-  - title: "Friedrich-Alexander-Universität"
-    url: "https://fau.de"
-    children:
-      - title: "Faculty of Engineering (TF)"
-        url: "https://fau.de"
-        children:
-          - title: "Department of Computer Science"
-            url: "https://fau.de"
-
 search_options_menu:
   - title: "FAU UnivIS Directory"
     url: "https://fau.de"

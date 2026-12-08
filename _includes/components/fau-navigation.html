@@ -4,8 +4,9 @@
   {% assign has_services = true %}
 {% endif %}
 
+{% assign structure_items = site.data.structure | default: site.data.navigation.structure_menu %}
 {% assign has_structure = false %}
-{% if site.data.navigation.structure_menu and site.data.navigation.structure_menu.size > 0 %}
+{% if structure_items and structure_items.size > 0 %}
   {% assign has_structure = true %}
 {% endif %}
 

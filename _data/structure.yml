@@ -1,0 +1,17 @@
+- title: "Friedrich-Alexander-Universität"
+  url: "https://fau.eu"
+  children:
+    - title: "Faculty of Engineering (TF)"
+      url: "https://fau.eu"
+      faculty: "tf"
+      children:
+        - title: "Department of Computer Science"
+          url: "https://fau.eu"
+    - title: "Faculty of Sciences (NF)"
+      url: "https://fau.eu"
+      faculty: "nat"
+      children:
+        - title: "Department of Computer Science"
+          url: "https://fau.eu"
+
+

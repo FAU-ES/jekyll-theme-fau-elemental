@@ -27,8 +27,9 @@
   </div>
 {% endif %}
 
-{% comment %} 2. STRUCTURE MODAL (if structure_menu exists in _data/navigation.yml) {% endcomment %}
-{% if site.data.navigation.structure_menu and site.data.navigation.structure_menu.size > 0 %}
+{% comment %} 2. STRUCTURE MODAL (reads _data/structure.yml first, falls back to _data/navigation.yml) {% endcomment %}
+{% assign structure_items = site.data.structure | default: site.data.navigation.structure_menu %}
+{% if structure_items and structure_items.size > 0 %}
   <div id="structure-modal" class="menu-meta-nav__modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="structure-modal-title" aria-describedby="structure-modal-description">
     <h2 id="structure-modal-title" class="screen-reader-text">{% if site.lang == "de" %}Struktur{% else %}Structure{% endif %}</h2>
     <div id="structure-modal-description" class="screen-reader-text">
@@ -49,7 +50,7 @@
       </div>
       <div class="menu-meta-nav__modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Struktur{% else %}Structure{% endif %}">
         <ul class="menu-meta-nav__menu menu-meta-nav__menu--hierarchy">
-          {% include components/menu-modal-tree.html items=site.data.navigation.structure_menu prefix="structure" hierarchy=true allow_submenus=true %}
+          {% include components/menu-modal-tree.html items=structure_items prefix="structure" hierarchy=true allow_submenus=true %}
         </ul>
       </div>
     </div>
