@@ -11,10 +11,10 @@
       <div class="menu-meta-nav__modal__header">
         <button type="button" class="menu-meta-nav__modal__back-btn u-hidden" aria-label="{% if site.lang == 'de' %}Zurück zum Hauptmenü{% else %}Back to main menu{% endif %}">
           <span class="menu-meta-nav__modal__back-icon" aria-hidden="true"></span>
-          <span class="menu-meta-nav__modal__back-text">{% if site.lang == "de" %}Zurück{% else %}Back{% endif %}</span>
+          <span class="menu-meta-nav__modal__back-text">{% if site.lang == 'de' %}Zurück{% else %}Back{% endif %}</span>
         </button>
         <button type="button" class="menu-meta-nav__modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
-          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span>{% if site.lang == 'de' %}Schließen{% else %}Close{% endif %}</span>
           <span class="menu-meta-nav__modal__close-icon" aria-hidden="true"></span>
         </button>
       </div>
@@ -41,14 +41,32 @@
       <div class="menu-meta-nav__modal__header">
         <button type="button" class="menu-meta-nav__modal__back-btn u-hidden" aria-label="{% if site.lang == 'de' %}Zurück zum Hauptmenü{% else %}Back to main menu{% endif %}">
           <span class="menu-meta-nav__modal__back-icon" aria-hidden="true"></span>
-          <span class="menu-meta-nav__modal__back-text">{% if site.lang == "de" %}Zurück{% else %}Back{% endif %}</span>
+          <span class="menu-meta-nav__modal__back-text">{% if site.lang == 'de' %}Zurück{% else %}Back{% endif %}</span>
         </button>
         <button type="button" class="menu-meta-nav__modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
-          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span>{% if site.lang == 'de' %}Schließen{% else %}Close{% endif %}</span>
           <span class="menu-meta-nav__modal__close-icon" aria-hidden="true"></span>
         </button>
       </div>
       <div class="menu-meta-nav__modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Struktur{% else %}Structure{% endif %}">
+        {% if site.fau_theme.orga_breadcrumb and site.fau_theme.orga_breadcrumb.size > 0 %}
+          <div class="fau-elemental-breadcrumb">
+            <nav class="orga-breadcrumb" aria-label="{% if site.lang == 'de' %}Organisatorische Navigation{% else %}Organizational Navigation{% endif %}">
+              <ol class="breadcrumblist" itemscope itemtype="https://schema.org">
+                {% for crumb in site.fau_theme.orga_breadcrumb %}
+                  <li itemprop="itemListElement" itemscope itemtype="https://schema.org">
+                    {% if crumb.url %}
+                      <a itemprop="item" href="{{ crumb.url | relative_url }}"><span itemprop="name">{{ crumb.title }}</span></a>
+                    {% else %}
+                      <span itemprop="name">{{ crumb.title }}</span>
+                    {% endif %}
+                    <meta itemprop="position" content="{{ forloop.index }}">
+                  </li>
+                {% endfor %}
+              </ol>
+            </nav>
+          </div>
+        {% endif %}
         <ul class="menu-meta-nav__menu menu-meta-nav__menu--hierarchy">
           {% include components/menu-modal-tree.html items=structure_items prefix="structure" hierarchy=true allow_submenus=true %}
         </ul>
@@ -70,14 +88,14 @@
       <div class="menu-website-modal__header">
         <button type="button" class="menu-website-modal__back-btn u-hidden" aria-label="{% if site.lang == 'de' %}Zurück zum Hauptmenü{% else %}Back to main menu{% endif %}">
           <span class="menu-website-modal__back-icon" aria-hidden="true"></span>
-          <span class="menu-website-modal__back-text">{% if site.lang == "de" %}Zurück{% else %}Back{% endif %}</span>
+          <span class="menu-website-modal__back-text">{% if site.lang == 'de' %}Zurück{% else %}Back{% endif %}</span>
         </button>
         <button type="button" class="menu-website-modal__close-btn" aria-label="{% if site.lang == 'de' %}Menü schließen{% else %}Close menu{% endif %}">
-          <span>{% if site.lang == "de" %}Schließen{% else %}Close{% endif %}</span>
+          <span>{% if site.lang == 'de' %}Schließen{% else %}Close{% endif %}</span>
           <span class="menu-website-modal__close-icon" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="menu-website-modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Website-Menü{% else %}Website Menu{% endif %}">
+      <div class="menu-website-modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Hauptmenü{% else %}Main navigation{% endif %}">
         <ul class="menu-website-modal__menu menu-website-modal__menu--header-primary-menu">
           {% include components/menu-modal-tree.html items=site.data.navigation.main_menu prefix="main" allow_submenus=true %}
         </ul>
@@ -89,15 +107,22 @@
         {% endif %}
 
         {% if site.fau_theme.language_switcher and site.fau_theme.language_switcher.size > 0 %}
-          <div class="menu-website-modal__language-switcher fau-language-switcher-wrapper">
-            <div class="widget rrze-multilang-widget">
-              <ul>
-                {% for lang in site.fau_theme.language_switcher %}
-                  <li class="{% if site.lang == lang.code %}current-lang{% endif %}">
-                    <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}">{{ lang.label }}</a>
-                  </li>
-                {% endfor %}
-              </ul>
+          <div class="menu-website-modal__language-switcher">
+            <div class="fau-language-switcher-wrapper">
+              <div class="widget rrze-multilang-widget">
+                <ul>
+                  {% for lang in site.fau_theme.language_switcher %}
+                    <li>
+                      <a href="{{ lang.url | relative_url }}"
+                         hreflang="{{ lang.code }}"
+                         lang="{{ lang.code }}"
+                         {% if site.lang == lang.code %}class="current-lang" aria-current="page"{% endif %}>
+                        {{ lang.label }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
             </div>
           </div>
         {% endif %}
