@@ -1,6 +1,0 @@
-[submodule "upstream"]
-	path = upstream
-	url = https://github.com/RRZE-Webteam/FAU-Elemental
-[submodule "upstream-elements"]
-	path = upstream-elements
-	url = https://github.com/RRZE-Webteam/rrze-elements-blocks.git
