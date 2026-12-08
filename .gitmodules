@@ -1,0 +1,9 @@
+[submodule "upstream/FAU-Elemental"]
+	path = upstream/FAU-Elemental
+	url = https://github.com/RRZE-Webteam/FAU-Elemental.git
+[submodule "upstream/rrze-elements-blocks"]
+	path = upstream/rrze-elements-blocks
+	url = https://github.com/RRZE-Webteam/rrze-elements-blocks.git
+[submodule "upstream/fau-orga-breadcrumb"]
+	path = upstream/fau-orga-breadcrumb
+	url = https://github.com/RRZE-Webteam/fau-orga-breadcrumb.git

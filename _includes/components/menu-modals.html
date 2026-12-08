@@ -27,8 +27,12 @@
   </div>
 {% endif %}
 
-{% comment %} 2. STRUCTURE MODAL (reads _data/structure.yml first, falls back to _data/navigation.yml) {% endcomment %}
-{% assign structure_items = site.data.structure | default: site.data.navigation.structure_menu %}
+{% comment %} 2. STRUCTURE MODAL (language-aware: _data/structure_de.yml or _data/structure_en.yml) {% endcomment %}
+{% if site.lang == 'de' %}
+  {% assign structure_items = site.data.structure_de | default: site.data.structure_en | default: site.data.structure | default: site.data.navigation.structure_menu %}
+{% else %}
+  {% assign structure_items = site.data.structure_en | default: site.data.structure | default: site.data.navigation.structure_menu %}
+{% endif %}
 {% if structure_items and structure_items.size > 0 %}
   <div id="structure-modal" class="menu-meta-nav__modal u-hidden" tabindex="-1" aria-modal="true" role="dialog" aria-hidden="true" aria-labelledby="structure-modal-title" aria-describedby="structure-modal-description">
     <h2 id="structure-modal-title" class="screen-reader-text">{% if site.lang == "de" %}Struktur{% else %}Structure{% endif %}</h2>
@@ -49,23 +53,65 @@
         </button>
       </div>
       <div class="menu-meta-nav__modal__content" role="navigation" aria-label="{% if site.lang == 'de' %}Struktur{% else %}Structure{% endif %}">
-        {% if site.fau_theme.orga_breadcrumb and site.fau_theme.orga_breadcrumb.size > 0 %}
-          <div class="fau-elemental-breadcrumb">
-            <nav class="orga-breadcrumb" aria-label="{% if site.lang == 'de' %}Organisatorische Navigation{% else %}Organizational Navigation{% endif %}">
-              <ol class="breadcrumblist" itemscope itemtype="https://schema.org">
-                {% for crumb in site.fau_theme.orga_breadcrumb %}
-                  <li itemprop="itemListElement" itemscope itemtype="https://schema.org">
-                    {% if crumb.url %}
-                      <a itemprop="item" href="{{ crumb.url | relative_url }}"><span itemprop="name">{{ crumb.title }}</span></a>
-                    {% else %}
-                      <span itemprop="name">{{ crumb.title }}</span>
+        {% assign target_orga_id = site.fau_theme.orga_id | default: '' | strip %}
+        {% if target_orga_id != '' %}
+          {% assign crumb_l1 = nil %}
+          {% assign crumb_l2 = nil %}
+          {% assign crumb_l3 = nil %}
+          {% for n1 in structure_items %}
+            {% if n1.id == target_orga_id %}{% assign crumb_l1 = n1 %}{% endif %}
+            {% if n1.children %}
+              {% for n2 in n1.children %}
+                {% if n2.id == target_orga_id %}
+                  {% assign crumb_l1 = n1 %}
+                  {% assign crumb_l2 = n2 %}
+                {% endif %}
+                {% if n2.children %}
+                  {% for n3 in n2.children %}
+                    {% if n3.id == target_orga_id %}
+                      {% assign crumb_l1 = n1 %}
+                      {% assign crumb_l2 = n2 %}
+                      {% assign crumb_l3 = n3 %}
                     {% endif %}
-                    <meta itemprop="position" content="{{ forloop.index }}">
+                  {% endfor %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+          {% if crumb_l1 %}
+            <div class="fau-elemental-breadcrumb">
+              <nav class="orga-breadcrumb" aria-label="{% if site.lang == 'de' %}Organisatorische Navigation{% else %}Organizational Navigation{% endif %}">
+                <ol class="breadcrumblist" itemscope itemtype="https://schema.org">
+                  {% assign pos = 1 %}
+                  <li itemprop="itemListElement" itemscope itemtype="https://schema.org">
+                    <a itemprop="item" href="{% if site.lang == 'de' %}https://fau.de{% else %}https://fau.eu{% endif %}"><span itemprop="name">{% if site.lang == 'de' %}Friedrich-Alexander-Universität{% else %}Friedrich-Alexander University{% endif %}</span></a>
+                    <meta itemprop="position" content="{{ pos }}">
                   </li>
-                {% endfor %}
-              </ol>
-            </nav>
-          </div>
+                  {% if crumb_l1.id != '0000000000' and crumb_l1.id != 'fakultaeten' %}
+                    {% assign pos = pos | plus: 1 %}
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org">
+                      {% if crumb_l1.url and crumb_l1.url != '' %}<a itemprop="item" href="{{ crumb_l1.url }}"><span itemprop="name">{{ crumb_l1.title }}</span></a>{% else %}<span itemprop="name">{{ crumb_l1.title }}</span>{% endif %}
+                      <meta itemprop="position" content="{{ pos }}">
+                    </li>
+                  {% endif %}
+                  {% if crumb_l2 %}
+                    {% assign pos = pos | plus: 1 %}
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org">
+                      {% if crumb_l2.url and crumb_l2.url != '' %}<a itemprop="item" href="{{ crumb_l2.url }}"><span itemprop="name">{{ crumb_l2.title }}</span></a>{% else %}<span itemprop="name">{{ crumb_l2.title }}</span>{% endif %}
+                      <meta itemprop="position" content="{{ pos }}">
+                    </li>
+                  {% endif %}
+                  {% if crumb_l3 %}
+                    {% assign pos = pos | plus: 1 %}
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org">
+                      {% if crumb_l3.url and crumb_l3.url != '' %}<a itemprop="item" href="{{ crumb_l3.url }}"><span itemprop="name">{{ crumb_l3.title }}</span></a>{% else %}<span itemprop="name">{{ crumb_l3.title }}</span>{% endif %}
+                      <meta itemprop="position" content="{{ pos }}">
+                    </li>
+                  {% endif %}
+                </ol>
+              </nav>
+            </div>
+          {% endif %}
         {% endif %}
         <ul class="menu-meta-nav__menu menu-meta-nav__menu--hierarchy">
           {% include components/menu-modal-tree.html items=structure_items prefix="structure" hierarchy=true allow_submenus=true %}

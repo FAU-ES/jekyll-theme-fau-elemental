@@ -1,33 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# --- 1. Sync FAU-Elemental Theme (existing steps) ---
-# 1. Pull latest changes from FAU-Elemental
+# 1. Pull latest changes from all upstream submodules
 git submodule update --remote --merge
 
-# 2. Install dependencies and build WP assets
-cd upstream
-npm ci
-npm run build
-cd ..
-
-# 3. Sync static assets and compiled CSS/JS while preserving local assets/js/
-rm -rf assets/build assets/images assets/fonts assets/svg
-mkdir -p assets/build assets/js
-cp -R upstream/assets/* assets/
-cp -R upstream/build/* assets/build/
-
-# mkdir -p assets/vendor
-# cp upstream/node_modules/@wordpress/block-library/build-style/style.css assets/vendor/wp-block-library.css
-
-# Rewrite ../../assets/ to ../../ in compiled CSS so fonts/icons resolve cleanly
-find assets/build -name "*.css" -exec sed -i 's|\.\./\.\./assets/|../../|g' {} +
-
-# --- 2. Build & Sync RRZE Elements Blocks ---
-if [ -d "upstream-elements" ]; then
-  echo "Building upstream-elements (rrze-elements-blocks)..."
+# 2. Build & Sync FAU-Elemental Theme (upstream/FAU-elemental)
+if [ -d "upstream/FAU-Elemental" ]; then
+  echo "Building upstream/FAU-Elemental..."
   (
-    cd upstream-elements
+    cd upstream/FAU-Elemental
+    npm ci
+    npm run build
+  )
+
+  rm -rf assets/build assets/images assets/fonts assets/svg
+  mkdir -p assets/build assets/js
+  cp -R upstream/FAU-Elemental/assets/* assets/
+  cp -R upstream/FAU-Elemental/build/* assets/build/
+
+  # Rewrite ../../assets/ to ../../ in compiled CSS so fonts/icons resolve cleanly
+  find assets/build -name "*.css" -exec sed -i 's|\.\./\.\./assets/|../../|g' {} +
+fi
+
+# 3. Build & Sync RRZE Elements Blocks (upstream/rrze-elements-blocks)
+if [ -d "upstream/rrze-elements-blocks" ]; then
+  echo "Building upstream/rrze-elements-blocks..."
+  (
+    cd upstream/rrze-elements-blocks
     npm install --no-audit --no-fund
     npm run build
   )
@@ -35,30 +34,63 @@ if [ -d "upstream-elements" ]; then
   rm -rf assets/build/elements
   mkdir -p assets/build/elements
 
-  # Copy compiled block frontend CSS/JS and shared assets (excluding editor-only index.js / editor.css)
-  if [ -d "upstream-elements/build" ]; then
+  if [ -d "upstream/rrze-elements-blocks/build" ]; then
     rsync -av \
       --exclude='*.map' \
       --exclude='*.php' \
       --exclude='index.js' \
       --exclude='index.css' \
       --exclude='*-rtl.css' \
-      upstream-elements/build/ assets/build/elements/
+      upstream/rrze-elements-blocks/build/ assets/build/elements/
   fi
 
-  # Copy static plugin assets (e.g., SVG sprites / icons) if present
-  if [ -d "upstream-elements/assets" ]; then
-    mkdir -p assets/build/elements/assets
-    rsync -av upstream-elements/assets/ assets/build/elements/assets/
-  fi
-
-  if [ -d "upstream-elements/src/_shared/icons/sprites/material-symbols" ]; then
-    mkdir -p assets/build/elements/assets/svg/symbols
+  # Sync Material Symbols SVGs used by {% rrze_icon name="symbols ..." %}
+  mkdir -p assets/build/elements/assets/svg/symbols
+  if [ -d "upstream/rrze-elements-blocks/src/_shared/icons/symbols" ]; then
     rsync -av --include='*.svg' --exclude='*' \
-      upstream-elements/src/_shared/icons/sprites/material-symbols/ \
+      upstream/rrze-elements-blocks/src/_shared/icons/symbols/ \
+      assets/build/elements/assets/svg/symbols/
+  elif [ -d "upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols" ]; then
+    rsync -av --include='*.svg' --exclude='*' \
+      upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols/ \
       assets/build/elements/assets/svg/symbols/
   fi
 
+
+
+
+  if [ -d "upstream/rrze-elements-blocks/assets" ]; then
+    mkdir -p assets/build/elements/assets
+    rsync -av upstream/rrze-elements-blocks/assets/ assets/build/elements/assets/
+  fi
+
+  if [ -d "upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols" ]; then
+    mkdir -p assets/build/elements/assets/svg/symbols
+    rsync -av --include='*.svg' --exclude='*' \
+      upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols/ \
+      assets/build/elements/assets/svg/symbols/
+  fi
 fi
 
-echo "Upstream assets/ and assets/build/ synced successfully."
+# 4. Sync FAU Orga Breadcrumb assets & generate structure YAMLs
+if [ -d "upstream/fau-orga-breadcrumb" ]; then
+  echo "Syncing upstream/fau-orga-breadcrumb..."
+  (
+    cd upstream/fau-orga-breadcrumb
+    npm ci
+    npm run build
+  )
+
+  rm -rf assets/build/orga-breadcrumb
+  mkdir -p assets/build/orga-breadcrumb
+
+  if [ -d "upstream/fau-orga-breadcrumb/build" ]; then
+    cp upstream/fau-orga-breadcrumb/build/fau-orga-breadcrumb.css assets/build/orga-breadcrumb/
+    cp upstream/fau-orga-breadcrumb/build/fau-orga-breadcrumb.js assets/build/orga-breadcrumb/
+    cp upstream/fau-orga-breadcrumb/build/modal-cleanup.js assets/build/orga-breadcrumb/
+  fi
+
+  python3 scripts/generate-structure.py
+fi
+
+echo "All upstream submodules and data files synced successfully."

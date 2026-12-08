@@ -9,13 +9,7 @@ theme: jekyll-theme-fau-elemental
 fau_theme:
   website_type: "chair"         # "chair", "faculty", "fau", "other", or "cooperation"
   faculty: "nat"                 # "phil", "rw", "med", "nat", "tf"
-  orga_breadcrumb:
-    - title: "Friedrich-Alexander University"
-      url: "https://fau.eu"
-    - title: "Faculty of Sciences"
-      url: "https://fau.eu"
-    - title: "Department of Geography and Geosciences"
-      url: "https://fau.eu"
+  orga_id: "1513000000"
   website_shorttitle: "CDS"
   search_enabled: true
   search_action: "/search/"
