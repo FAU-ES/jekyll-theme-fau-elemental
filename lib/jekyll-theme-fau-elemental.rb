@@ -59,4 +59,31 @@ module Jekyll
   end
 end
 
+module Jekyll
+  module LegalFilter
+    def build_legal_context(site_drop = nil)
+      jekyll_site = @context.registers[:site] || (site_drop.respond_to?(:site) ? site_drop.site : site_drop)
+      config = jekyll_site.config || {}
+      custom = config['legal'] || {}
+      preset_key = custom['preset'] || 'fau'
+
+      data = jekyll_site.data || {}
+      defaults = (data['legal_defaults'] || {})[preset_key] || {}
+
+      site_fallbacks = {
+        'imprint_scope_websites' => config['url'].to_s,
+        'websites' => config['url'].to_s
+      }
+
+      # Merge order: institutional preset -> site URL fallback -> explicit site.legal values
+      result = defaults.dup
+      site_fallbacks.each { |k, v| result[k] = v unless v.nil? || v.empty? }
+      custom.each { |k, v| result[k] = v unless v.nil? }
+      result
+    end
+  end
+end
+
+Liquid::Template.register_filter(Jekyll::LegalFilter)
+
 Liquid::Template.register_tag('rrze_icon', Jekyll::FauElemental::RrzeIconTag)

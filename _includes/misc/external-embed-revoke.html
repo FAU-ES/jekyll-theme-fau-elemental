@@ -1,0 +1,89 @@
+{% comment %}
+  Single on/off toggle switch (default OFF) using rrze-legal's native ._rrzelegal-slider styles.
+  Usage inside a service provider subsection:
+    {% include misc/external-embed-revoke.html provider="YouTube" %}
+{% endcomment %}
+
+{% assign revoke_lang = include.lang | default: page.lang | default: site.lang | default: site.fau_theme.language | default: "de" | slice: 0, 2 | downcase %}
+{% assign target_provider = include.provider | default: "" | strip %}
+
+{% if target_provider != "" %}
+  {% assign target_slug = target_provider | slugify %}
+{% if revoke_lang == "en" %}
+  {% assign switch_label = "Always load external content from " | append: target_provider %}
+  {% assign active_text = "On" %}
+  {% assign inactive_text = "Off" %}
+{% else %}
+  {% assign switch_label = "Externe Inhalte von " | append: target_provider | append: " immer laden" %}
+  {% assign active_text = "Ein" %}
+  {% assign inactive_text = "Aus" %}
+{% endif %}
+
+  <div class="RRZELegal _rrzelegal-switch-consent fau-external-embed-switch"
+       data-provider="{{ target_slug }}"
+       data-provider-label="{{ target_provider | escape }}">
+    <label class="_rrzelegal-btn-switch _rrzelegal-btn-switch--textRight" aria-label="{{ switch_label | escape }}">
+      <input type="checkbox" class="fau-external-embed-switch__checkbox">
+      <span class="_rrzelegal-slider" aria-hidden="true"></span>
+      <span class="_rrzelegal-btn-switch-status"
+            data-active="{{ active_text }}"
+            data-inactive="{{ inactive_text }}"
+            aria-hidden="true"></span>
+    </label>
+    <span class="fau-external-embed-switch__label">{{ switch_label }}</span>
+  </div>
+{% endif %}
+
+<script>
+(function() {
+  if (window.__fauExternalEmbedSwitchInit) return;
+  window.__fauExternalEmbedSwitchInit = true;
+
+  var STORAGE_PREFIX = 'fau_embed_consent_';
+
+  function syncSwitches() {
+    document.querySelectorAll('.fau-external-embed-switch').forEach(function(wrapper) {
+      var slug = wrapper.dataset.provider;
+      var cb = wrapper.querySelector('.fau-external-embed-switch__checkbox');
+      if (!cb || !slug) return;
+      var granted = false;
+      try {
+        granted = localStorage.getItem(STORAGE_PREFIX + slug) === '1';
+      } catch (e) {}
+      cb.checked = granted;
+    });
+  }
+
+  function initSwitches() {
+    syncSwitches();
+
+    document.querySelectorAll('.fau-external-embed-switch').forEach(function(wrapper) {
+      var slug = wrapper.dataset.provider;
+      var label = wrapper.dataset.providerLabel;
+      var cb = wrapper.querySelector('.fau-external-embed-switch__checkbox');
+      if (!cb || !slug) return;
+
+      cb.addEventListener('change', function() {
+        try {
+          if (cb.checked) {
+            localStorage.setItem(STORAGE_PREFIX + slug, '1');
+            if (label) localStorage.setItem(STORAGE_PREFIX + 'label_' + slug, label);
+          } else {
+            localStorage.removeItem(STORAGE_PREFIX + slug);
+            localStorage.removeItem(STORAGE_PREFIX + 'label_' + slug);
+          }
+        } catch (e) {}
+        syncSwitches();
+      });
+    });
+
+    window.addEventListener('storage', syncSwitches);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSwitches);
+  } else {
+    initSwitches();
+  }
+})();
+</script>

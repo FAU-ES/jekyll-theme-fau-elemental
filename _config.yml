@@ -3,7 +3,6 @@ subtitle: "Faculty of Engineering"
 url: "https://fau.de"
 baseurl: ""
 
-
 fau_theme:
   website_type: "chair"      # "chair", "faculty", "fau", "other", or "cooperation"
   faculty: "tf"              # "phil", "rw", "med", "nat", "tf" (required for blue logo on chair/faculty)
@@ -56,10 +55,11 @@ fau_theme:
       label: "English"
       url: "/"
 
+
+
 exclude:
   - assets/build/elements/assets/svg
   - upstream
-  - upstream-elements
   - scripts
   - example
   - vendor

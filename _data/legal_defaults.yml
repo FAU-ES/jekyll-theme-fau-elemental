@@ -1,0 +1,206 @@
+# Auto-generated from upstream/rrze-legal/data/tos.php
+fau:
+  institution_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  domains:
+    - "fau.de"
+    - "fau.eu"
+    - "uni-erlangen.de"
+  imprint_representation_email: "poststelle@fau.de"
+  imprint_representation_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  imprint_representation_phone: null
+  imprint_representation_fax: null
+  imprint_representation_postal_street: "Freyeslebenstraße 1"
+  imprint_representation_postal_code: "91058"
+  imprint_representation_postal_city: "Erlangen"
+  imprint_representation_person_name: "Präsident Prof. Dr. Joachim Hornegger"
+  imprint_representation_legal-label: "Die Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU) ist staatliche Einrichtung und zugleich Körperschaft des Öffentlichen Rechts nach Art. 4 Abs. 1 Bayerisches Hochschulinnovationsgesetz (BayHIG)"
+  imprint_supervisory_authority_name: "Bayerisches Staatsministerium für Wissenschaft und Kunst"
+  imprint_supervisory_authority_email: "poststelle@stmwk.bayern.de"
+  imprint_supervisory_authority_postal_street: "Salvatorstraße 2"
+  imprint_supervisory_authority_postal_code: "80327"
+  imprint_supervisory_authority_postal_city: "München"
+  imprint_supervisory_authority_url: "https://www.stmwk.bayern.de/"
+  imprint_supervisory_authority_phone: "+49 89 2186 0"
+  imprint_supervisory_authority_fax: null
+  imprint_id_numbers_ustg: "DE 132507686"
+  imprint_id_numbers_tax: "216/114/20045 (Finanzamt Mittelfranken-Ost)"
+  imprint_id_numbers_duns: "327958716"
+  imprint_id_numbers_eori: "DE4204891"
+  imprint_id_numbers_kontoinhaber: "Freistaat Bayern"
+  imprint_id_numbers_bankname: "Bayerische Landesbank München"
+  imprint_id_numbers_iban: "DE66700500000301279280"
+  imprint_id_numbers_bic: "BYLADEMMXXX"
+  imprint_it_security_name: "IT-Sicherheit"
+  imprint_it_security_email: null
+  imprint_it_security_phone: null
+  imprint_it_security_url: "https://www.rrze.fau.de/abuse/"
+  imprint_it_security_postal_co: null
+  imprint_it_security_postal_street: "Martensstraße 1"
+  imprint_it_security_postal_code: "91058"
+  imprint_it_security_postal_city: "Erlangen"
+  imprint_whistleblower_system_linktitle: "Hinweisgebersystem der FAU"
+  imprint_whistleblower_system_url: "https://fau-meldestelle.hinweis.digital/"
+  privacy_dpo_email: "datenschutzbeauftragter@fau.de"
+  privacy_dpo_name: "Datenschutzbeauftragter FAU"
+  privacy_dpo_fax: null
+  privacy_dpo_phone: "+49 9131 85-25860"
+  privacy_dpo_postal_co: "c/o ITM Gesellschaft für IT-Management mbH"
+  privacy_dpo_postal_street: "Bürgerstraße 81"
+  privacy_dpo_postal_code: "01127"
+  privacy_dpo_postal_city: "Dresden"
+  privacy_dpo_person_name: "Klaus Hoogestraat"
+  privacy_supervisory_authority_name: "Bayerische Landesbeauftragte für den Datenschutz (BayLfD)"
+  privacy_supervisory_authority_email: "poststelle@datenschutz-bayern.de"
+  privacy_supervisory_authority_phone: "089 212672-0"
+  privacy_supervisory_authority_fax: "089 212672-50"
+  privacy_supervisory_authority_postal_street: "Postfach 22 12 19"
+  privacy_supervisory_authority_postal_code: "80502"
+  privacy_supervisory_authority_postal_city: "München"
+  privacy_supervisory_authority_url: "https://www.datenschutz-bayern.de/"
+  accessibility_supervisory_authority_name: "Landesamt für Digitalisierung, Breitband und Vermessung"
+  accessibility_supervisory_authority_email: "bitv@bayern.de"
+  accessibility_supervisory_authority_phone: null
+  accessibility_supervisory_authority_fax: null
+  accessibility_supervisory_authority_postal_co: "IT-Dienstleistungszentrum des Freistaats Bayern - Durchsetzungs- und Überwachungsstelle für barrierefreie Informationstechnik"
+  accessibility_supervisory_authority_postal_street: "St.-Martin-Straße 47"
+  accessibility_supervisory_authority_postal_code: "81541"
+  accessibility_supervisory_authority_postal_city: "München"
+  accessibility_supervisory_authority_url: "https://www.ldbv.bayern.de/digitalisierung/bitv/"
+  accessibility_supervisory_authority_url_law: "https://www.gesetze-bayern.de/Content/Document/BayDiG"
+  accessibility_supervisory_authority_url_vo: "https://www.gesetze-bayern.de/Content/Document/BayDiV"
+utn:
+  institution_name: "University of Technology Nuremberg "
+  domains:
+    - "utn.de"
+  imprint_representation_email: "president@utn.de"
+  imprint_representation_name: "Technische Universität Nürnberg"
+  imprint_representation_phone: null
+  imprint_representation_fax: null
+  imprint_representation_postal_street: "Dr.-Luise-Herzberg-Straße 4"
+  imprint_representation_postal_code: "90461"
+  imprint_representation_postal_city: "Nürnberg "
+  imprint_representation_person_name: "Präsident Prof. Dr. Michael Huth"
+  imprint_representation_legal-label: "Die Technische Universität Nürnberg (UTN) ist staatliche Einrichtung und zugleich Körperschaft des Öffentlichen Rechts nach Art. 4 Abs. 1 Bayerisches Hochschulinnovationsgesetz (BayHIG)"
+  imprint_supervisory_authority_name: "Bayerisches Staatsministerium für Wissenschaft und Kunst"
+  imprint_supervisory_authority_email: "poststelle@stmwk.bayern.de"
+  imprint_supervisory_authority_postal_street: "Salvatorstraße 2"
+  imprint_supervisory_authority_postal_code: "80327"
+  imprint_supervisory_authority_postal_city: "München"
+  imprint_supervisory_authority_phone: "+49 89 2186 0"
+  imprint_supervisory_authority_url: "https://www.stmwk.bayern.de/"
+  imprint_id_numbers_ustg: "DE343954398"
+  imprint_id_numbers_tax: "216/114/20045 (Finanzamt Mittelfranken-Ost)"
+  imprint_id_numbers_kontoinhaber: "Freistaat Bayern"
+  imprint_id_numbers_bankname: "Bayerische Landesbank München"
+  imprint_id_numbers_iban: "DE66700500000301279280"
+  imprint_id_numbers_bic: "BYLADEMMXXX"
+  imprint_whistleblower_system_linktitle: null
+  imprint_whistleblower_system_url: null
+  imprint_it_security_name: null
+  imprint_it_security_email: null
+  imprint_it_security_phone: null
+  imprint_it_security_url: null
+  imprint_it_security_postal_co: null
+  imprint_it_security_postal_street: null
+  imprint_it_security_postal_code: null
+  imprint_it_security_postal_city: null
+  privacy_dpo_email: "dataprotection@utn.de"
+  privacy_dpo_name: "insidas GmbH & Co. KG / actago GmbH"
+  privacy_dpo_fax: null
+  privacy_dpo_phone: "+49 9951 99990 500"
+  privacy_dpo_postal_co: null
+  privacy_dpo_postal_street: "Weidenstr. 66"
+  privacy_dpo_postal_code: "94405"
+  privacy_dpo_postal_city: "Landau a. d. Isar"
+  privacy_dpo_person_name: null
+  privacy_supervisory_authority_name: "Bayerische Landesbeauftragte für den Datenschutz (BayLfD)"
+  privacy_supervisory_authority_email: "poststelle@datenschutz-bayern.de"
+  privacy_supervisory_authority_phone: "089 212672-0"
+  privacy_supervisory_authority_fax: "089 212672-50"
+  privacy_supervisory_authority_postal_street: "Postfach 22 12 19"
+  privacy_supervisory_authority_postal_code: "80502"
+  privacy_supervisory_authority_postal_city: "München"
+  privacy_supervisory_authority_url: "https://www.datenschutz-bayern.de/service/complaint.html"
+  accessibility_supervisory_authority_name: "Landesamt für Digitalisierung, Breitband und Vermessung"
+  accessibility_supervisory_authority_email: "bitv@bayern.de"
+  accessibility_supervisory_authority_phone: null
+  accessibility_supervisory_authority_fax: null
+  accessibility_supervisory_authority_postal_co: "IT-Dienstleistungszentrum des Freistaats Bayern - Durchsetzungs- und Überwachungsstelle für barrierefreie Informationstechnik"
+  accessibility_supervisory_authority_postal_street: "St.-Martin-Straße 47"
+  accessibility_supervisory_authority_postal_code: "81541"
+  accessibility_supervisory_authority_postal_city: "München"
+  accessibility_supervisory_authority_url: "https://www.ldbv.bayern.de/digitalisierung/bitv/"
+  accessibility_supervisory_authority_url_law: "https://www.gesetze-bayern.de/Content/Document/BayDiG"
+  accessibility_supervisory_authority_url_vo: "https://www.gesetze-bayern.de/Content/Document/BayDiV"
+uk:
+  institution_name: "Universitätsklinikum Erlangen"
+  domains:
+    - "uk-erlangen.de"
+  imprint_representation_email: null
+  imprint_representation_name: "Universitätsklinikum Erlangen"
+  imprint_representation_phone: "+49 9131 85 0"
+  imprint_representation_fax: null
+  imprint_representation_postal_street: "Maximiliansplatz 2"
+  imprint_representation_postal_code: "91054"
+  imprint_representation_postal_city: "Erlangen"
+  imprint_representation_person_name: "Ärztlicher Direktor Prof. Dr. med. Dr. h. c. Heinrich Iro"
+  imprint_representation_legal-label: "Das Universitätsklinikum Erlangen ist eine Körperschaft des Öffentlichen Rechts"
+  imprint_supervisory_authority_name: "Bayerisches Staatsministerium für Wissenschaft und Kunst"
+  imprint_supervisory_authority_email: "poststelle@stmwk.bayern.de"
+  imprint_supervisory_authority_postal_street: "Salvatorstraße 2"
+  imprint_supervisory_authority_postal_code: "80327"
+  imprint_supervisory_authority_postal_city: "München"
+  imprint_supervisory_authority_phone: "+49 89 2186 0"
+  imprint_supervisory_authority_url: "https://www.stmwk.bayern.de/"
+  imprint_id_numbers_ustg: "DE 248558812"
+  imprint_id_numbers_tax: null
+  imprint_id_numbers_duns: null
+  imprint_id_numbers_eori: null
+  imprint_id_numbers_iban: null
+  imprint_id_numbers_bic: null
+  imprint_it_security_name: null
+  imprint_it_security_email: null
+  imprint_it_security_phone: null
+  imprint_it_security_url: null
+  imprint_it_security_postal_co: null
+  imprint_it_security_postal_street: null
+  imprint_it_security_postal_code: null
+  imprint_it_security_postal_city: null
+  imprint_whistleblower_system_linktitle: null
+  imprint_whistleblower_system_url: null
+  privacy_dpo_email: "datenschutz@uk-erlangen.de"
+  privacy_dpo_name: "Datenschutzbeauftragter"
+  privacy_dpo_fax: null
+  privacy_dpo_phone: null
+  privacy_dpo_postal_co: null
+  privacy_dpo_postal_street: "Krankenhausstr. 12"
+  privacy_dpo_postal_code: "91054"
+  privacy_dpo_postal_city: "Erlangen"
+  privacy_dpo_person_name: null
+  privacy_supervisory_authority_name: "Bayerische Landesbeauftragte für den Datenschutz (BayLfD)"
+  privacy_supervisory_authority_email: "poststelle@datenschutz-bayern.de"
+  privacy_supervisory_authority_phone: "089 212672-0"
+  privacy_supervisory_authority_fax: "089 212672-50"
+  privacy_supervisory_authority_postal_street: "Postfach 22 12 19"
+  privacy_supervisory_authority_postal_code: "80502"
+  privacy_supervisory_authority_postal_city: "München"
+  privacy_supervisory_authority_url: "https://www.datenschutz-bayern.de/service/complaint.html"
+  accessibility_supervisory_authority_name: "Landesamt für Digitalisierung, Breitband und Vermessung"
+  accessibility_supervisory_authority_email: "bitv@bayern.de"
+  accessibility_supervisory_authority_phone: null
+  accessibility_supervisory_authority_fax: null
+  accessibility_supervisory_authority_postal_co: "IT-Dienstleistungszentrum des Freistaats Bayern - Durchsetzungs- und Überwachungsstelle für barrierefreie Informationstechnik"
+  accessibility_supervisory_authority_postal_street: "St.-Martin-Straße 47"
+  accessibility_supervisory_authority_postal_code: "81541"
+  accessibility_supervisory_authority_postal_city: "München"
+  accessibility_supervisory_authority_url: "https://www.ldbv.bayern.de/digitalisierung/bitv/"
+  accessibility_supervisory_authority_url_law: "https://www.gesetze-bayern.de/Content/Document/BayDiG"
+  accessibility_supervisory_authority_url_vo: "https://www.gesetze-bayern.de/Content/Document/BayDiV"
+cooperation:
+  institution_name: "Cooperation between different institutions"
+  domains:
+
+external:
+  institution_name: "External institution"
+  domains:
+

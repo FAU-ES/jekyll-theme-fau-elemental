@@ -1,0 +1,41 @@
+
+<div class="rrze-legal-contactinfos">
+<p>{{ legal.imprint_representation_name }}</p>
+
+<address>
+    {% if legal.imprint_representation_postal_street %}
+    {{ legal.imprint_representation_postal_street }}<br>
+    {% endif %}
+    {% if legal.imprint_representation_postal_city %}
+    {{ legal.imprint_representation_postal_code }}
+    {{ legal.imprint_representation_postal_city }}
+    {% endif %}
+</address>
+<ul class="person-info">
+    {% if legal.imprint_representation_phone %}
+    <li class="person-info-phone"><span>Phone:</span> <a href="tel:{{ legal.imprint_representation_phone }}">{{ legal.imprint_representation_phone }}</a></li>
+    {% endif %}
+    {% if legal.imprint_representation_fax %}
+    <li class="person-info-fax"><span>Fax:</span> {{ legal.imprint_representation_fax }}</li>
+    {% endif %}
+    {% if legal.imprint_representation_email %}
+    <li class="person-info-email"><span>Email:</span> <a href="mailto:{{ legal.imprint_representation_email }}">{{ legal.imprint_representation_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+
+
+<h3>Legal form and representation</h3> 
+
+{% if legal["imprint_representation_legal-label"] %}
+<p>
+{{ legal["imprint_representation_legal-label"] }}.
+</p>
+{% endif %}
+{% if legal.imprint_representation_person_name %}
+<p>
+{{ legal.imprint_representation_name }} is legally represented by {{ legal.imprint_representation_person_name }}.<br>
+For articles marked by name or with a separate imprint, the editorial responsibility lies with the respective authors.
+</p>
+{% endif %}

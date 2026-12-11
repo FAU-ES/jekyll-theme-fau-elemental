@@ -192,3 +192,21 @@ testimonials:
 
 {% include components/details.html items=page.accordion %}
 </div>
+
+
+
+{% include components/meta-headline.html text="External Embeds (Two-Click Privacy Shield)" level="h2" %}
+
+{% include misc/external-embed.html
+   url=" https://www.fau.tv/clip/id/55295"
+   provider="FAU Video Portal (fau.tv)"
+   title="FAU TV embed"
+   privacy_url="https://fau.tv"
+%}
+
+{% include misc/external-embed.html
+   url="https://www.youtube.com/embed/M7lc1UVf-VE?si=nOE_1JwrcWHoEQS6"
+   provider="YouTube"
+   title="YouTube Developers Embed Demo"
+   privacy_url="https://google.com"
+%}

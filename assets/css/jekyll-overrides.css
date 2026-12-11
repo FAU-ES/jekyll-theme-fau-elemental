@@ -1,0 +1,12 @@
+.wp-block-post-content.rrze-legal ul:not(.wp-block-list):not(.list-icons) {
+  list-style-type: disc;
+  padding-left: var(--Spacing-8x);
+}
+
+.wp-block-post-content.rrze-legal ul:not(.wp-block-list):not(.list-icons) > li {
+  margin-block: 0.25rem;
+}
+
+.wp-block-post-content.rrze-legal ul:not(.wp-block-list):not(.list-icons) > li::before {
+  display: none;
+}

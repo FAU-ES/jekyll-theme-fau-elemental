@@ -1,0 +1,107 @@
+---
+layout: default
+---
+{% comment %} Auto-generated from upstream/rrze-legal/templates/tos/privacy-*.html {% endcomment %}
+{% assign legal_lang = page.lang | default: site.lang | default: site.fau_theme.language | default: "de" | slice: 0, 2 | downcase %}
+{% assign legal = site | build_legal_context %}
+
+<main id="main" lang="{{ legal_lang }}">
+  {% include components/hero-page.html %}
+
+  <div class="is-layout-flow wp-block-post-content rrze-legal rrze-legal-privacy-numbered-headings">
+    {% if legal_lang == "en" %}
+{% if legal.privacy_optional_section_praeambel %}
+{{ legal.privacy_optional_section_praeambel_content_en }}
+{% endif %}
+
+<div class="rrze-legal-privacy-numbered-headings">
+{% include privacy/privacy-controller-en.html %}
+{% include privacy/privacy-dpo-en.html %}
+
+{% if legal.privacy_optional_new_section_top %}
+{{ legal.privacy_optional_new_section_content_top_en }}
+{% endif %}
+
+{% include privacy/privacy-general-en.html %}
+{% include privacy/privacy-supervisory-authority-en.html %}
+
+<h2>Technical implementation</h2>
+{% include privacy/privacy-technical-server-en.html %}
+{% include privacy/privacy-technical-cookies-en.html %}
+{% include privacy/privacy-technical-javascript-en.html %}
+{% include privacy/privacy-technical-email-en.html %}
+
+{% if legal.privacy_technical_services %}
+<h2>Services</h2>
+{% if legal.privacy_technical_newsletter %}
+{% include privacy/privacy-technical-newsletter-en.html %}
+{% endif %}
+{% if legal.privacy_technical_contactforms %}
+{% include privacy/privacy-technical-contactforms-en.html %}
+{% endif %}
+{% if legal.privacy_technical_registrationforms %}
+{% include privacy/privacy-technical-registrationforms-en.html %}
+{% endif %}
+{% endif %}
+
+{% if legal.privacy_external_service_providers %}
+<h2>Used external services and tools</h2>
+{% for item in legal.service_providers_template %}{% if item['html'] %}{{ item['html'] }}{% assign embed_provider = item['embed_provider'] %}{% if embed_provider %}{% include misc/external-embed-revoke.html provider=embed_provider lang=legal_lang %}{% endif %}{% else %}{{ item }}{% endif %}{% endfor %}
+{% endif %}
+
+{% if legal.privacy_optional_new_section %}
+{{ legal.privacy_optional_new_section_content_en }}
+{% endif %}
+
+{% include privacy/privacy-closingstatement-en.html %}
+</div>
+    {% else %}
+{% if legal.privacy_optional_section_praeambel %}
+{{ legal.privacy_optional_section_praeambel_content }}
+{% endif %}
+
+<div class="rrze-legal-privacy-numbered-headings">
+{% include privacy/privacy-controller-de.html %}
+{% include privacy/privacy-dpo-de.html %}
+
+{% if legal.privacy_optional_new_section_top %}
+{{ legal.privacy_optional_new_section_content_top }}
+{% endif %}
+
+{% include privacy/privacy-general-de.html %}
+{% include privacy/privacy-supervisory-authority-de.html %}
+
+<h2>Technische Umsetzung</h2>
+{% include privacy/privacy-technical-server-de.html %}
+{% include privacy/privacy-technical-cookies-de.html %}
+{% include privacy/privacy-technical-javascript-de.html %}
+{% include privacy/privacy-technical-email-de.html %}
+
+{% if legal.privacy_technical_services %}
+<h2>Dienstleistungen</h2>
+{% if legal.privacy_technical_newsletter %}
+{% include privacy/privacy-technical-newsletter-de.html %}
+{% endif %}
+{% if legal.privacy_technical_contactforms %}
+{% include privacy/privacy-technical-contactforms-de.html %}
+{% endif %}
+{% if legal.privacy_technical_registrationforms %}
+{% include privacy/privacy-technical-registrationforms-de.html %}
+{% endif %}
+{% endif %}
+
+{% if legal.privacy_external_service_providers %}
+<h2>Verwendete externe Dienstleistungen und Werkzeuge</h2>
+{% for item in legal.service_providers_template %}{% if item['html'] %}{{ item['html'] }}{% assign embed_provider = item['embed_provider'] %}{% if embed_provider %}{% include misc/external-embed-revoke.html provider=embed_provider lang=legal_lang %}{% endif %}{% else %}{{ item }}{% endif %}{% endfor %}
+{% endif %}
+
+{% if legal.privacy_optional_new_section %}
+{{ legal.privacy_optional_new_section_content }}
+{% endif %}
+
+{% include privacy/privacy-closingstatement-de.html %}
+</div>
+    {% endif %}
+    {{ content }}
+  </div>
+</main>

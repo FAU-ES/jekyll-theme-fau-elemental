@@ -37,6 +37,8 @@ main_menu:
         url: "/heroes/faculty/"
       - title: "FAU Hero"
         url: "/heroes/fau/"
+  - title: "Legal configuration"
+    url: "/legal-configuration/"
 
 services_menu:
   - title: "Campo Campus Portal"
@@ -70,11 +72,11 @@ footer_important_links:
 
 footer_menu:
   - title: "Imprint"
-    url: "/components/#imprint"
+    url: "/imprint"
   - title: "Privacy"
-    url: "/components/#privacy"
+    url: "/privacy"
   - title: "Accessibility"
-    url: "/components/#accessibility"
+    url: "/accessibility"
 
 footer_target_groups:
   - title: "Prospective Students"

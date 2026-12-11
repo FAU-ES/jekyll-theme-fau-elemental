@@ -56,9 +56,6 @@ if [ -d "upstream/rrze-elements-blocks" ]; then
       assets/build/elements/assets/svg/symbols/
   fi
 
-
-
-
   if [ -d "upstream/rrze-elements-blocks/assets" ]; then
     mkdir -p assets/build/elements/assets
     rsync -av upstream/rrze-elements-blocks/assets/ assets/build/elements/assets/
@@ -91,6 +88,37 @@ if [ -d "upstream/fau-orga-breadcrumb" ]; then
   fi
 
   python3 scripts/generate-structure.py
+fi
+
+# 5. rrze-legal
+if [ -d "upstream/rrze-legal" ]; then
+  echo "==> Syncing rrze-legal..."
+  (
+    cd upstream/rrze-legal
+    if [ -f "package.json" ]; then
+      npm ci
+      npm run build
+    fi
+  )
+
+  mkdir -p assets/build/legal
+  if [ -f "upstream/rrze-legal/build/rrze-legal.css" ]; then
+    cp upstream/rrze-legal/build/rrze-legal.css assets/build/legal/
+  fi
+
+  echo "==> Generating legal defaults and Liquid templates..."
+  python3 scripts/generate-legal.py
+fi
+
+# 6. fau-oembed
+if [ -d "upstream/fau-oembed" ]; then
+  echo "==> Syncing fau-oembed..."
+  rm -rf assets/build/oembed
+  mkdir -p assets/build/oembed
+
+  if [ -d "upstream/fau-oembed/assets/css" ]; then
+    cp upstream/fau-oembed/assets/css/*.css assets/build/oembed/
+  fi
 fi
 
 echo "All upstream submodules and data files synced successfully."

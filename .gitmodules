@@ -7,3 +7,9 @@
 [submodule "upstream/fau-orga-breadcrumb"]
 	path = upstream/fau-orga-breadcrumb
 	url = https://github.com/RRZE-Webteam/fau-orga-breadcrumb.git
+[submodule "upstream/rrze-legal"]
+	path = upstream/rrze-legal
+	url = https://github.com/RRZE-Webteam/rrze-legal.git
+[submodule "upstream/fau-oembed"]
+	path = upstream/fau-oembed
+	url = https://github.com/RRZE-Webteam/fau-oembed.git

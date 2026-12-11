@@ -1,0 +1,240 @@
+---
+layout: default
+---
+{% comment %} Auto-generated from upstream/rrze-legal/templates/tos/accessibility-*.html {% endcomment %}
+{% assign legal_lang = page.lang | default: site.lang | default: site.fau_theme.language | default: "de" | slice: 0, 2 | downcase %}
+{% assign legal = site | build_legal_context %}
+
+<main id="main" lang="{{ legal_lang }}">
+  {% include components/hero-page.html %}
+
+  <div class="is-layout-flow wp-block-post-content rrze-legal">
+    {% if legal_lang == "en" %}
+<p>
+    Public authorities are obliged to make websites and mobile applications accessible in
+    accordance with Directive (EU) 2016/2102 of the European Parliament and of the Council.
+    The following accessibility statement documents the implementation status of this
+    website in accordance with the {% if legal.accessibility_supervisory_authority_url_law %}<a
+        href="{{ legal.accessibility_supervisory_authority_url_law }}">{% endif %}applicable
+        legislation{% if legal.accessibility_supervisory_authority_url_law %}</a>{% endif %}.
+
+    {% if legal.websites %}
+</p>
+<p>
+    The accessibility statement belongs to the following website(s):
+    <strong><em>{{ legal.websites }}</em></strong>
+    {% endif %}
+</p>
+
+<h2>Compliance status</h2>
+
+<div class="alert {{ legal.accessibility_conformity_alert_style }}">
+    <p>{{ legal.accessibility_conformity_label }}</p>
+</div>
+{% if legal.accessibility_conformity_filled %}
+<table>
+    {% if legal.accessibility_compliance_method_label %}
+    <tr>
+        <th>Methodology:</th>
+        <td>{{ legal.accessibility_compliance_method_label }}</td>
+    </tr>
+    {% endif %}
+    {% if legal.accessibility_compliance_status_creation_date %}
+    <tr>
+        <th>Creation Date</th>
+        <td>{{ legal.accessibility_compliance_status_creation_date }}</td>
+    </tr>
+    {% endif %}
+    {% if legal.accessibility_compliance_status_last_review_date %}
+    <tr>
+        <th>Last revision:</th>
+        <td>{{ legal.accessibility_compliance_status_last_review_date }}</td>
+    </tr>
+    {% endif %}
+    {% if legal.accessibility_compliance_status_report_url %}
+    <tr>
+        <th>Report:</th>
+        <td><a
+                href="{{ legal.accessibility_compliance_status_report_url }}">{{ legal.accessibility_compliance_status_report_url }}</a>
+        </td>
+    </tr>
+    {% endif %}
+</table>
+
+<h2>Known accessibility issues</h2>
+<p>
+    Listing and explanation of the problems with the implementation of the accessibility of this website.
+</p>
+{% endif %}
+
+<h3>Content that is not accessible to people with disabilities</h3>
+{{ legal.accessibility_non_accessible_content_list }}
+{{ legal.accessibility_statement_non_accessible_content_text_en }}
+
+{% if legal.accessibility_statement_non_accessible_content_reason_en %}
+<h3>Reason</h3>
+{{ legal.accessibility_statement_non_accessible_content_reason_en }}
+{% endif %}
+
+{% if legal.accessibility_statement_non_accessible_content_alternative_en %}
+<h3>Alternative access routes</h3>
+{{ legal.accessibility_statement_non_accessible_content_alternative_en }}
+{% endif %}
+
+
+<h2>Help and contact in case of problems</h2>
+<p>
+    You can report deficiencies in compliance with accessibility requirements or request accessible information that
+    does not need to be presented in an accessible manner.
+</p>
+
+<h3>Contact Person</h3>
+<div class="rrze-legal-contactinfos">
+{% if legal.accessibility_feedback_contact_person %}
+<p>{{ legal.accessibility_feedback_contact_person }}</p>
+{% endif %}
+
+{% if legal.accessibility_feedback_contact_address %}
+<address>
+    {{ legal.accessibility_feedback_contact_address }}
+</address>
+{% endif %}
+
+<ul class="person-info">
+    {% if legal.accessibility_feedback_contact_phone %}
+    <li class="person-info-phone"><span>Phone:</span>
+        {{ legal.accessibility_feedback_contact_phone }}</li>
+    {% endif %}
+    {% if legal.accessibility_feedback_contact_email %}
+    <li class="person-info-email"><span>Email:</span> <a
+            href="mailto:{{ legal.accessibility_feedback_contact_email }}">{{ legal.accessibility_feedback_contact_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+{% if legal.accessibility_contact_form %}
+<h3 id="contact-form">Contact form</h3>
+{{ legal.accessibility_contact_form }}
+{% endif %}
+
+{% include accessibility/accessibility-supervisory-authority-en.html %}
+    {% else %}
+{% if legal.imprint_responsible_person_organization %}
+<p>
+    Der Anbieter dieses Webangebots ({{ legal.imprint_responsible_person_organization }}) ist bemüht, das Angebot im Einklang
+    mit der {% if legal.accessibility_supervisory_authority_url_law %}<a href="{{ legal.accessibility_supervisory_authority_url_law }}">{% endif %}gültigen
+        Gesetzgebung{% if legal.accessibility_supervisory_authority_url_law %}</a>{% endif %}
+    barrierefrei zugänglich zu machen.
+    {% else %}
+    Die öffentlichen Stellen sind gemäß der Richtlinie (EU) 2016/2102 des
+    Europäischen Parlaments und des Rates dazu verpflichtet, Webauftritte
+    und mobile Anwendungen barrierefrei zugänglich zu machen.
+    Dies erfolgt im Einklang mit der jeweils {% if legal.accessibility_supervisory_authority_url_law %}<a
+        href="{{ legal.accessibility_supervisory_authority_url_law }}">{% endif %}gültigen
+        Gesetzgebung{% if legal.accessibility_supervisory_authority_url_law %}</a>{% endif %}.
+</p>
+{% endif %}
+{% if legal.imprint_scope_websites %}
+<p>
+    Diese Erklärung zur Barrierefreiheit gilt für die Webauftritte und Anwendungen, die unter
+    <strong><em>{{ legal.imprint_scope_websites }}</em></strong> verfügbar sind.
+</p>
+{% endif %}
+<h2>Stand der Vereinbarkeit mit den Anforderungen ("Konformitätsstatus")</h2>
+
+<div class="alert {{ legal.accessibility_conformity_alert_style }}">
+    <p>{{ legal.accessibility_conformity_label }}</p>
+</div>
+{% if legal.accessibility_conformity_filled %}
+<table>
+    {% if legal.accessibility_compliance_method_label %}
+    <tr>
+        <th>Methodik der Prüfung:</th>
+        <td>{{ legal.accessibility_compliance_method_label }}</td>
+    </tr>
+    {% endif %}
+    {% if legal.accessibility_compliance_status_creation_date %}
+    <tr>
+        <th>Erstellungsdatum:</th>
+        <td>{{ legal.accessibility_compliance_status_creation_date }}</td>
+    </tr>
+    {% endif %}
+    {% if legal.accessibility_compliance_status_last_review_date %}
+    <tr>
+        <th>Letzte Überprüfung:</th>
+        <td>{{ legal.accessibility_compliance_status_last_review_date }}</td>
+    </tr>
+    {% endif %}
+    {% if legal.accessibility_compliance_status_report_url %}
+    <tr>
+        <th>Bericht:</th>
+        <td><a
+                href="{{ legal.accessibility_compliance_status_report_url }}">{{ legal.accessibility_compliance_status_report_url }}</a>
+        </td>
+    </tr>
+    {% endif %}
+</table>
+
+
+<h2>Bekannte Probleme bei der Barrierefreiheit</h2>
+<p>
+    Auflistung und Erläuterung der Probleme bei der Umsetzung der Barrierefreiheit dieses Webauftritts.
+</p>
+{% endif %}
+
+<h3>Nicht barrierefrei zugängliche Inhalte</h3>
+{{ legal.accessibility_non_accessible_content_list }}
+{{ legal.accessibility_statement_non_accessible_content_text }}
+
+{% if legal.accessibility_statement_non_accessible_content_reason %}
+<h3>Begründung</h3>
+{{ legal.accessibility_statement_non_accessible_content_reason }}
+{% endif %}
+
+{% if legal.accessibility_statement_non_accessible_content_alternative %}
+<h3>Alternative Zugangswege</h3>
+{{ legal.accessibility_statement_non_accessible_content_alternative }}
+{% endif %}
+
+
+<h2>Hilfe und Kontaktaufnahme bei Problemen</h2>
+<p>
+    Sie können Mängel bei der Einhaltung der Anforderungen an
+    die Barrierefreiheit mitteilen oder Informationen, die nicht barrierefrei
+    dargestellt werden müssen, barrierefrei anfordern.
+</p>
+
+<h3>Kontaktperson</h3>
+<div class="rrze-legal-contactinfos">
+{% if legal.accessibility_feedback_contact_person %}
+<p>{{ legal.accessibility_feedback_contact_person }}</p>
+{% endif %}
+
+{% if legal.accessibility_feedback_contact_address %}
+<address>
+    {{ legal.accessibility_feedback_contact_address }}
+</address>
+{% endif %}
+
+<ul>
+    {% if legal.accessibility_feedback_contact_phone %}
+    <li><span>Telefon:</span> <a href="tel:{{ legal.accessibility_feedback_contact_phone }}">{{ legal.accessibility_feedback_contact_phone }}</a></li>
+    {% endif %}
+    {% if legal.accessibility_feedback_contact_email %}
+    <li><span>E-Mail:</span> <a href="mailto:{{ legal.accessibility_feedback_contact_email }}">{{ legal.accessibility_feedback_contact_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+{% if legal.accessibility_contact_form %}
+<h3 id="contact-form">Kontaktformular</h3>
+{{ legal.accessibility_contact_form }}
+{% endif %}
+
+
+
+{% include accessibility/accessibility-supervisory-authority-de.html %}
+    {% endif %}
+    {{ content }}
+  </div>
+</main>

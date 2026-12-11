@@ -1,0 +1,29 @@
+
+<h2>Name and address of the Data Protection Officer</h2>
+<div class="rrze-legal-contactinfos">
+<p>
+{{ legal.privacy_dpo_name }}
+{% if legal.privacy_dpo_person_name %}<br>{{ legal.privacy_dpo_person_name }}{% endif %}
+</p>
+
+<h3>Postal address</h3>
+<address>
+    {{ legal.privacy_dpo_name }}<br>
+    {% if legal.privacy_dpo_postal_co %}{{ legal.privacy_dpo_postal_co }}<br>{% endif %}
+    {{ legal.privacy_dpo_postal_street }}<br>
+    {{ legal.privacy_dpo_postal_code }} {{ legal.privacy_dpo_postal_city }}
+</address>
+
+<ul>
+    {% if legal.privacy_dpo_phone %}
+    <li><span>Phone:</span> <a href="tel:{{ legal.privacy_dpo_phone }}">{{ legal.privacy_dpo_phone }}</a></li>
+    {% endif %}
+    {% if legal.privacy_dpo_fax %}
+    <li><span>Fax:</span> {{ legal.privacy_dpo_fax }}</li>
+    {% endif %}
+    {% if legal.privacy_dpo_email %}
+    <li><span>Email:</span> <a href="mailto:{{ legal.privacy_dpo_email }}">{{ legal.privacy_dpo_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+

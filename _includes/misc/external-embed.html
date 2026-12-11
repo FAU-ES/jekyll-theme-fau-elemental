@@ -1,0 +1,204 @@
+{% comment %}
+  Two-click GDPR/TDDDG privacy shield powered by upstream/fau-oembed conventions and assets/build/oembed/fau-oembed.css.
+  Accepts regular browser URLs (e.g. https://fau.tv or https://youtube.com...)
+  and normalizes them on consent click without transmitting any data beforehand.
+
+  Usage:
+    {% include misc/external-embed.html
+       url="https://fau.tv"
+       provider="FAU Video Portal (fau.tv)"
+       title="FAU Awards 2026"
+       privacy_url="https://fau.tv"
+    %}
+{% endcomment %}
+
+{% assign embed_lang = include.lang | default: page.lang | default: site.lang | default: site.fau_theme.language | default: "de" | slice: 0, 2 | downcase %}
+{% assign provider_name = include.provider | default: "External Provider" %}
+{% assign provider_key = provider_name | slugify %}
+{% assign embed_title = include.title | default: provider_name %}
+
+{% if embed_lang == "en" %}
+  {% assign default_site_privacy = "/privacy/" | relative_url %}
+  {% assign heading_text = "External content from " | append: provider_name %}
+  {% assign notice_text = "This content is hosted by an external provider. Loading it will transmit your IP address to " | append: provider_name | append: " and may set cookies or load external resources." %}
+  {% assign privacy_link_label = "Provider privacy policy" %}
+  {% assign site_privacy_label = "Our privacy policy" %}
+  {% assign remember_label = "Always load content from " | append: provider_name %}
+  {% assign button_label = "Load external content" %}
+{% else %}
+  {% assign default_site_privacy = "/datenschutz/" | relative_url %}
+  {% assign heading_text = "Externer Inhalt von " | append: provider_name %}
+  {% assign notice_text = "Dieser Inhalt wird von einem externen Anbieter bereitgestellt. Beim Laden wird Ihre IP-Adresse an " | append: provider_name | append: " übermittelt und es können Cookies gesetzt oder externe Ressourcen nachgeladen werden." %}
+  {% assign privacy_link_label = "Datenschutzerklärung des Anbieters" %}
+  {% assign site_privacy_label = "Unsere Datenschutzerklärung" %}
+  {% assign remember_label = "Inhalte von " | append: provider_name | append: " immer laden" %}
+  {% assign button_label = "Externen Inhalt laden" %}
+{% endif %}
+
+{% assign site_privacy_href = include.site_privacy_url | default: default_site_privacy %}
+
+<div class="fau-oembed oembed alignwide fau-external-embed"
+     data-embed-src="{{ include.url | escape }}"
+     data-embed-title="{{ embed_title | escape }}"
+     data-embed-provider="{{ provider_key }}"
+     data-embed-provider-label="{{ provider_name | escape }}">
+  <div class="wp-block-group is-style-light fau-external-embed__consent">
+    <p><strong>{{ heading_text }}</strong></p>
+    <p>
+      {{ notice_text }}
+      {% if include.privacy_url %}
+        <a href="{{ include.privacy_url | escape }}" target="_blank" rel="noopener noreferrer">{{ privacy_link_label }}</a> ·
+      {% endif %}
+      <a href="{{ site_privacy_href }}">{{ site_privacy_label }}</a>
+    </p>
+    <p>
+      <label>
+        <input type="checkbox" class="fau-external-embed__remember">
+        {{ remember_label }}
+      </label>
+    </p>
+    <div class="wp-block-buttons">
+      <div class="wp-block-button">
+        <button type="button" class="wp-block-button__link wp-element-button fau-external-embed__trigger">
+          {{ button_label }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  if (window.__fauExternalEmbedInit) return;
+  window.__fauExternalEmbedInit = true;
+
+  var STORAGE_PREFIX = 'fau_embed_consent_';
+
+  function normalizeEmbedUrl(rawUrl) {
+    // 1. YouTube watch / shorts / embed / youtu.be -> youtube-nocookie.com
+    var ytMatch = rawUrl.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+    if (ytMatch && ytMatch[1]) {
+      return {
+        type: 'iframe',
+		url: ['https://www.youtube-nocookie.com', 'embed', ytMatch[1]].join('/') + '?rel=0'
+      };
+    }
+
+    // 2. FAU.tv clip/webplayer URL -> oEmbed JSON or webplayer fallback
+    var fautvMatch = rawUrl.match(/^https?:\/\/(?:www\.)?(?:video\.)?(?:uni-erlangen|fau)\.(?:de|tv)\/(?:clip|webplayer)\/id\/(\d+)/i);
+    if (fautvMatch && fautvMatch[1]) {
+      return {
+        type: 'fautv',
+        clipId: fautvMatch[1],
+        originalUrl: rawUrl,
+		fallbackUrl: ['https://www.fau.tv', 'webplayer', 'id', fautvMatch[1]].join('/')
+      };
+    }
+
+    // 3. BR Mediathek -> www.br.de/mediathek/embed/ID?autoplay=false&muted=false&rel=0
+    var brMatch = rawUrl.match(/^https?:\/\/www\.br\.de\/mediathek\/video\/([a-z0-9\-_:]+)/i);
+    if (brMatch && brMatch[1]) {
+      return {
+        type: 'iframe',
+		url: ['https://br.de', 'mediathek', 'embed', brMatch[1]].join('/') + '?autoplay=false&muted=false&rel=0'
+      };
+    }
+
+    return { type: 'iframe', url: rawUrl };
+  }
+
+  function renderIframe(container, src, title) {
+    var elastic = document.createElement('div');
+    elastic.className = 'elastic-video';
+
+    var iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = title || 'External Content';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.setAttribute('loading', 'lazy');
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('allowfullscreen', '');
+
+    elastic.appendChild(iframe);
+    container.innerHTML = '';
+    container.appendChild(elastic);
+  }
+
+  function activateEmbed(container) {
+    if (!container || container.dataset.loaded === 'true') return;
+    container.dataset.loaded = 'true';
+
+    var rawSrc = container.dataset.embedSrc;
+    var title = container.dataset.embedTitle || 'External Content';
+    var normalized = normalizeEmbedUrl(rawSrc);
+
+    if (normalized.type === 'fautv') {
+		var oembedApi = ['https://www.fau.tv', 'services', 'oembed', ''].join('/') + '?url=' + encodeURIComponent(normalized.originalUrl) + '&format=json';
+      fetch(oembedApi)
+        .then(function(res) { return res.ok ? res.json() : Promise.reject(); })
+        .then(function(data) {
+          if (data && data.file) {
+            container.classList.add('fauvideo');
+            var videoWrap = document.createElement('div');
+            videoWrap.className = 'fau-oembed-video';
+            var video = document.createElement('video');
+            video.controls = true;
+            video.preload = 'metadata';
+            video.src = data.file;
+            video.style.width = '100%';
+            if (data.preview_image) {
+              video.poster = data.preview_image;
+            }
+            videoWrap.appendChild(video);
+            container.innerHTML = '';
+            container.appendChild(videoWrap);
+          } else {
+            renderIframe(container, normalized.fallbackUrl, title);
+          }
+        })
+        .catch(function() {
+          renderIframe(container, normalized.fallbackUrl, title);
+        });
+      return;
+    }
+
+    renderIframe(container, normalized.url, title);
+  }
+
+  function initAll() {
+    document.querySelectorAll('.fau-external-embed').forEach(function(container) {
+      var provider = container.dataset.embedProvider;
+      try {
+        if (provider && localStorage.getItem(STORAGE_PREFIX + provider) === '1') {
+          activateEmbed(container);
+          return;
+        }
+      } catch (e) {}
+
+      var btn = container.querySelector('.fau-external-embed__trigger');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var remember = container.querySelector('.fau-external-embed__remember');
+          if (remember && remember.checked && provider) {
+            try {
+              localStorage.setItem(STORAGE_PREFIX + provider, '1');
+              if (container.dataset.embedProviderLabel) {
+                localStorage.setItem(STORAGE_PREFIX + 'label_' + provider, container.dataset.embedProviderLabel);
+              }
+            } catch (e) {}
+            document.querySelectorAll('.fau-external-embed[data-embed-provider="' + provider + '"]').forEach(activateEmbed);
+          } else {
+            activateEmbed(container);
+          }
+        });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>

@@ -1,0 +1,41 @@
+{% if legal.privacy_supervisory_authority_name %}
+<h3>Right to Lodge a Complaint with the Supervisory Authority</h3>
+<p>
+    You also have the right to lodge a complaint with the Bavarian Data Protection Commissioner. You can contact them using the following contact details:
+</p>
+
+<div class="rrze-legal-contactinfos">
+<h4>{{ legal.privacy_supervisory_authority_name }}</h4>
+<address>
+    {% if legal.privacy_supervisory_authority_postal_co %}{{ legal.privacy_supervisory_authority_postal_co }}<br>{% endif %}
+
+    {% if legal.privacy_supervisory_authority_postal_street %}
+    {{ legal.privacy_supervisory_authority_postal_street }}<br>
+    {% endif %}
+    {% if legal.privacy_supervisory_authority_postal_city %}
+    {{ legal.privacy_supervisory_authority_postal_code }}
+    {{ legal.privacy_supervisory_authority_postal_city }}
+    {% endif %}
+</address>
+
+<ul>
+    {% if legal.privacy_supervisory_authority_phone %}
+    <li><span>Phone:</span> <a href="tel:{{ legal.privacy_supervisory_authority_phone }}">{{ legal.privacy_supervisory_authority_phone }}</a></li>
+    {% endif %}
+    {% if legal.privacy_supervisory_authority_fax %}
+    <li><span>Fax:</span> {{ legal.privacy_supervisory_authority_fax }}</li>
+    {% endif %}
+    {% if legal.privacy_supervisory_authority_email %}
+    <li><span>Email:</span> <a href="mailto:{{ legal.privacy_supervisory_authority_email }}">{{ legal.privacy_supervisory_authority_email }}</a></li>
+    {% endif %}
+    {% if legal.privacy_supervisory_authority_url %}
+    <li><span>URL:</span> <a href="{{ legal.privacy_supervisory_authority_url }}">{{ legal.privacy_supervisory_authority_url }}</a></li>
+    {% endif %}
+</ul>
+
+<p>
+    Online-Form: <a href="https://www.datenschutz-bayern.de/service/complaint.html">https://www.datenschutz-bayern.de/service/complaint.html</a>
+</p>
+</div>
+
+{% endif %}

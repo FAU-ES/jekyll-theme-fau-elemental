@@ -1,0 +1,287 @@
+---
+layout: default
+---
+{% comment %} Auto-generated from upstream/rrze-legal/templates/tos/imprint-*.html {% endcomment %}
+{% assign legal_lang = page.lang | default: site.lang | default: site.fau_theme.language | default: "de" | slice: 0, 2 | downcase %}
+{% assign legal = site | build_legal_context %}
+
+<main id="main" lang="{{ legal_lang }}">
+  {% include components/hero-page.html %}
+
+  <div class="is-layout-flow wp-block-post-content rrze-legal">
+    {% if legal_lang == "en" %}
+<h2>Website owner</h2>
+
+{% include imprint/imprint-representation-en.html %}
+
+
+{% if legal.imprint_responsible_person_name %}
+<h2>Editorial responsibility</h2>
+{% endif %}
+
+<div class="rrze-legal-contactinfos">
+{% if legal.imprint_responsible_person_name %}
+{% if legal.imprint_responsible_person_organization %}
+<p>{{ legal.imprint_responsible_person_organization }}</p>
+{% endif %}
+<p>{{ legal.imprint_responsible_person_name }}</p>
+{% endif %}
+
+<address>
+    {% if legal.imprint_responsible_person_street %}
+    {{ legal.imprint_responsible_person_street }}<br>
+    {% endif %}
+    {% if legal.imprint_responsible_person_city %}
+    {{ legal.imprint_responsible_person_postal_code }}
+    {{ legal.imprint_responsible_person_city }}
+    {% endif %}
+</address>
+<ul>
+    {% if legal.imprint_responsible_person_phone %}
+    <li><span>Phone:</span> <a href="tel:{{ legal.imprint_responsible_person_phone }}">{{ legal.imprint_responsible_person_phone }}</a></li>
+    {% endif %}
+    {% if legal.imprint_responsible_person_fax %}
+    <li><span>Fax:</span> {{ legal.imprint_responsible_person_fax }}</li>
+    {% endif %}
+    {% if legal.imprint_responsible_person_email %}
+    <li><span>Email:</span> <a href="mailto:{{ legal.imprint_responsible_person_email }}">{{ legal.imprint_responsible_person_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+
+<h3>Editorial and technical contacts</h3>
+<div class="rrze-legal-contactinfos">
+<p>
+    {{ legal.imprint_webmaster_name }}
+</p>
+<ul>
+    {% if legal.imprint_webmaster_phone %}
+    <li><span>Phone</span> <a href="tel:{{ legal.imprint_webmaster_phone }}">{{ legal.imprint_webmaster_phone }}</a></li>
+    {% endif %}
+    {% if legal.imprint_webmaster_fax %}
+    <li><span>Fax:</span> {{ legal.imprint_webmaster_fax }}</li>
+    {% endif %}
+    {% if legal.imprint_webmaster_email %}
+    <li><span>Email:</span> <a href="mailto:{{ legal.imprint_webmaster_email }}">{{ legal.imprint_webmaster_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+{% include imprint/imprint-supervisory-authority-en.html %}
+{% include imprint/imprint-id-numbers-en.html %}
+{% include imprint/imprint-it-security-en.html %}
+
+{% if legal.imprint_optional_new_section %}
+{{ legal.imprint_optional_new_section_content_en }}
+{% endif %}
+
+
+
+
+
+<h2>Copyright</h2>
+<p>
+Texts, images, graphics and the design of these websites may be subject to copyright.
+</p><p>
+As a private individual, you may use copyrighted material for private and other personal
+use within the scope of Section 53 of the Copyright Act (UrhG). Reproduction or use of 
+these pages or parts thereof in other electronic or printed publications and their 
+publication is only permitted with our consent. This consent is granted upon request 
+by those responsible for the content. The reprint and evaluation of press releases 
+and speeches is generally permitted provided the source is stated.
+</p><p>
+Furthermore, texts, images, graphics and other files may be subject in whole or 
+in part to the copyright of third parties. Those responsible for the content 
+will also provide you with more detailed information about the existence of 
+possible third-party rights, provided that these rights are not already 
+identified by corresponding notices on the website.
+</p>
+
+{% if legal.imprint_optional_image_rights %}
+{{ legal.imprint_optional_image_rights_content_en }}
+{% endif %}
+
+<h2>Exclusions</h2>
+<h2>Exclusion of liability</h2>
+
+<p>
+    {% if legal.imprint_websites_extra %}
+    This imprint only belongs to the following websites:<br>
+    {% else %}
+    This imprint only belongs to this website:<br>
+    {% endif %}
+    <strong><em>{{ legal.imprint_scope_websites }}</em></strong>
+</p>
+<p>
+    The operator has compiled and verified all information provided with great care.
+    However, we cannot assume liability or furnish a guarantee that the data is correct,
+    complete or up-to-date, or regarding the quality or constant availability of the
+    information provided.
+</p>
+<p>
+    We will not be liable for any damages arising from computer viruses or the installation
+    and use of software when accessing or downloading data from this website.
+</p>
+<p>
+    Websites credited to an author reflect the opinions and insights of that author.
+</p>
+<p>
+    The operator expressly reserves the right to change, amend or delete individual web
+    pages, services or the entire website without prior notice or to interrupt or terminate the publication.
+</p>
+<h3>Links and references (disclaimer)</h3>
+<p>
+   Cross-references (links) to the websites of other providers must be 
+   distinguished from our own content. Through these links we only enable access
+   to the use of third-party content in accordance with Section 8 Telemediengesetz. 
+   When we first linked to these Internet offers, we checked 
+   this third-party content to see whether it could trigger any possible civil 
+   or criminal liability. However, we cannot constantly check this third-party 
+   content for changes and therefore cannot accept any responsibility for it. 
+   The respective provider of the site is solely liable for illegal, incorrect 
+   or incomplete content and in particular for damages resulting from the use 
+   or non-use of information from third parties.
+</p>
+{% include imprint/imprint-whistleblower-system-en.html %}
+    {% else %}
+<h2>Herausgeber</h2>
+
+
+{% include imprint/imprint-representation-de.html %}
+
+
+{% if legal.imprint_responsible_person_name %}
+<h2>Redaktionelle Verantwortung</h2>
+{% endif %}
+
+<div class="rrze-legal-contactinfos">
+{% if legal.imprint_responsible_person_name %}
+{% if legal.imprint_responsible_person_organization %}
+<p>{{ legal.imprint_responsible_person_organization }}</p>
+{% endif %}
+<p>{{ legal.imprint_responsible_person_name }}</p>
+{% endif %}
+
+<address>
+    {% if legal.imprint_responsible_person_street %}
+    {{ legal.imprint_responsible_person_street }}<br>
+    {% endif %}
+    {% if legal.imprint_responsible_person_city %}
+    {{ legal.imprint_responsible_person_postal_code }}
+    {{ legal.imprint_responsible_person_city }}
+    {% endif %}
+</address>
+<ul>
+    {% if legal.imprint_responsible_person_phone %}
+    <li><span>Telefon:</span> <a href="tel:{{ legal.imprint_responsible_person_phone }}">{{ legal.imprint_responsible_person_phone }}</a></li>
+    {% endif %}
+    {% if legal.imprint_responsible_person_fax %}
+    <li><span>Fax:</span> {{ legal.imprint_responsible_person_fax }}</li>
+    {% endif %}
+    {% if legal.imprint_responsible_person_email %}
+    <li><span>E-Mail:</span> <a href="mailto:{{ legal.imprint_responsible_person_email }}">{{ legal.imprint_responsible_person_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+
+<h3>Redaktion und technische Ansprechpartner</h3>
+<div class="rrze-legal-contactinfos">
+<p>
+    {{ legal.imprint_webmaster_name }}
+</p>
+<ul>
+    {% if legal.imprint_webmaster_phone %}
+    <li><span>Telefon:</span> <a href="tel:{{ legal.imprint_webmaster_phone }}">{{ legal.imprint_webmaster_phone }}</a></li>
+    {% endif %}
+    {% if legal.imprint_webmaster_fax %}
+    <li><span>Fax:</span> {{ legal.imprint_webmaster_fax }}</li>
+    {% endif %}
+    {% if legal.imprint_webmaster_email %}
+    <li><span>E-Mail:</span> <a href="mailto:{{ legal.imprint_webmaster_email }}">{{ legal.imprint_webmaster_email }}</a></li>
+    {% endif %}
+</ul>
+</div>
+
+{% include imprint/imprint-supervisory-authority-de.html %}
+{% include imprint/imprint-id-numbers-de.html %}
+{% include imprint/imprint-it-security-de.html %}
+
+{% if legal.imprint_optional_new_section %}
+{{ legal.imprint_optional_new_section_content }}
+{% endif %}
+
+
+<h2>Nutzungsbedingungen</h2>
+<p>
+    Texte, Bilder, Grafiken sowie die Gestaltung dieser Internetseiten
+    können dem Urheberrecht unterliegen.
+</p>
+<p>
+    Als Privatperson dürfen Sie urheberrechtlich geschütztes Material zum privaten
+    und sonstigen eigenen Gebrauch im Rahmen des 
+    <a href="http://www.gesetze-im-internet.de/urhg/__53.html">
+        § 53 Urheberrechtsgesetz (UrhG)
+    </a> 
+    verwenden. Eine Vervielfältigung oder Verwendung dieser Seiten oder Teilen
+    davon in anderen elektronischen oder gedruckten Publikationen und deren
+    Veröffentlichung ist nur mit unserer Einwilligung gestattet. Diese erteilen
+    auf Anfrage die für den Inhalt Verantwortlichen. Der Nachdruck und die
+    Auswertung von Pressemitteilungen und Reden sind mit Quellenangabe allgemein
+    gestattet.
+</p>
+<p>
+    Weiterhin können Texte, Bilder, Grafiken und sonstige Dateien ganz oder
+    teilweise dem Urheberrecht Dritter unterliegen. Auch über das Bestehen
+    möglicher Rechte Dritter geben Ihnen die für den Inhalt Verantwortlichen
+    nähere Auskünfte, sofern diese Rechte nicht bereits durch entsprechende
+    Hinweise im Webangebot kenntlich gemacht sind.
+</p>
+
+{% if legal.imprint_optional_image_rights %}
+{{ legal.imprint_optional_image_rights_content }}
+{% endif %}
+
+<h2>Haftungsausschluss</h2>
+<p>
+    {% if legal.imprint_websites_extra %}
+    Dieses Impressum gilt nur für die Webauftritte unter den Adressen:<br>
+    {% else %}
+    Dieses Impressum gilt nur für den Webauftritt unter dieser Adresse:<br>
+    {% endif %}
+    <strong><em>{{ legal.imprint_scope_websites }}</em></strong>
+</p>
+
+<p>
+    Alle auf dieser Internetseite bereitgestellten Informationen haben wir nach
+    bestem Wissen und Gewissen erarbeitet und geprüft. Eine Gewähr für die
+    jederzeitige Aktualität, Richtigkeit, Vollständigkeit und Verfügbarkeit der
+    bereit gestellten Informationen können wir allerdings nicht übernehmen. Ein
+    Vertragsverhältnis mit den Nutzern des Internetangebots kommt nicht
+    zustande.
+</p>
+<p>
+    Wir haften nicht für Schäden, die durch die Nutzung dieses Internetangebots entstehen.
+    Dieser Haftungsausschluss gilt nicht, soweit die Vorschriften des § 839 BGB (Haftung bei Amtspflichtverletzung) 
+    einschlägig sind. Für etwaige Schäden, die beim Aufrufen oder Herunterladen von Daten durch Schadsoftware 
+    oder der Installation oder Nutzung von Software verursacht werden, wird nicht gehaftet.
+</p>
+
+<h3>Haftung für Links</h3>
+<p>
+   Von unseren eigenen Inhalten sind Querverweise (Links) auf die Webseiten anderer Anbieter zu unterscheiden. 
+   Durch diese Links ermöglichen wir lediglich den Zugang zur Nutzung fremder Inhalte nach § 8 Telemediengesetz. 
+   Bei der erstmaligen Verknüpfung mit diesen Internetangeboten haben wir diese fremden Inhalte daraufhin überprüft,
+   ob durch sie eine mögliche zivilrechtliche oder strafrechtliche Verantwortlichkeit ausgelöst wird. 
+   Wir können diese fremden Inhalte aber nicht ständig auf Veränderungen überprüfen und daher auch keine Verantwortung dafür übernehmen. 
+   Für illegale, fehlerhafte oder unvollständige Inhalte und insbesondere für Schäden, die aus der Nutzung oder Nichtnutzung 
+   von Informationen Dritter entstehen, haftet allein der jeweilige Anbieter der Seite.
+
+
+</p>
+{% include imprint/imprint-whistleblower-system-de.html %}
+    {% endif %}
+    {{ content }}
+  </div>
+</main>

@@ -9,7 +9,7 @@ theme: jekyll-theme-fau-elemental
 fau_theme:
   website_type: "chair"         # "chair", "faculty", "fau", "other", or "cooperation"
   faculty: "nat"                 # "phil", "rw", "med", "nat", "tf"
-  orga_id: "1513000000"
+  orga_id: "1413000000"
   website_shorttitle: "CDS"
   search_enabled: true
   search_action: "/search/"
@@ -51,6 +51,50 @@ fau_theme:
     - code: "en"
       label: "English"
       url: "/"
+
+legal:
+  preset: "fau" # Options: "fau", "utn", "uk"
+
+  # Imprint (explicitly set per site, independent of fau_theme)
+  imprint_scope_websites: "https://fau.de"
+  imprint_websites_extra: false
+  imprint_responsible_person_name: "Prof. Dr. Max Mustermann"
+  imprint_responsible_person_organization: "Chair of Distributed Systems"
+  imprint_responsible_person_street: "Martensstr. 3"
+  imprint_responsible_person_postal_code: "91058"
+  imprint_responsible_person_city: "Erlangen"
+  imprint_responsible_person_phone: "+49 9131 85-27000"
+  imprint_responsible_person_email: "info@cds.example.fau.de"
+  imprint_webmaster_name: "Web Team"
+  imprint_webmaster_email: "webmaster@cds.example.fau.de"
+
+  # Privacy Statement Toggles
+  privacy_technical_cookies: false
+  privacy_technical_javascript: true
+  privacy_technical_email: true
+  privacy_technical_services: false
+  privacy_technical_newsletter: false
+  privacy_technical_contactforms: false
+  privacy_technical_registrationforms: false
+  privacy_external_service_providers: true
+  service_providers_template:
+    - html: |
+        <h3>FAU Video Portal (fau.tv)</h3>
+        <p>Videos on this website are embedded via a two-click solution using the FAU Video Portal operated by RRZE.</p>
+      embed_provider: "FAU Video Portal (fau.tv)"
+    - html: |
+        <h3>YouTube</h3>
+        <p>Videos on this website may be embedded via YouTube (Google Ireland Limited) in privacy-enhanced mode (youtube-nocookie.com).</p>
+      embed_provider: "YouTube"
+
+  # Accessibility Statement
+  websites: "https://fau.de"
+  accessibility_conformity_label: "This website is fully compliant with the requirements of BayDiV."
+  accessibility_conformity_filled: false
+  accessibility_compliance_method_label: "Self-assessment"
+  accessibility_compliance_status_creation_date: "11.12.2026"
+  accessibility_feedback_contact_person: "Accessibility Contact"
+  accessibility_feedback_contact_email: "accessibility@cds.example.fau.de"
 
 exclude:
   - Gemfile

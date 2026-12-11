@@ -1,0 +1,44 @@
+{% if legal.imprint_id_numbers_exists %}
+<div class="id-numbers">
+<h2>Identifikationsnummern</h2>
+<table>
+    <tbody>
+	{% if legal.imprint_id_numbers_ustg %}
+        <tr>
+            <th>Umsatzsteuer-Identifikationsnummer</th>
+            <td>{{ legal.imprint_id_numbers_ustg }}</td>
+        </tr>
+	{% endif %}
+	{% if legal.imprint_id_numbers_tax %}
+        <tr>
+            <th>Steuernummer</th>
+            <td>{{ legal.imprint_id_numbers_tax }}</td>
+        </tr>
+	{% endif %}
+	{% if legal.imprint_id_numbers_duns %}
+        <tr>
+            <th>DUNS-Nummer</th>
+            <td>{{ legal.imprint_id_numbers_duns }}</td>
+        </tr>
+	{% endif %}
+	{% if legal.imprint_id_numbers_eori %}
+        <tr>
+            <th>EORI-Nummer</th>
+            <td>{{ legal.imprint_id_numbers_eori }}</td>
+        </tr>
+	{% endif %}
+	{% if legal.imprint_id_numbers_bankdata %}
+        <tr>
+            <th>Bankverbindung</th>
+            <td>
+		{% if legal.imprint_id_numbers_kontoinhaber %}Kontoinhaber: {{ legal.imprint_id_numbers_kontoinhaber }}<br>{% endif %}
+		{% if legal.imprint_id_numbers_iban %}IBAN: {{ legal.imprint_id_numbers_iban }}<br>{% endif %}
+		{% if legal.imprint_id_numbers_bankname %}Bank: {{ legal.imprint_id_numbers_bankname }}<br>{% endif %}		
+		{% if legal.imprint_id_numbers_bic %}SWIFT/BIC-Code: {{ legal.imprint_id_numbers_bic }}<br>{% endif %}
+            </td>
+        </tr>
+	{% endif %}
+    </tbody>
+</table>
+</div>
+{% endif %}

@@ -322,3 +322,5 @@ This is ideal for conference abstracts, chair histories, legal notices, or struc
 {% endcapture %}
 
 {% include elements/columns.html columns=2 width=240 content=flowing_columns_text %}
+
+

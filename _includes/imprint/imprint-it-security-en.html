@@ -1,0 +1,42 @@
+{% if legal.imprint_it_security_data %}
+<div class="alert alert-info it-security">
+    <h2>Report misuse of computers and network resources</h2>
+
+    <p>Contact point for reporting misuse of computers and network resources.</p>
+    
+    <div class="rrze-legal-contactinfos">
+    {% if legal.imprint_it_security_name %}
+    <h3>{{ legal.imprint_it_security_name }}</h3>
+    {% endif %}
+
+<ul>
+   
+    {% if legal.imprint_it_security_email %}
+    <li><span>Email:</span> <a href="mailto:{{ legal.imprint_it_security_email }}">{{ legal.imprint_it_security_email }}</a></li>
+    {% endif %}
+    {% if legal.imprint_it_security_url %}
+     <li><span>URL:</span> <a href="{{ legal.imprint_it_security_url }}">{{ legal.imprint_it_security_url }}</a></li>
+    {% endif %}
+     {% if legal.imprint_it_security_phone %}
+    <li><span>Phone:</span> <a href="tel:{{ legal.imprint_it_security_phone }}">{{ legal.imprint_it_security_phone }}</a></li>
+    {% endif %}
+</ul>
+    {% if legal.imprint_it_security_address %}
+    <h3>Postal address:</h3>
+<address>
+    {{ legal.imprint_it_security_name }}<br>
+    {% if legal.imprint_it_security_postal_co %}
+    {{ legal.imprint_it_security_postal_co }}<br>
+    {% endif %}
+    {% if legal.imprint_it_security_postal_street %}
+    {{ legal.imprint_it_security_postal_street }}<br>
+    {% endif %}
+    {% if legal.imprint_it_security_postal_city %}
+    {{ legal.imprint_it_security_postal_code }}
+    {{ legal.imprint_it_security_postal_city }}
+    {% endif %}
+</address>
+    {% endif %}
+    </div>
+</div>
+{% endif %}
