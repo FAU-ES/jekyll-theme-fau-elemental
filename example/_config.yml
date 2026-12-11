@@ -56,17 +56,18 @@ legal:
   preset: "fau" # Options: "fau", "utn", "uk"
 
   # Imprint (explicitly set per site, independent of fau_theme)
-  imprint_scope_websites: "https://fau.de"
+  imprint_scope_websites: "https://THISWEBSITEURL."
   imprint_websites_extra: false
-  imprint_responsible_person_name: "Prof. Dr. Max Mustermann"
-  imprint_responsible_person_organization: "Chair of Distributed Systems"
-  imprint_responsible_person_street: "Martensstr. 3"
-  imprint_responsible_person_postal_code: "91058"
+  imprint_responsible_person_name: "Prof. Dr. Wolfgang Kießling"
+  imprint_responsible_person_organization: "Geozentrum Nordbayern EN"
+  imprint_responsible_person_street: "Loewenichstraße 28"
+  imprint_responsible_person_postal_code: "91052"
   imprint_responsible_person_city: "Erlangen"
-  imprint_responsible_person_phone: "+49 9131 85-27000"
-  imprint_responsible_person_email: "info@cds.example.fau.de"
-  imprint_webmaster_name: "Web Team"
-  imprint_webmaster_email: "webmaster@cds.example.fau.de"
+  imprint_responsible_person_phone: "09131 85-22622"
+  imprint_responsible_person_email: "wolfgang.kiessling@fau.de"
+  imprint_webmaster_name: "Christian Schulbert "
+  imprint_webmaster_phone: "09131 85-224851"
+  imprint_webmaster_email: "christian.schulbert@fau.de"
 
   # Privacy Statement Toggles
   privacy_technical_cookies: false

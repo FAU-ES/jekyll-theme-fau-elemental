@@ -61,14 +61,22 @@ end
 
 module Jekyll
   module LegalFilter
-    def build_legal_context(site_drop = nil)
+    def build_legal_context(site_drop = nil, lang = nil)
       jekyll_site = @context.registers[:site] || (site_drop.respond_to?(:site) ? site_drop.site : site_drop)
       config = jekyll_site.config || {}
       custom = config['legal'] || {}
       preset_key = custom['preset'] || 'fau'
 
+      page_obj = @context.registers[:page] || {}
+      resolved_lang = (lang || page_obj['lang'] || config['lang'] || (config['fau_theme'] && config['fau_theme']['language']) || 'de').to_s[0, 2].downcase
+
       data = jekyll_site.data || {}
-      defaults = (data['legal_defaults'] || {})[preset_key] || {}
+      all_defaults = data['legal_defaults']
+      if all_defaults.nil? || all_defaults.empty?
+        gem_defaults_path = File.expand_path('../_data/legal_defaults.yml', __dir__)
+        all_defaults = YAML.safe_load_file(gem_defaults_path) if File.readable?(gem_defaults_path)
+      end
+      defaults = (all_defaults || {})[preset_key] || {}
 
       site_fallbacks = {
         'imprint_scope_websites' => config['url'].to_s,
@@ -77,8 +85,68 @@ module Jekyll
 
       # Merge order: institutional preset -> site URL fallback -> explicit site.legal values
       result = defaults.dup
-      site_fallbacks.each { |k, v| result[k] = v unless v.nil? || v.empty? }
-      custom.each { |k, v| result[k] = v unless v.nil? }
+      site_fallbacks.each do |k, v|
+        result[k] = v if result[k].nil? || result[k].to_s.empty?
+      end
+      custom.each do |k, v|
+        result[k] = v unless v.nil?
+      end
+
+      # Normalize blank strings to nil so Liquid {% if legal.key %} evaluates false
+      result.transform_values! { |v| v.is_a?(String) && v.strip.empty? ? nil : v }
+
+      # Resolve language-specific keys (e.g. key_en when resolved_lang == 'en')
+      if resolved_lang == 'en'
+        result.keys.each do |k|
+          if k.end_with?('_en')
+            base_key = k.sub(/_en\z/, '')
+            result[base_key] = result[k] unless result[k].nil?
+          end
+        end
+      end
+
+      # Compute rrze-legal derived section flags
+      result['imprint_supervisory_authority_data'] = !result['imprint_supervisory_authority_name'].nil? if result['imprint_supervisory_authority_data'].nil?
+
+      result['imprint_id_numbers_bankdata'] = %w[
+        imprint_id_numbers_kontoinhaber
+        imprint_id_numbers_iban
+        imprint_id_numbers_bankname
+        imprint_id_numbers_bic
+      ].any? { |k| !result[k].nil? } if result['imprint_id_numbers_bankdata'].nil?
+
+      result['imprint_id_numbers_exists'] = (
+        %w[
+          imprint_id_numbers_ustg
+          imprint_id_numbers_tax
+          imprint_id_numbers_duns
+          imprint_id_numbers_eori
+        ].any? { |k| !result[k].nil? } || result['imprint_id_numbers_bankdata']
+      ) if result['imprint_id_numbers_exists'].nil?
+
+      result['imprint_it_security_address'] = %w[
+        imprint_it_security_postal_street
+        imprint_it_security_postal_city
+      ].any? { |k| !result[k].nil? } if result['imprint_it_security_address'].nil?
+
+      result['imprint_it_security_data'] = (
+        %w[
+          imprint_it_security_name
+          imprint_it_security_email
+          imprint_it_security_url
+          imprint_it_security_phone
+        ].any? { |k| !result[k].nil? } || result['imprint_it_security_address']
+      ) if result['imprint_it_security_data'].nil?
+
+      result['accessibility_conformity_filled'] = %w[
+        accessibility_compliance_method_label
+        accessibility_compliance_status_creation_date
+        accessibility_compliance_status_last_review_date
+        accessibility_compliance_status_report_url
+      ].any? { |k| !result[k].nil? } if result['accessibility_conformity_filled'].nil?
+
+      result['accessibility_conformity_alert_style'] ||= 'alert-info'
+
       result
     end
   end
