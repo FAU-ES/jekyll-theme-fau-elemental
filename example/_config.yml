@@ -89,13 +89,22 @@ legal:
       embed_provider: "YouTube"
 
   # Accessibility Statement
-  websites: "https://fau.de"
-  accessibility_conformity_label: "This website is fully compliant with the requirements of BayDiV."
-  accessibility_conformity_filled: false
-  accessibility_compliance_method_label: "Self-assessment"
-  accessibility_compliance_status_creation_date: "11.12.2026"
+#  websites: "https://fau.de"
+  accessibility_compliance_status_conformity: "1" # "2" = Full, "1" = Partial, "0" = Non-compliant, "-1" = Unknown
+  accessibility_compliance_status_method: "1"     # "1" = Self-Evaluation, "2" = Third party rating
+  accessibility_compliance_status_creation_date: "2026-01-15"
+  accessibility_compliance_status_last_review_date: "2026-12-01"
   accessibility_feedback_contact_person: "Accessibility Contact"
   accessibility_feedback_contact_email: "accessibility@cds.example.fau.de"
+  accessibility_statement_non_accessible_content_list:
+    pdf_not_accessible: true
+    third_party_documents: true
+    videos_no_subtitles: false
+    maps_no_description: false
+    images_no_alt: true
+    layout_tables: false
+    multilingual_lang_missing: false
+    logo_contrast: false
 
 exclude:
   - Gemfile

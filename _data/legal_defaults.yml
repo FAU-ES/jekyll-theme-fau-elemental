@@ -204,3 +204,57 @@ external:
   institution_name: "External institution"
   domains:
 
+_accessibility_meta:
+  conformity:
+    2:
+      en: "Completely compliant: the content is fully compliant with the accessibility standard without exceptions"
+      de: "Vollständig konform: Der Inhalt entspricht ohne Ausnahmen vollständig dem Standard für Barrierefreiheit"
+      style: "alert-success"
+      filled: true
+    1:
+      en: "Partially Compliant: Some parts of the content are not fully compliant with the accessibility standard"
+      de: "Teilweise konform: Einige Teile des Inhalts entsprechen nicht vollständig dem Standard für Barrierefreiheit"
+      style: "alert-warning"
+      filled: true
+    0:
+      en: "Non-compliant: The content does not comply with the accessibility standard"
+      de: "Nicht konform: Der Inhalt entspricht nicht dem Standard für Barrierefreiheit"
+      style: "alert-danger"
+      filled: true
+    -1:
+      en: "Unknown: Content was not rated or rating results are not available"
+      de: "Unbekannt: Der Inhalt wurde nicht bewertet oder die Bewertungsergebnisse sind nicht verfügbar"
+      style: "alert-danger"
+      filled: false
+  methods:
+    1:
+      en: "Self-Evaluation"
+      de: "Selbstbewertung"
+    2:
+      en: "Third party rating"
+      de: "Bewertung durch Dritte"
+  non_accessible_items:
+    1:
+      en: "PDF documents could not yet be converted to an accessible format."
+      de: "PDF-Dokumente konnten nicht in ein barrierefreies Format konvertiert werden."
+    3:
+      en: "Some documents have been provided by third parties. These documents are not available in an accessible version."
+      de: "Einige Dokumente wurden von Dritten bereitgestellt. Diese Dokumente sind nicht in einer barrierefreien Version verfügbar."
+    4:
+      en: "Embedded videos currently have no subtitles or transcription available."
+      de: "Zu eingebundenen Videos stehen derzeit keine Untertitel oder Transkription zur Verfügung."
+    5:
+      en: "Currently there is no textual description for directions describing maps or maps."
+      de: "Zu mittels Karten oder Kartenbildern eingebundenen Anfahrtsbeschreibungen fehlt derzeit die textuelle Beschreibung."
+    6:
+      en: "Graphics or images contained in the pages are currently not completely supplemented by text descriptions."
+      de: "In den Seiten enthaltene Grafiken oder Bilder sind derzeit nicht vollständig durch Textbeschreibungen ergänzt worden."
+    7:
+      en: "Tables are used for the purpose of optical design."
+      de: "Es werden Tabellen zum Zwecke der optischen Gestaltung verwendet."
+    8:
+      en: "When using multilingual content on a page, sometimes the languages ​​are not correctly marked in HTML."
+      de: "Bei der Verwendung von mehrsprachigen Inhalten auf einer Seite, werden die Sprachen teilweise nicht korrekt in HTML gekennzeichnet."
+    9:
+      en: "The font color in the logo with the full title of the website does not have enough contrast."
+      de: "Die Schriftfarbe im Logo mit dem ausgeschriebenen Titel des Webauftritts ist nicht kontrastreich genug."

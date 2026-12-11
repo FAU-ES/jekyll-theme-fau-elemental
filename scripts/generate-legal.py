@@ -219,6 +219,15 @@ def convert_template_to_liquid(html_text, lang):
         return f"{{% if {accessor} %}}"
 
     text = re.sub(r"\{\{([a-zA-Z0-9_-]+)\}\}", replace_if, text)
+
+    # Ensure {% if legal.websites %} wraps the entire <p>...</p> rather than straddling </p><p>
+    text = re.sub(
+        r"\{%\s*if legal\.websites\s*%\}\s*</p>\s*<p>(.*?)\{%\s*endif\s*%\}\s*</p>",
+        r"</p>\n{% if legal.websites %}\n<p>\1</p>\n{% endif %}",
+        text,
+        flags=re.DOTALL,
+    )
+
     
     # Strip WordPress-only #RRZELegalBanner cookie preferences trigger button and its intro paragraph
     text = re.sub(
@@ -264,6 +273,108 @@ layout: default
     (LAYOUTS_ROOT / f"{category}.html").write_text(layout_content, encoding="utf-8")
 
 
+def load_de_translations():
+    """Parse English -> German string map from upstream/rrze-legal/languages/rrze-legal-de_DE.l10n.php."""
+    l10n_path = UPSTREAM_LEGAL / "languages" / "rrze-legal-de_DE.l10n.php"
+    if not l10n_path.exists():
+        return {}
+    raw = l10n_path.read_text(encoding="utf-8")
+    # Match 'English' => 'German' entries inside the PHP array
+    pairs = re.findall(r"'((?:\\'|[^'])*)'\s*=>\s*'((?:\\'|[^'])*)'", raw)
+    return {
+        en.replace("\\'", "'"): de.replace("\\'", "'")
+        for en, de in pairs
+    }
+
+
+def extract_php_field_block(tos_php, field_name):
+    """Extract the PHP array block for a named field in settings/tos.php."""
+    pattern = rf"'name'\s*=>\s*'{re.escape(field_name)}'"
+    match = re.search(pattern, tos_php)
+    if not match:
+        return ""
+    start = tos_php.rfind("[", 0, match.start())
+    depth = 0
+    for idx in range(start, len(tos_php)):
+        if tos_php[idx] == "[":
+            depth += 1
+        elif tos_php[idx] == "]":
+            depth -= 1
+            if depth == 0:
+                return tos_php[start : idx + 1]
+    return ""
+
+
+def parse_php_assoc(block, key_name):
+    """Extract 'key_name' => [ 'k' => ... ] from a PHP field block."""
+    m = re.search(rf"'{re.escape(key_name)}'\s*=>\s*\[", block)
+    if not m:
+        return {}
+    start = m.end() - 1
+    depth = 0
+    end = start
+    for idx in range(start, len(block)):
+        if block[idx] == "[":
+            depth += 1
+        elif block[idx] == "]":
+            depth -= 1
+            if depth == 0:
+                end = idx
+                break
+    inner = block[start + 1 : end]
+    result = {}
+    for item in re.finditer(
+        r"'([^']+)'\s*=>\s*(?:__\(\s*'((?:\\'|[^'])*)'\s*,\s*'rrze-legal'\s*\)|'([^']*)'|(true|false))",
+        inner,
+    ):
+        k = item.group(1)
+        if item.group(2) is not None:
+            result[k] = item.group(2).replace("\\'", "'")
+        elif item.group(3) is not None:
+            result[k] = item.group(3).replace("\\'", "'")
+        elif item.group(4) is not None:
+            result[k] = item.group(4) == "true"
+    return result
+
+
+def extract_accessibility_meta():
+    """Extract conformity, method, and non-accessible items dynamically from upstream tos.php."""
+    tos_php = (UPSTREAM_LEGAL / "settings" / "tos.php").read_text(encoding="utf-8")
+    de_map = load_de_translations()
+
+    def localize_options(opts):
+        return {
+            k: {"en": en_text, "de": de_map.get(en_text, en_text)}
+            for k, en_text in opts.items()
+        }
+
+    conf_block = extract_php_field_block(tos_php, "compliance_status_conformity")
+    conf_opts = localize_options(parse_php_assoc(conf_block, "options"))
+    conf_styles = parse_php_assoc(conf_block, "style")
+    conf_comp = parse_php_assoc(conf_block, "compliance")
+    conformity = {
+        k: {
+            "en": conf_opts[k]["en"],
+            "de": conf_opts[k]["de"],
+            "style": conf_styles.get(k, "alert-info"),
+            "filled": bool(conf_comp.get(k, False)),
+        }
+        for k in conf_opts
+    }
+
+    method_block = extract_php_field_block(tos_php, "compliance_status_method")
+    methods = localize_options(parse_php_assoc(method_block, "options"))
+
+    non_acc_block = extract_php_field_block(tos_php, "statement_non_accessible_content_list")
+    non_accessible_items = localize_options(parse_php_assoc(non_acc_block, "options"))
+
+    return {
+        "conformity": conformity,
+        "methods": methods,
+        "non_accessible_items": non_accessible_items,
+    }
+
+
 def main():
     if not UPSTREAM_LEGAL.exists():
         print(f"Skipping legal generation: {UPSTREAM_LEGAL} not found.")
@@ -271,6 +382,7 @@ def main():
 
     # 1. Generate _data/legal_defaults.yml
     flattened_presets = export_php_tos_data()
+    flattened_presets["_accessibility_meta"] = extract_accessibility_meta()
     DATA_OUT.parent.mkdir(parents=True, exist_ok=True)
     DATA_OUT.write_text(
         "# Auto-generated from upstream/rrze-legal/data/tos.php\n"

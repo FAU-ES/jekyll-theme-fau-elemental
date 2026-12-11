@@ -17,42 +17,22 @@
   padding-inline-start: 0;
 }
 
-.wp-block-post-content.rrze-legal .id-numbers table,
-.wp-block-post-content.rrze-legal table {
-  width: auto;
-}
-
-.wp-block-post-content.rrze-legal .id-numbers table tbody,
-.wp-block-post-content.rrze-legal .id-numbers table tr,
-.wp-block-post-content.rrze-legal .id-numbers table th,
-.wp-block-post-content.rrze-legal .id-numbers table td {
-  background-color: transparent;
-  border: none;
-  padding-inline-start: 0;
-}
-
-.wp-block-post-content.rrze-legal .id-numbers table th {
-  font-weight: 700;
-  padding-inline-end: var(--Spacing-8x);
-}
-
-.wp-block-post-content.rrze-legal .id-numbers table,
 .wp-block-post-content.rrze-legal table {
   font-size: inherit;
   width: auto;
 }
 
-.wp-block-post-content.rrze-legal .id-numbers table tbody,
-.wp-block-post-content.rrze-legal .id-numbers table tr,
-.wp-block-post-content.rrze-legal .id-numbers table th,
-.wp-block-post-content.rrze-legal .id-numbers table td {
+.wp-block-post-content.rrze-legal table tbody,
+.wp-block-post-content.rrze-legal table tr,
+.wp-block-post-content.rrze-legal table th,
+.wp-block-post-content.rrze-legal table td {
   background-color: transparent;
   border: none;
   padding-block: 0.15rem;
   padding-inline-start: 0;
 }
 
-.wp-block-post-content.rrze-legal .id-numbers table th {
+.wp-block-post-content.rrze-legal table th {
   font-weight: 700;
   padding-inline-end: var(--Spacing-4x);
 }

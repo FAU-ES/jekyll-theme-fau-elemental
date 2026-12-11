@@ -18,13 +18,13 @@ layout: default
         href="{{ legal.accessibility_supervisory_authority_url_law }}">{% endif %}applicable
         legislation{% if legal.accessibility_supervisory_authority_url_law %}</a>{% endif %}.
 
-    {% if legal.websites %}
-</p>
+    </p>
+{% if legal.websites %}
 <p>
     The accessibility statement belongs to the following website(s):
     <strong><em>{{ legal.websites }}</em></strong>
-    {% endif %}
-</p>
+    </p>
+{% endif %}
 
 <h2>Compliance status</h2>
 

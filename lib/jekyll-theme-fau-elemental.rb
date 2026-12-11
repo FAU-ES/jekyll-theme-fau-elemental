@@ -61,6 +61,17 @@ end
 
 module Jekyll
   module LegalFilter
+    NON_ACCESSIBLE_ALIASES = {
+      'pdf_not_accessible' => '1',
+      'third_party_documents' => '3',
+      'videos_no_subtitles' => '4',
+      'maps_no_description' => '5',
+      'images_no_alt' => '6',
+      'layout_tables' => '7',
+      'multilingual_lang_missing' => '8',
+      'logo_contrast' => '9'
+    }.freeze
+
     def build_legal_context(site_drop = nil, lang = nil)
       jekyll_site = @context.registers[:site] || (site_drop.respond_to?(:site) ? site_drop.site : site_drop)
       config = jekyll_site.config || {}
@@ -69,6 +80,7 @@ module Jekyll
 
       page_obj = @context.registers[:page] || {}
       resolved_lang = (lang || page_obj['lang'] || config['lang'] || (config['fau_theme'] && config['fau_theme']['language']) || 'de').to_s[0, 2].downcase
+      lang_key = resolved_lang == 'en' ? 'en' : 'de'
 
       data = jekyll_site.data || {}
       all_defaults = data['legal_defaults']
@@ -76,14 +88,14 @@ module Jekyll
         gem_defaults_path = File.expand_path('../_data/legal_defaults.yml', __dir__)
         all_defaults = YAML.safe_load_file(gem_defaults_path) if File.readable?(gem_defaults_path)
       end
-      defaults = (all_defaults || {})[preset_key] || {}
+      all_defaults ||= {}
+      defaults = all_defaults[preset_key] || {}
+      acc_meta = all_defaults['_accessibility_meta'] || {}
 
       site_fallbacks = {
         'imprint_scope_websites' => config['url'].to_s,
-        'websites' => config['url'].to_s
       }
 
-      # Merge order: institutional preset -> site URL fallback -> explicit site.legal values
       result = defaults.dup
       site_fallbacks.each do |k, v|
         result[k] = v if result[k].nil? || result[k].to_s.empty?
@@ -92,10 +104,8 @@ module Jekyll
         result[k] = v unless v.nil?
       end
 
-      # Normalize blank strings to nil so Liquid {% if legal.key %} evaluates false
       result.transform_values! { |v| v.is_a?(String) && v.strip.empty? ? nil : v }
 
-      # Resolve language-specific keys (e.g. key_en when resolved_lang == 'en')
       if resolved_lang == 'en'
         result.keys.each do |k|
           if k.end_with?('_en')
@@ -105,26 +115,31 @@ module Jekyll
         end
       end
 
-      # Compute rrze-legal derived section flags
-      result['imprint_supervisory_authority_data'] = !result['imprint_supervisory_authority_name'].nil? if result['imprint_supervisory_authority_data'].nil?
+      # Imprint derived flags
+      result['imprint_supervisory_authority_data'] = %w[
+        imprint_supervisory_authority_name
+        imprint_supervisory_authority_postal_street
+        imprint_supervisory_authority_postal_code
+        imprint_supervisory_authority_postal_city
+      ].any? { |k| !result[k].nil? } if result['imprint_supervisory_authority_data'].nil?
 
       result['imprint_id_numbers_bankdata'] = %w[
         imprint_id_numbers_kontoinhaber
         imprint_id_numbers_iban
-        imprint_id_numbers_bankname
         imprint_id_numbers_bic
-      ].any? { |k| !result[k].nil? } if result['imprint_id_numbers_bankdata'].nil?
+      ].all? { |k| !result[k].nil? } if result['imprint_id_numbers_bankdata'].nil?
 
-      result['imprint_id_numbers_exists'] = (
-        %w[
-          imprint_id_numbers_ustg
-          imprint_id_numbers_tax
-          imprint_id_numbers_duns
-          imprint_id_numbers_eori
-        ].any? { |k| !result[k].nil? } || result['imprint_id_numbers_bankdata']
-      ) if result['imprint_id_numbers_exists'].nil?
+      result['imprint_id_numbers_exists'] = %w[
+        imprint_id_numbers_ustg
+        imprint_id_numbers_tax
+        imprint_id_numbers_duns
+        imprint_id_numbers_eori
+        imprint_id_numbers_iban
+        imprint_id_numbers_bic
+      ].any? { |k| !result[k].nil? } if result['imprint_id_numbers_exists'].nil?
 
       result['imprint_it_security_address'] = %w[
+        imprint_it_security_postal_co
         imprint_it_security_postal_street
         imprint_it_security_postal_city
       ].any? { |k| !result[k].nil? } if result['imprint_it_security_address'].nil?
@@ -138,14 +153,32 @@ module Jekyll
         ].any? { |k| !result[k].nil? } || result['imprint_it_security_address']
       ) if result['imprint_it_security_data'].nil?
 
-      result['accessibility_conformity_filled'] = %w[
-        accessibility_compliance_method_label
-        accessibility_compliance_status_creation_date
-        accessibility_compliance_status_last_review_date
-        accessibility_compliance_status_report_url
-      ].any? { |k| !result[k].nil? } if result['accessibility_conformity_filled'].nil?
+      # Accessibility conformity status (driven by upstream _accessibility_meta)
+      conformity_map = (acc_meta['conformity'] || {}).transform_keys(&:to_s)
+      conformity_key = (result['accessibility_compliance_status_conformity'] || result['accessibility_conformity'] || '1').to_s
+      conformity = conformity_map[conformity_key] || conformity_map['1'] || {}
+      result['accessibility_conformity_label'] ||= conformity[lang_key]
+      result['accessibility_conformity_alert_style'] ||= conformity['style'] || 'alert-info'
+      result['accessibility_conformity_filled'] = conformity['filled'] if result['accessibility_conformity_filled'].nil?
 
-      result['accessibility_conformity_alert_style'] ||= 'alert-info'
+      # Accessibility evaluation method (driven by upstream _accessibility_meta)
+      methods_map = (acc_meta['methods'] || {}).transform_keys(&:to_s)
+      method_key = (result['accessibility_compliance_status_method'] || result['accessibility_method'] || '1').to_s
+      method_entry = methods_map[method_key]
+      result['accessibility_compliance_method_label'] ||= method_entry[lang_key] if method_entry
+
+      # Accessibility non-accessible content selection list (suppressed when conformity is '-1' or '2')
+      non_acc_map = (acc_meta['non_accessible_items'] || {}).transform_keys(&:to_s)
+      if result['accessibility_non_accessible_content_list'].nil? && !%w[-1 2].include?(conformity_key)
+        raw_list = result['accessibility_statement_non_accessible_content_list']
+        selected_ids = if raw_list.is_a?(Hash)
+                         raw_list.select { |_, enabled| enabled }.keys.map { |k| NON_ACCESSIBLE_ALIASES[k.to_s] || k.to_s }
+                       else
+                         Array(raw_list).map { |k| NON_ACCESSIBLE_ALIASES[k.to_s] || k.to_s }
+                       end
+        items = non_acc_map.select { |id, _| selected_ids.include?(id) }.values.map { |entry| entry[lang_key] }
+        result['accessibility_non_accessible_content_list'] = items.empty? ? nil : "<ul>#{items.map { |t| "<li>#{t}</li>" }.join}</ul>"
+      end
 
       result
     end
