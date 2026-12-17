@@ -17,7 +17,7 @@ end
 
 module Jekyll
   module FauElemental
-    class RrzeIconTag < Liquid::Tag
+    class IconTag < Liquid::Tag
       def initialize(tag_name, markup, tokens)
         super
         @markup = markup.strip
@@ -26,21 +26,24 @@ module Jekyll
       def render(context)
         site = context.registers[:site]
         args = {}
-        @markup.scan(/(\w+)=([^\s]+)/) { |k, v| args[k] = v }
-
-        raw_token = args['name'] || @markup
-        if raw_token =~ /\A["'](.*)["']\z/
-          raw_name = Regexp.last_match(1)
-        else
-          raw_name = context[raw_token] || raw_token
+        @markup.scan(/(\w+)=(?:"([^"]*)"|'([^']*)'|([^\s]+))/) do |k, dq, sq, bare|
+          args[k] = dq || sq || context[bare] || bare
         end
+
+        raw_name = if args.key?('name')
+                     args['name']
+                   elsif @markup =~ /\A["'](.*)["']\z/
+                     Regexp.last_match(1)
+                   else
+                     context[@markup] || @markup
+                   end
         return '' if raw_name.nil? || raw_name.to_s.strip.empty?
 
         icon_path = raw_name.to_s.strip.tr('\\', '/')
         icon_path = icon_path.gsub(/\s+/, '/') unless icon_path.include?('/')
         symbol_id = icon_path.tr('/', '-')
 
-        extra_class = args['class'] ? " #{args['class'].gsub(/\A["']|["']\z/, '')}" : ''
+        extra_class = args['class'] && !args['class'].to_s.empty? ? " #{args['class']}" : ''
         class_attr = "icon icon-#{symbol_id}#{extra_class}".strip
 
         candidates = [
@@ -54,7 +57,23 @@ module Jekyll
         view_box = svg_content[/viewBox="([^"]+)"/, 1] || '0 0 24 24'
         inner = svg_content.sub(/\A.*?<svg[^>]*>/m, '').sub(/<\/svg>.*\z/m, '').strip
 
-        %(<svg class="#{class_attr}" viewBox="#{view_box}" style="fill:currentColor" aria-hidden="true">#{inner}</svg>)
+        styles = ['fill:currentColor']
+
+        if args['size'] && !args['size'].to_s.strip.empty?
+          s = args['size'].to_s.strip
+          s = "#{s}px" if s =~ /\A\d+(\.\d+)?\z/
+          styles << "width:#{s}"
+          styles << "height:#{s}"
+        end
+
+        if args['style'] && !args['style'].to_s.strip.empty?
+          custom_style = args['style'].to_s.strip.sub(/;\z/, '')
+          styles << custom_style
+        end
+
+        style_attr = "#{styles.join(';')};"
+
+        %(<svg class="#{class_attr}" viewBox="#{view_box}" style="#{style_attr}" aria-hidden="true">#{inner}</svg>)
       end
     end
   end
@@ -188,4 +207,4 @@ end
 
 Liquid::Template.register_filter(Jekyll::LegalFilter)
 
-Liquid::Template.register_tag('rrze_icon', Jekyll::FauElemental::RrzeIconTag)
+Liquid::Template.register_tag('icon', Jekyll::FauElemental::IconTag)

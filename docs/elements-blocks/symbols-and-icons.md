@@ -87,7 +87,7 @@ eu_ai_samples:
   }
 </style>
 
-All upstream SVG sprites from `upstream/rrze-elements-blocks/src/_shared/icons/` are compiled into `assets/build/elements/assets/svg/` and rendered inline via the `{% raw %}{% rrze_icon %}{% endraw %}` Liquid tag or via `symbol:` attributes on components (`iconbox`, `facts-grid`, `accordion`, `tabs`, `collapse`).
+All upstream SVG sprites from `upstream/rrze-elements-blocks/src/_shared/icons/` are compiled into `assets/build/elements/assets/svg/` and rendered inline via the `{% raw %}{% icon %}{% endraw %}` Liquid tag or via `symbol:` attributes on components (`iconbox`, `facts-grid`, `accordion`, `tabs`, `collapse`).
 
 ## Usage Syntax
 
@@ -97,10 +97,10 @@ All upstream SVG sprites from `upstream/rrze-elements-blocks/src/_shared/icons/`
   * FAU Custom Sprites: `symbol: "fau-icons fau_engineering"`
 * **Direct Liquid Tag:**
   ```liquid
-  {% raw %}{% rrze_icon name="symbols school" %}{% endraw %}
-  {% raw %}{% rrze_icon name="solid server" %}{% endraw %}
-  {% raw %}{% rrze_icon name="fau-icons fau_engineering" %}{% endraw %}
-  {% raw %}{% rrze_icon name="symbols eu-ai-generated" %}{% endraw %}
+  {% raw %}{% icon name="symbols/school" %}{% endraw %}
+  {% raw %}{% icon name="solid/server" %}{% endraw %}
+  {% raw %}{% icon name="fau-icons/fau_engineering" %}{% endraw %}
+  {% raw %}{% icon name="symbols/eu-ai-generated" %}{% endraw %}
   ```
 
 ---
@@ -113,7 +113,7 @@ Over 2,000 Google Material Symbols are bundled in `assets/build/elements/assets/
   {% for sym in page.material_samples %}
     {% assign ref = 'symbols ' | append: sym %}
     <div class="icon-showcase-card">
-      {% rrze_icon name=ref %}
+      {% icon name=ref %}
       <code>{{ sym }}</code>
     </div>
   {% endfor %}
@@ -127,9 +127,9 @@ All five institutional FAU mission icons bundled in `upstream/rrze-elements-bloc
 
 <div class="icon-showcase-grid">
   {% for sym in page.fau_icon_samples %}
-    {% assign ref = 'fau-icons ' | append: sym %}
+    {% assign ref = 'fau-icons/' | append: sym %}
     <div class="icon-showcase-card">
-      {% rrze_icon name=ref %}
+      {% icon name=ref %}
       <code>fau-icons {{ sym }}</code>
     </div>
   {% endfor %}
@@ -143,9 +143,9 @@ Official European Commission transparency labels for AI-generated and AI-modifie
 
 <div class="icon-showcase-grid">
   {% for sym in page.eu_ai_samples %}
-    {% assign ref = 'symbols ' | append: sym %}
+    {% assign ref = 'symbols/' | append: sym %}
     <div class="icon-showcase-card icon-showcase-card--wide">
-      {% rrze_icon name=ref %}
+      {% icon name=ref %}
       <code>{{ sym }}</code>
     </div>
   {% endfor %}
@@ -160,9 +160,9 @@ Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.
 ### Solid (`solid/<name>.svg`)
 <div class="icon-showcase-grid">
   {% for sym in page.fa_solid_samples %}
-    {% assign ref = 'solid ' | append: sym %}
+    {% assign ref = 'solid/' | append: sym %}
     <div class="icon-showcase-card">
-      {% rrze_icon name=ref %}
+      {% icon name=ref %}
       <code>solid {{ sym }}</code>
     </div>
   {% endfor %}
@@ -171,11 +171,27 @@ Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.
 ### Brands (`brands/<name>.svg`)
 <div class="icon-showcase-grid">
   {% for sym in page.fa_brands_samples %}
-    {% assign ref = 'brands ' | append: sym %}
+    {% assign ref = 'brands/' | append: sym %}
     <div class="icon-showcase-card">
-      {% rrze_icon name=ref %}
+      {% icon name=ref %}
       <code>brands {{ sym }}</code>
     </div>
   {% endfor %}
 </div>
 
+
+# Customization
+
+You can use inline css for the customization of the icons. An example use of an icon {% icon name="brands/github" style="color:red;width:1rem;height:1rem" %} like this.
+
+
+# Composing
+
+Use `capture` tags to pass more complex content:
+
+{% capture github_alert %}
+**Success Alert:** This is the icon of GitHub, vertically aligned, as a hyperlink:    [{% icon name="brands/github" style="vertical-align: middle;width:3rem;height:3rem;padding-left:2rem" %}](https://github.com)
+{% endcapture %}
+
+{% include elements/alert.html style="success" content=github_alert %}
+ 

@@ -48,7 +48,7 @@
       {%- assign hstart = hstart | plus: 1 -%}
     {%- endif -%}
     {%- if more_url != '' -%}
-      <div class="more-posts"><a class="standard-btn xsmall-btn primary-btn" href="{{ more_url | relative_url }}">{{ more_label }}{% rrze_icon name="symbols arrow_forward" class="news-link-icon" %}</a></div>
+      <div class="more-posts"><a class="standard-btn xsmall-btn primary-btn" href="{{ more_url | relative_url }}">{{ more_label }}{% icon name="symbols arrow_forward" class="news-link-icon" %}</a></div>
     {%- endif -%}
     {%- if columns > 0 -%}<div class="rrze-elements elements-columns cols-{{ columns }}">{%- endif -%}
     {%- for post in posts_source limit: max_posts -%}
@@ -68,10 +68,10 @@
       </header>
       <div class="entry-meta">
       {%- unless hide_date -%}
-        <div class="entry-date" itemprop="datePublished" content="{{ post.date | date: '%Y-%m-%d' }}">{% rrze_icon name="symbols calendar_month" class="news-meta-icon" %}{{ post.date | date: "%d.%m.%Y" }}</div>
+        <div class="entry-date" itemprop="datePublished" content="{{ post.date | date: '%Y-%m-%d' }}">{% icon name="symbols calendar_month" class="news-meta-icon" %}{{ post.date | date: "%d.%m.%Y" }}</div>
       {%- endunless -%}
       {%- if hide_category == false and post.categories.size > 0 -%}
-        <div class="entry-cats">{% rrze_icon name="symbols sell" class="news-meta-icon" %}<span>{{ post.categories | join: ' / ' }}</span></div>
+        <div class="entry-cats">{% icon name="symbols sell" class="news-meta-icon" %}<span>{{ post.categories | join: ' / ' }}</span></div>
       {%- endif -%}
       </div>
       {%- if post_img != '' and hide_thumbnail == false and img_first == false -%}
@@ -83,7 +83,7 @@
       {%- unless hide_teaser -%}
         <div class="entry-content" itemprop="description">
         {{ post.excerpt | strip_html | truncatewords: 40 }}
-        <a class="read-more-link" href="{{ post_url | relative_url }}">Read more{% rrze_icon name="symbols arrow_forward" class="news-link-icon" %}</a>
+        <a class="read-more-link" href="{{ post_url | relative_url }}">Read more{% icon name="symbols arrow_forward" class="news-link-icon" %}</a>
         </div>
       {%- endunless -%}
       </article>

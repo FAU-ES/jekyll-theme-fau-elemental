@@ -42,7 +42,7 @@
 <h{{ heading_level }} class="accordion-heading">
 <span class="read-mode-only">{{ item_title | strip_html }}</span>
 <button class="accordion-toggle{% if item_open %} active{% endif %}" data-toggle="collapse" data-name="{{ panel_id }}" data-href="#{{ panel_id }}" type="button" aria-expanded="{% if item_open %}true{% else %}false{% endif %}" aria-controls="{{ panel_id }}" id="{{ button_id }}">
-{%- if icon_ref != '' -%}{% rrze_icon name=icon_ref class=icon_class %}{%- endif -%}
+{%- if icon_ref != '' -%}{% icon name=icon_ref class=icon_class %}{%- endif -%}
 {{ item_title }}{%- if item_suffix != '' -%}<span class="accordion-suffix">{{ item_suffix }}</span>{%- endif -%}
 </button>
 </h{{ heading_level }}>

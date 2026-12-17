@@ -45,7 +45,7 @@
     <div class="{{ 'accordion-group ' | append: item_color | strip }}"{% if faq_schema %} itemscope itemprop="mainEntity" itemtype="https://schema.org"{% endif %}>
     <h{{ heading_level }} class="accordion-heading">
     <button class="accordion-toggle{% if item_open %} active{% endif %}" data-toggle="collapse" data-name="{{ jump_name }}" data-href="#{{ jump_name }}" type="button" aria-expanded="{% if item_open %}true{% else %}false{% endif %}" aria-controls="{{ region_id }}" id="{{ button_id }}">
-    {%- if icon_ref != '' -%}{% rrze_icon name=icon_ref class=icon_class %}{%- endif -%}
+    {%- if icon_ref != '' -%}{% icon name=icon_ref class=icon_class %}{%- endif -%}
     {%- if faq_schema -%}<span itemprop="name">{{ item_title }}</span>{%- else -%}{{ item_title }}{%- endif -%}
     {%- if item_suffix != '' -%}<span class="accordion-suffix">{{ item_suffix }}</span>{%- endif -%}
     </button>
@@ -84,7 +84,7 @@
   <div class="{{ 'accordion-group ' | append: default_color | strip }}"{% if faq_schema %} itemscope itemprop="mainEntity" itemtype="https://schema.org"{% endif %}>
   <h{{ heading_level }} class="accordion-heading">
   <button class="accordion-toggle{% if item_open %} active{% endif %}" data-toggle="collapse" data-name="{{ base_id }}" data-href="#{{ base_id }}" type="button" aria-expanded="{% if item_open %}true{% else %}false{% endif %}" aria-controls="{{ region_id }}" id="{{ button_id }}">
-  {%- if icon_ref != '' -%}{% rrze_icon name=icon_ref class=icon_class %}{%- endif -%}
+  {%- if icon_ref != '' -%}{% icon name=icon_ref class=icon_class %}{%- endif -%}
   {%- if faq_schema -%}<span itemprop="name">{{ single_title | default: '…' }}</span>{%- else -%}{{ single_title | default: '…' }}{%- endif -%}
   {%- if item_suffix != '' -%}<span class="accordion-suffix">{{ item_suffix }}</span>{%- endif -%}
   </button>

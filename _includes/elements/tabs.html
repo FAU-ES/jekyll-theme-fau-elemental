@@ -28,7 +28,7 @@
 {%- endif -%}
 <button id="{{ tab_id }}" type="button" role="tab" aria-selected="{% if is_selected %}true{% else %}false{% endif %}" aria-controls="tab-{{ tabs_uid }}_tabpanel_tab-label-{{ tab_id }}">
 <span class="focus" tabindex="-1">
-{%- if icon_ref != '' -%}{% rrze_icon name=icon_ref class=icon_class %}{%- endif -%}
+{%- if icon_ref != '' -%}{% icon name=icon_ref class=icon_class %}{%- endif -%}
 {{ item.title }}{%- if item.suffix -%}<span class="tab-suffix">{{ item.suffix }}</span>{%- endif -%}
 </span>
 </button>

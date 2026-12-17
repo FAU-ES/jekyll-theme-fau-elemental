@@ -22,7 +22,7 @@
 {%- assign icon_ref = symbol -%}
 {%- unless icon_ref contains ' ' or icon_ref contains '/' -%}{%- assign icon_ref = 'symbols ' | append: icon_ref -%}{%- endunless -%}
 <li class="facts__item">
-<span class="facts__icon" aria-hidden="true">{% rrze_icon name=icon_ref %}</span>
+<span class="facts__icon" aria-hidden="true">{% icon name=icon_ref %}</span>
 <p class="facts__text">{{ desc | truncate: 120, '…' | newline_to_br }}</p>
 {%- if btn_text != '' and btn_url != '' -%}
 <div class="wp-block-button is-style-tertiary">

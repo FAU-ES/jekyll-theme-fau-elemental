@@ -49,7 +49,7 @@
 <form role="search" aria-label="Search on {{ search_action }}" method="get" class="cta-search searchform" action="{{ search_action | relative_url }}">
 <label for="{{ input_id }}">Please enter the search term:</label>
 <input id="{{ input_id }}" type="text" value="" name="{{ search_param }}" placeholder="{{ placeholder | escape }}" required>
-<button type="submit" enterkeyhint="search">{% if icon_ref != '' %}{% rrze_icon name=icon_ref class="rrze-elements-cta-icon" %}{% endif %}<span class="sr-only">Find</span></button>
+<button type="submit" enterkeyhint="search">{% if icon_ref != '' %}{% icon name=icon_ref class="rrze-elements-cta-icon" %}{% endif %}<span class="sr-only">Find</span></button>
 </form>
 {%- if add_link != '' -%}
 <div class="extended-search-link"><a href="{{ add_link | relative_url }}" class="standard-btn primary-btn xsmall-btn">{{ add_link_text }}</a></div>
@@ -57,7 +57,7 @@
 </div>
 {%- elsif show_button and button_text != '' -%}
 <div class="cta-button-container">
-<a href="{{ button_url | relative_url }}" class="btn cta-button"{% if aria_label != '' %} aria-label="{{ aria_label | escape }}"{% endif %}{% if new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ button_text }}{% if icon_ref != '' %}{% rrze_icon name=icon_ref class="rrze-elements-cta-icon" %}{% endif %}</a>
+<a href="{{ button_url | relative_url }}" class="btn cta-button"{% if aria_label != '' %} aria-label="{{ aria_label | escape }}"{% endif %}{% if new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ button_text }}{% if icon_ref != '' %}{% icon name=icon_ref class="rrze-elements-cta-icon" %}{% endif %}</a>
 </div>
 {%- endif -%}
 </div>
