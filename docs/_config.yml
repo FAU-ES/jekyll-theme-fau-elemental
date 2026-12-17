@@ -1,0 +1,116 @@
+title: "FAU Elemental Jekyll"
+description: "Theme Documentation, Component Showcase & Visual Debugging Suite"
+lang: "en"
+baseurl: ""
+url: "http://localhost:4000"
+
+theme: jekyll-theme-fau-elemental
+# plugins:
+#   - jekyll-paginate
+
+# paginate: 4
+# paginate_path: "/news/page:num/"
+
+fau_theme:
+  website_type: "chair"         # "chair", "faculty", "fau", "other", or "cooperation"
+  faculty: "nat"                 # "phil", "rw", "med", "nat", "tf"
+  orga_id: "1413000000"
+  website_shorttitle: "FAU-Elemental"
+  search_enabled: true
+  search_action: "/search/"
+  fallback_image: "/assets/images/logo.svg"
+  print_logo: "/assets/images/logo-print.svg"
+
+  # Instance Footer Settings
+  instance_title: "FAU Elemental Jekyll Theme"
+  instance_description: "Jekyll port of FAU-Elemental, RRZE Elements Blocks, and RRZE Legal"
+  display_footer_address: true
+  instance_university_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  instance_faculty_name: "Faculty of Engineering"
+  contact_address_name: "Regionales Rechenzentrum Erlangen (RRZE)"
+  contact_address_name2: "Web & Open Source Documentation"
+  instance_street: "Martensstr. 1"
+  instance_city: "91058 Erlangen"
+  instance_country: "Germany"
+  instance_phone: "+49 9131 85-27031"
+  instance_email: "webmaster@fau.de"
+  instance_directions_link: "/configuration/site-configuration/"
+  important_links_heading: "Documentation Portals"
+
+  # Expandable FAU Bottom Bar
+  hide_fau_info_section: false
+  footer_logo: "/assets/images/Logo-white.svg"
+  footer_logo_tagline: |
+    Friedrich-Alexander-Universität
+    Erlangen-Nürnberg
+  fau_info_toggle_text: "About FAU"
+  fau_info_toggle_text_expanded: "Close"
+  fau_claim_title: "FAU - Knowledge in Motion"
+  fau_claim_description: "FAU is Germany's most innovative university, ranking second in Europe. With 40,000 students, we are one of the largest universities in Germany with outstanding teaching and excellent research."
+  hide_copyright_on_single: false
+
+  language_switcher:
+    - code: "de"
+      label: "Deutsch"
+      url: "/de/"
+    - code: "en"
+      label: "English"
+      url: "/"
+
+legal:
+  preset: "fau" # Options: "fau", "utn", "uk", "cooperation", "external"
+
+  # Imprint (explicitly set per site, independent of fau_theme)
+  imprint_scope_websites: "https://fau.de"
+  imprint_websites_extra: false
+  imprint_responsible_person_name: "Prof. Dr. Jane Doe"
+  imprint_responsible_person_organization: "FAU Elemental Theme Maintainers"
+  imprint_responsible_person_street: "Martensstr. 1"
+  imprint_responsible_person_postal_code: "91058"
+  imprint_responsible_person_city: "Erlangen"
+  imprint_responsible_person_phone: "+49 9131 85-00000"
+  imprint_responsible_person_email: "theme-docs@example.fau.de"
+  imprint_webmaster_name: "RRZE Web Team"
+  imprint_webmaster_phone: "+49 9131 85-27031"
+  imprint_webmaster_email: "webmaster@example.fau.de"
+
+  # Privacy Statement Toggles
+  privacy_technical_cookies: false
+  privacy_technical_javascript: true
+  privacy_technical_email: true
+  privacy_technical_services: false
+  privacy_technical_newsletter: false
+  privacy_technical_contactforms: false
+  privacy_technical_registrationforms: false
+  privacy_external_service_providers: true
+  service_providers_template:
+    - html: |
+        <h3>FAU Video Portal (fau.tv)</h3>
+        <p>Videos on this website are embedded via a two-click solution using the FAU Video Portal operated by RRZE.</p>
+      embed_provider: "FAU Video Portal (fau.tv)"
+    - html: |
+        <h3>YouTube</h3>
+        <p>Videos on this website may be embedded via YouTube (Google Ireland Limited) in privacy-enhanced mode (youtube-nocookie.com).</p>
+      embed_provider: "YouTube"
+
+  # Accessibility Statement
+  accessibility_compliance_status_conformity: "1" # "2" = Full, "1" = Partial, "0" = Non-compliant, "-1" = Unknown
+  accessibility_compliance_status_method: "1"     # "1" = Self-Evaluation, "2" = Third party rating
+  accessibility_compliance_status_creation_date: "15.01.2026"
+  accessibility_compliance_status_last_review_date: "12.12.2026"
+  accessibility_feedback_contact_person: "Web Accessibility Team"
+  accessibility_feedback_contact_email: "accessibility@example.fau.de"
+  accessibility_statement_non_accessible_content_list:
+    pdf_not_accessible: true
+    third_party_documents: true
+    videos_no_subtitles: false
+    maps_no_description: false
+    images_no_alt: true
+    layout_tables: false
+    multilingual_lang_missing: false
+    logo_contrast: false
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

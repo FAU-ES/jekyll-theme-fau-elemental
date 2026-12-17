@@ -7,7 +7,11 @@
 {% assign is_dark_style = include.dark | default: false %}
 {% assign force_fau_colors = include.force_fau_colors | default: false %}
 {% assign website_type = site.fau_theme.website_type | default: 'chair' %}
-{% assign faculty_type = site.fau_theme.faculty | default: 'tf' %}
+{% if include.faculty_type%}
+	{% assign faculty_type = include.faculty_type %}
+{% else %}
+	{% assign faculty_type = site.fau_theme.faculty | default: 'tf' %}
+{% endif %}
 
 {% if is_dark_style %}<div class="wp-block-group is-style-dark">{% endif %}
 <div class="fau-big-button-teaser-group fau-big-button-teaser-group--{{ teaser_size }} fau-big-button-teaser-group--{{ variant }} fau-big-button-teaser-group--faculty-showcase {% if is_dark_style %}fau-big-button-teaser-group--dark{% else %}fau-big-button-teaser-group--light{% endif %}">

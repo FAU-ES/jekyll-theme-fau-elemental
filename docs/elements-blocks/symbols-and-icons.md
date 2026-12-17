@@ -1,0 +1,181 @@
+---
+layout: page
+title: "Symbols & Icons"
+permalink: /elements-blocks/symbols-and-icons/
+material_samples:
+  - "school"
+  - "science"
+  - "menu_book"
+  - "support_agent"
+  - "info"
+  - "article"
+  - "memory"
+  - "shield"
+  - "eco"
+  - "public"
+  - "groups"
+  - "help"
+  - "download"
+  - "event"
+  - "location_on"
+  - "mail"
+  - "search"
+  - "warning"
+  - "check_circle"
+  - "language"
+fa_solid_samples:
+  - "server"
+  - "database"
+  - "code"
+  - "laptop-code"
+  - "building-columns"
+  - "graduation-cap"
+  - "book"
+  - "file-pdf"
+  - "envelope"
+  - "phone"
+  - "globe"
+  - "lock"
+fa_brands_samples:
+  - "github"
+  - "gitlab"
+  - "linkedin"
+  - "bluesky"
+  - "youtube"
+  - "orcid"
+fau_icon_samples:
+  - "fau_developing"
+  - "fau_engineering"
+  - "fau_exploring"
+  - "fau_targeting"
+  - "fau_understanding"
+eu_ai_samples:
+  - "eu-ai"
+  - "eu-ai-generated"
+  - "eu-ai-modified"
+---
+
+<style>
+  .icon-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .icon-showcase-card {
+    border: 1px solid var(--wp--preset--color--fau-grau-20, #d8dee4);
+    border-radius: 4px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.6rem;
+  }
+  .icon-showcase-card svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .icon-showcase-card--wide svg {
+    width: auto;
+    max-width: 100%;
+    height: 2.5rem;
+  }
+  .icon-showcase-card code {
+    font-size: 0.8rem;
+    word-break: break-word;
+  }
+</style>
+
+All upstream SVG sprites from `upstream/rrze-elements-blocks/src/_shared/icons/` are compiled into `assets/build/elements/assets/svg/` and rendered inline via the `{% raw %}{% rrze_icon %}{% endraw %}` Liquid tag or via `symbol:` attributes on components (`iconbox`, `facts-grid`, `accordion`, `tabs`, `collapse`).
+
+## Usage Syntax
+
+* **In Component YAML (`symbol:`):**
+  * Material Symbols & EU AI labels (no space/slash): `symbol: "school"` or `symbol: "eu-ai-generated"`
+  * Font Awesome (`solid`, `regular`, `brands`): `symbol: "solid server"` or `symbol: "brands github"`
+  * FAU Custom Sprites: `symbol: "fau-icons fau_engineering"`
+* **Direct Liquid Tag:**
+  ```liquid
+  {% raw %}{% rrze_icon name="symbols school" %}{% endraw %}
+  {% raw %}{% rrze_icon name="solid server" %}{% endraw %}
+  {% raw %}{% rrze_icon name="fau-icons fau_engineering" %}{% endraw %}
+  {% raw %}{% rrze_icon name="symbols eu-ai-generated" %}{% endraw %}
+  ```
+
+---
+
+## 1. Material Symbols (`symbols/<name>.svg`)
+
+Over 2,000 Google Material Symbols are bundled in `assets/build/elements/assets/svg/symbols/`. Below is a curated subset of common academic and UI icons:
+
+<div class="icon-showcase-grid">
+  {% for sym in page.material_samples %}
+    {% assign ref = 'symbols ' | append: sym %}
+    <div class="icon-showcase-card">
+      {% rrze_icon name=ref %}
+      <code>{{ sym }}</code>
+    </div>
+  {% endfor %}
+</div>
+
+---
+
+## 2. FAU Custom Icons (`fau-icons/<name>.svg`)
+
+All five institutional FAU mission icons bundled in `upstream/rrze-elements-blocks/src/_shared/icons/sprites/fau-icons/`:
+
+<div class="icon-showcase-grid">
+  {% for sym in page.fau_icon_samples %}
+    {% assign ref = 'fau-icons ' | append: sym %}
+    <div class="icon-showcase-card">
+      {% rrze_icon name=ref %}
+      <code>fau-icons {{ sym }}</code>
+    </div>
+  {% endfor %}
+</div>
+
+---
+
+## 3. EU AI Act Labelling Icons (`symbols/eu-ai*.svg`)
+
+Official European Commission transparency labels for AI-generated and AI-modified content bundled in `symbols/`:
+
+<div class="icon-showcase-grid">
+  {% for sym in page.eu_ai_samples %}
+    {% assign ref = 'symbols ' | append: sym %}
+    <div class="icon-showcase-card icon-showcase-card--wide">
+      {% rrze_icon name=ref %}
+      <code>{{ sym }}</code>
+    </div>
+  {% endfor %}
+</div>
+
+---
+
+## 4. Font Awesome Icons (`solid/`, `regular/`, `brands/`)
+
+Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.g., `solid server`, `regular file-lines`, `brands github`):
+
+### Solid (`solid/<name>.svg`)
+<div class="icon-showcase-grid">
+  {% for sym in page.fa_solid_samples %}
+    {% assign ref = 'solid ' | append: sym %}
+    <div class="icon-showcase-card">
+      {% rrze_icon name=ref %}
+      <code>solid {{ sym }}</code>
+    </div>
+  {% endfor %}
+</div>
+
+### Brands (`brands/<name>.svg`)
+<div class="icon-showcase-grid">
+  {% for sym in page.fa_brands_samples %}
+    {% assign ref = 'brands ' | append: sym %}
+    <div class="icon-showcase-card">
+      {% rrze_icon name=ref %}
+      <code>brands {{ sym }}</code>
+    </div>
+  {% endfor %}
+</div>
+

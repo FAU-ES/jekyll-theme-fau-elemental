@@ -3,4 +3,5 @@
 *.log
 tmp/
 example/_site/*
-
+docs/_site/*
+palmaster/*
