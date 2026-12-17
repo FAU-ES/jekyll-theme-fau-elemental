@@ -1,5 +1,12 @@
-{% assign hero_data = include.hero | default: page.hero %}
-{% assign faculty = page.faculty | default: site.fau_theme.faculty | default: 'tf' %}
+{% if include.hero %}
+  {% assign hero_data = include.hero %}
+{% elsif include.title == nil %}
+  {% assign hero_data = page.hero %}
+{% else %}
+  {% assign hero_data = nil %}
+{% endif %}
+
+{% assign faculty = include.faculty | default: page.faculty | default: site.fau_theme.faculty | default: 'tf' %}
 
 {% case faculty %}
   {% when 'phil' %}{% assign default_img = '/assets/images/hero-faculty-phil.webp' %}
@@ -9,9 +16,17 @@
 {% endcase %}
 
 {% assign title = include.title | default: hero_data.title | default: page.title | default: site.title %}
-{% assign description = include.description | default: include.text | default: hero_data.description | default: hero_data.subtitle | default: site.description %}
-{% assign button_text = include.button_text | default: hero_data.button_text | default: hero_data.link_text | default: '' %}
-{% assign button_url = include.button_url | default: hero_data.button_url | default: hero_data.link_url | default: '' %}
+{% assign description = include.description | default: include.text | default: hero_data.description | default: hero_data.subtitle | default: '' %}
+{% if include.button_text != nil %}
+  {% assign button_text = include.button_text %}
+{% else %}
+  {% assign button_text = hero_data.button_text | default: hero_data.link_text | default: '' %}
+{% endif %}
+{% if include.button_url != nil %}
+  {% assign button_url = include.button_url %}
+{% else %}
+  {% assign button_url = hero_data.button_url | default: hero_data.link_url | default: '' %}
+{% endif %}
 {% assign image_url = include.image | default: hero_data.image | default: default_img %}
 {% assign image_alt = include.image_alt | default: hero_data.image_alt | default: '' %}
 
