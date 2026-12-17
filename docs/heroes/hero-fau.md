@@ -8,7 +8,7 @@ hero:
   title: "Knowledge in Motion"
   description: "Full-bleed university hero (hero-fau) rendered with website_type: 'fau', dark overlay contrast, and tertiary CTA button."
   button_text: "Explore FAU Faculties"
-  button_url: "#faculties"
+  button_url: "#five-faculties-one-university"
 ---
 
 {% include components/meta-headline.html text="Configuration & Usage" level="h2" %}
