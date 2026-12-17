@@ -4,6 +4,11 @@ title: "Page Hero (hero-page)"
 permalink: /heroes/hero-page/
 image: "/assets/images/logo.svg"
 image_alt: "Featured Page Hero Graphic"
+image_credits:
+  - text: "FAU / Giulia Iannicelli"
+    url: "https://fau.eu"
+  - text: "Something else..."
+    url: "https://nat.fau.eu"
 ---
 
 `layout: page` automatically renders `components/hero-page.html` at the top of the page.

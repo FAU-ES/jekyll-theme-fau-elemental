@@ -18,6 +18,10 @@ hero:
   button_text: "Explore Configuration"
   button_url: "/configuration/"
   image: "/images/tropical_reef1_logo.png"
+image_credits:
+  - text: "Ignacio Palacios"
+    url: "https://www.britannica.com/place/Great-Barrier-Reef#/media/1/242906/68647"
+  - text: "Anna Merkel"
 ---
 {% include components/meta-headline.html text="Documentation Portals" level="h2" %}
 {% include components/big-button.html items=page.quick_links size="large" variant="filled" %}

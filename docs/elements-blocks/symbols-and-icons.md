@@ -190,7 +190,7 @@ You can use inline css for the customization of the icons. An example use of an 
 Use `capture` tags to pass more complex content:
 
 {% capture github_alert %}
-**Success Alert:** This is the icon of GitHub, vertically aligned, as a hyperlink:    [{% icon name="brands/github" style="vertical-align: middle;width:3rem;height:3rem;padding-left:2rem" %}](https://github.com)
+**Success Alert:** This is the icon of GitHub, vertically aligned, as a hyperlink: [{% icon name="brands/github" style="vertical-align: middle;width:3rem;height:3rem;padding-left:2rem" %}](https://github.com)
 {% endcapture %}
 
 {% include elements/alert.html style="success" content=github_alert %}

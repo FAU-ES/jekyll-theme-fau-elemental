@@ -42,7 +42,26 @@ gallery_four:
   - src: "/assets/images/Demo-Cover.webp"
     alt: "Research Publication Cover"
     caption: "Slide 4: Publication & Documentation Media"
+image_credits:
+  - text: "FAU / Giulia Iannicelli"
+    url: "https://fau.eu"
+  - text: "Something else..."
+    url: "https://nat.fau.eu"
 ---
+
+
+{% include components/meta-headline.html text="0. Credits" level="h2" %}
+
+Credits of images are displayed on the bottom of the page in the footer. These are given as a page-level variable: `image_credicts`:
+
+```yaml
+image_credits:
+  - text: "FAU / Giulia Iannicelli"
+    url: "https://fau.eu"
+  - text: "Something else..."
+    url: "https://nat.fau.eu"
+```
+
 
 {% include components/meta-headline.html text="1. Image Block — Large, Scientific & Dark Variants" level="h2" %}
 {% include components/image.html

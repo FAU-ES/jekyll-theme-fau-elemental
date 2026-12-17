@@ -72,7 +72,7 @@
 
     <div class="footer-bottom-bottom">
       <div class="footer-left">
-        {% unless page.layout == 'post' and site.fau_theme.hide_copyright_on_single %}
+        {% unless page.image_credits == nil and site.fau_theme.hide_copyright_on_single %}
           {% include components/copyright-info.html %}
         {% endunless %}
       </div>
