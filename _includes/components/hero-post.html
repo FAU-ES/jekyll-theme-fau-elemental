@@ -23,7 +23,7 @@
         <ul class="post-categories">
           {% for cat in page.categories %}
             <li>
-              <a href="{{ '/category/' | append: cat | slugify | append: '/' | relative_url }}" rel="category tag">{{ cat }}</a>
+              <a href="{{ '/' | append: cat | slugify | append: '/' | relative_url }}" rel="category tag">{{ cat }}</a>
             </li>
           {% endfor %}
         </ul>

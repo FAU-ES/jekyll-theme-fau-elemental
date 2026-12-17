@@ -13,6 +13,16 @@
       {% assign trail_titles = trail_titles | push: crumb.title %}
       {% assign trail_urls = trail_urls | push: crumb.url %}
     {% endfor %}
+  {% elsif page.layout == 'post' or page.collection == 'posts' %}
+    {% if page.categories and page.categories.size > 0 %}
+      {% assign primary_cat = page.categories.first %}
+      {% assign cat_url = primary_cat | slugify | prepend: '/' | append: '/' %}
+      {% assign trail_titles = trail_titles | push: primary_cat %}
+      {% assign trail_urls = trail_urls | push: cat_url %}
+    {% endif %}
+  {% elsif page.paginated_posts and page.pagination.page > 1 %}
+    {% assign trail_titles = trail_titles | push: page.category %}
+    {% assign trail_urls = trail_urls | push: page.pagination.base_path %}
   {% else %}
     {% assign segments = page.url | split: '/' %}
     {% assign cumulative_path = '' %}

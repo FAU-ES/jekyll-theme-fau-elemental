@@ -3,7 +3,7 @@ layout: post
 title: "Extremely Long Headline Stress Test for Multi-Column Teaser Cards, News Lists, Archive Grids, and Breadcrumb Truncation Behavior"
 date: 2026-11-04 11:45:00 +0100
 author: "QA & Visual Debugging"
-categories: ["Testing", "Accessibility"]
+categories: ["Testing"]
 tags: ["stress-test", "breadcrumbs", "typography"]
 image: "/assets/images/logo.svg"
 excerpt: "An intentionally verbose title and multi-sentence excerpt designed to verify line-height, word wrapping, card height alignment, and 50-character breadcrumb ellipsis truncation across desktop and mobile viewports."

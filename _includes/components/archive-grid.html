@@ -1,18 +1,25 @@
-{% assign filtered_posts = site.posts %}
+{% assign is_paginated = false %}
+{% if page.paginated_posts %}
+  {% assign is_paginated = true %}
+  {% assign filtered_posts = page.paginated_posts %}
+  {% assign post_count = page.total_posts | default: filtered_posts.size %}
+{% else %}
+  {% assign filtered_posts = site.posts %}
 
-{% if include.category and include.category != '' %}
-  {% assign filtered_posts = filtered_posts | where_exp: "post", "post.categories contains include.category" %}
+  {% if include.category and include.category != '' %}
+    {% assign filtered_posts = filtered_posts | where_exp: "post", "post.categories contains include.category" %}
+  {% endif %}
+
+  {% if include.tag and include.tag != '' %}
+    {% assign filtered_posts = filtered_posts | where_exp: "post", "post.tags contains include.tag" %}
+  {% endif %}
+
+  {% if include.author and include.author != '' %}
+    {% assign filtered_posts = filtered_posts | where: "author", include.author %}
+  {% endif %}
+
+  {% assign post_count = filtered_posts.size %}
 {% endif %}
-
-{% if include.tag and include.tag != '' %}
-  {% assign filtered_posts = filtered_posts | where_exp: "post", "post.tags contains include.tag" %}
-{% endif %}
-
-{% if include.author and include.author != '' %}
-  {% assign filtered_posts = filtered_posts | where: "author", include.author %}
-{% endif %}
-
-{% assign post_count = filtered_posts.size %}
 
 {% if post_count > 0 %}
   <div class="archive-info">
@@ -22,29 +29,31 @@
         {% if site.lang == 'de' %}insgesamt{% else %}total{% endif %}
       </div>
 
-      <div class="archive-sorting">
-        <form method="get" class="sorting-form" onsubmit="return false;">
-          <label for="archive-sort">
-            {% if site.lang == 'de' %}Sortieren nach{% else %}Sort by{% endif %}
-          </label>
-          <div class="select-wrapper">
-            <select id="archive-sort" data-archive-sort>
-              <option value="date-DESC" selected>
-                {% if site.lang == 'de' %}Datum - neueste zuerst{% else %}Date - newest first{% endif %}
-              </option>
-              <option value="date-ASC">
-                {% if site.lang == 'de' %}Datum - älteste zuerst{% else %}Date - oldest first{% endif %}
-              </option>
-              <option value="title-ASC">
-                {% if site.lang == 'de' %}Titel - aufsteigend{% else %}Title - ascending{% endif %}
-              </option>
-              <option value="title-DESC">
-                {% if site.lang == 'de' %}Titel - absteigend{% else %}Title - descending{% endif %}
-              </option>
-            </select>
-          </div>
-        </form>
-      </div>
+      {% unless is_paginated %}
+        <div class="archive-sorting">
+          <form method="get" class="sorting-form" onsubmit="return false;">
+            <label for="archive-sort">
+              {% if site.lang == 'de' %}Sortieren nach{% else %}Sort by{% endif %}
+            </label>
+            <div class="select-wrapper">
+              <select id="archive-sort" data-archive-sort>
+                <option value="date-DESC" selected>
+                  {% if site.lang == 'de' %}Datum - neueste zuerst{% else %}Date - newest first{% endif %}
+                </option>
+                <option value="date-ASC">
+                  {% if site.lang == 'de' %}Datum - älteste zuerst{% else %}Date - oldest first{% endif %}
+                </option>
+                <option value="title-ASC">
+                  {% if site.lang == 'de' %}Titel - aufsteigend{% else %}Title - ascending{% endif %}
+                </option>
+                <option value="title-DESC">
+                  {% if site.lang == 'de' %}Titel - absteigend{% else %}Title - descending{% endif %}
+                </option>
+              </select>
+            </div>
+          </form>
+        </div>
+      {% endunless %}
     </div>
   </div>
 {% endif %}
@@ -59,33 +68,79 @@
      layout="3m"
      heading_level="h2"
   %}
+
+  {% if is_paginated and page.pagination.total_pages > 1 %}
+    {% assign current_page = page.pagination.page %}
+    {% assign total_pages = page.pagination.total_pages %}
+    {% assign base_path = page.pagination.base_path %}
+
+    <nav class="fau-pagination" aria-label="{% if site.lang == 'de' %}Seitennavigation{% else %}Pagination{% endif %}">
+      {% if page.pagination.prev_path %}
+        <a class="page-number prev" href="{{ page.pagination.prev_path | relative_url }}" aria-label="{% if site.lang == 'de' %}Vorherige Seite{% else %}Previous page{% endif %}">
+          <span class="pagination-icon pagination-icon-prev" aria-hidden="true"></span>
+        </a>
+      {% else %}
+        <span class="page-number prev disabled" aria-hidden="true">
+          <span class="pagination-icon pagination-icon-prev"></span>
+        </span>
+      {% endif %}
+
+      <div class="pagination-wrapper">
+        {% for num in (1..total_pages) %}
+          {% if num == 1 %}
+            {% assign page_url = base_path %}
+          {% else %}
+            {% assign page_url = base_path | append: 'page/' | append: num | append: '/' %}
+          {% endif %}
+
+          {% if num == current_page %}
+            <span class="page-number current" aria-current="page">{{ num }}</span>
+          {% else %}
+            <a class="page-number" href="{{ page_url | relative_url }}">{{ num }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% if page.pagination.next_path %}
+        <a class="page-number next" href="{{ page.pagination.next_path | relative_url }}" aria-label="{% if site.lang == 'de' %}Nächste Seite{% else %}Next page{% endif %}">
+          <span class="pagination-icon pagination-icon-next" aria-hidden="true"></span>
+        </a>
+      {% else %}
+        <span class="page-number next disabled" aria-hidden="true">
+          <span class="pagination-icon pagination-icon-next"></span>
+        </span>
+      {% endif %}
+    </nav>
+  {% endif %}
 </section>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const sortSelect = document.getElementById('archive-sort');
-    const gridList = document.querySelector('.archive-page .fau-teaser-grid, .blog-homepage .fau-teaser-grid');
-    if (!sortSelect || !gridList) return;
+{% unless is_paginated %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const sortSelect = document.getElementById('archive-sort');
+      const gridList = document.querySelector('.archive-page .fau-teaser-grid, .blog-homepage .fau-teaser-grid');
+      if (!sortSelect || !gridList) return;
 
-    sortSelect.addEventListener('change', function () {
-      const [orderBy, order] = this.value.split('-');
-      const items = Array.from(gridList.children).filter(li => !li.classList.contains('no-posts'));
+      sortSelect.addEventListener('change', function () {
+        const [orderBy, order] = this.value.split('-');
+        const items = Array.from(gridList.children).filter(li => !li.classList.contains('no-posts'));
 
-      items.sort(function (a, b) {
-        if (orderBy === 'title') {
-          const titleA = (a.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim().toLowerCase();
-          const titleB = (b.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim().toLowerCase();
-          return order === 'ASC'
-            ? titleA.localeCompare(titleB)
-            : titleB.localeCompare(titleA);
-        } else {
-          const dateA = new Date(a.querySelector('time')?.getAttribute('datetime') || 0).getTime();
-          const dateB = new Date(b.querySelector('time')?.getAttribute('datetime') || 0).getTime();
-          return order === 'ASC' ? dateA - dateB : dateB - dateA;
-        }
+        items.sort(function (a, b) {
+          if (orderBy === 'title') {
+            const titleA = (a.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim().toLowerCase();
+            const titleB = (b.querySelector('h1, h2, h3, h4, h5, h6')?.textContent || '').trim().toLowerCase();
+            return order === 'ASC'
+              ? titleA.localeCompare(titleB)
+              : titleB.localeCompare(titleA);
+          } else {
+            const dateA = new Date(a.querySelector('time')?.getAttribute('datetime') || 0).getTime();
+            const dateB = new Date(b.querySelector('time')?.getAttribute('datetime') || 0).getTime();
+            return order === 'ASC' ? dateA - dateB : dateB - dateA;
+          }
+        });
+
+        items.forEach(li => gridList.appendChild(li));
       });
-
-      items.forEach(li => gridList.appendChild(li));
     });
-  });
-</script>
+  </script>
+{% endunless %}

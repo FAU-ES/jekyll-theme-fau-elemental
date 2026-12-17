@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "jekyll"
+require_relative "fau_category_generator"
 
 Jekyll::Hooks.register :site, :after_reset do |site|
   if site.permalink_style == :date

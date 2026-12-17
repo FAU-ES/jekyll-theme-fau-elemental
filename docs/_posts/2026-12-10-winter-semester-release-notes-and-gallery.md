@@ -3,7 +3,7 @@ layout: post
 title: "Winter Semester 2026 Release Notes & Component Audit"
 date: 2026-12-10 17:10:00 +0100
 author: "RRZE Web Team"
-categories: ["Releases", "Components"]
+categories: ["Releases"]
 tags: ["changelog", "legal", "elements-blocks"]
 image: "/assets/images/logo.svg"
 excerpt: "Summary of updates in the Winter Semester 2026 release, including upstream rrze-legal synchronization, borderless legal tables, and expanded documentation."

@@ -14,7 +14,7 @@ quick_links:
 hero:
   type: chair
   title: "FAU Elemental Jekyll"
-  description: "Official Jekyll port of FAU-Elemental, RRZE Elements Blocks, and RRZE Legal — documentation and live visual debugging suite."
+  description: "Jekyll port of FAU-Elemental, RRZE Elements Blocks, and RRZE Legal — documentation and live visual debugging suite."
   button_text: "Explore Configuration"
   button_url: "/configuration/"
   image: "/images/tropical_reef1_logo.png"
