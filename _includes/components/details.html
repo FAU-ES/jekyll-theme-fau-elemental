@@ -4,7 +4,7 @@
 {% for item in include.items %}
 <details class="wp-block-details"{% if item.open %} open{% endif %}>
 <summary>{{ item.summary | default: item.title }}</summary>
-{% if item.content %}{{ item.content | markdownify }}{% elsif item.text %}<p>{{ item.text }}</p>{% endif %}
+{% if item.content %}{{ item.content | markdownify }}{% elsif item.text %}<p>{{ item.text | escape }}</p>{% endif %}
 </details>
 {% endfor %}
 {% if is_dark %}</div>{% endif %}
@@ -12,7 +12,7 @@
 {% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
 <details class="wp-block-details"{% if include.open %} open{% endif %}>
 <summary>{{ include.summary }}</summary>
-{% if include.content %}{{ include.content | markdownify }}{% elsif include.text %}<p>{{ include.text }}</p>{% endif %}
+{% if include.content %}{{ include.content | markdownify }}{% elsif include.text %}<p>{{ include.text | escape }}</p>{% endif %}
 </details>
 {% if is_dark %}</div>{% endif %}
 {% endif %}

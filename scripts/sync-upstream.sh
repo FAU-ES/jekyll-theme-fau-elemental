@@ -44,16 +44,16 @@ if [ -d "upstream/rrze-elements-blocks" ]; then
       upstream/rrze-elements-blocks/build/ assets/build/elements/
   fi
 
-  # Sync Material Symbols SVGs used by {% rrze_icon name="symbols ..." %}
+  # Sync Material Symbols SVGs used by {% icon name="symbols ..." %}
   mkdir -p assets/build/elements/assets/svg/symbols
   if [ -d "upstream/rrze-elements-blocks/src/_shared/icons/symbols" ]; then
     rsync -av --include='*.svg' --exclude='*' \
       upstream/rrze-elements-blocks/src/_shared/icons/symbols/ \
       assets/build/elements/assets/svg/symbols/
-  elif [ -d "upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols" ]; then
-    rsync -av --include='*.svg' --exclude='*' \
-      upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols/ \
-      assets/build/elements/assets/svg/symbols/
+  # elif [ -d "upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols" ]; then
+  #   rsync -av --include='*.svg' --exclude='*' \
+  #     upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols/ \
+  #     assets/build/elements/assets/svg/symbols/
   fi
 
   if [ -d "upstream/rrze-elements-blocks/assets" ]; then
@@ -61,11 +61,11 @@ if [ -d "upstream/rrze-elements-blocks" ]; then
     rsync -av upstream/rrze-elements-blocks/assets/ assets/build/elements/assets/
   fi
 
-  if [ -d "upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols" ]; then
-    mkdir -p assets/build/elements/assets/svg/symbols
+  if [ -d "upstream/rrze-elements-blocks/src/_shared/icons/sprites/fau-icons" ]; then
+    mkdir -p assets/build/elements/assets/svg/fau-icons
     rsync -av --include='*.svg' --exclude='*' \
-      upstream/rrze-elements-blocks/src/_shared/icons/sprites/material-symbols/ \
-      assets/build/elements/assets/svg/symbols/
+      upstream/rrze-elements-blocks/src/_shared/icons/sprites/fau-icons/ \
+      assets/build/elements/assets/svg/fau-icons/
   fi
 fi
 

@@ -11,7 +11,7 @@ multi_details:
     text: "Set legal.preset in _config.yml ('fau', 'utn', 'uk', 'cooperation', or 'external') and override any individual key under legal:."
     open: true
   - summary: "2. Can I mix light and dark sections on the same page?"
-    text: "Yes. Pass dark=true to supported includes or wrap multiple blocks inside <div class='wp-block-group is-style-dark'>."
+    content: "Yes. Pass `dark=true` to supported includes or wrap multiple blocks inside `<div class='wp-block-group is-style-dark'>`."
   - summary: "3. Where are upstream templates stored?"
     text: "Upstream repositories live under upstream/ (FAU-Elemental, rrze-elements-blocks, rrze-legal) and sync via scripts/."
   - summary: "4. How does client-side search work without a backend?"
@@ -26,4 +26,3 @@ multi_details:
 
 {% include components/meta-headline.html text="3. Multi-Item Disclosure Group (4 Items, Dark)" level="h2" %}
 {% include components/details.html items=page.multi_details dark=true %}
-
