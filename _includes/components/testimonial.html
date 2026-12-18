@@ -1,3 +1,4 @@
+{% assign is_dark = include.dark | default: false %}
 {% assign testimonials = nil %}
 {% assign single_quote = nil %}
 
@@ -5,47 +6,66 @@
   {% assign testimonials = include.items %}
 {% elsif include.quote or include.content %}
   {% assign single_quote = include.quote | default: include.content %}
-  {% assign single_citation = include.citation | default: include.author | default: '' %}
+  {% if include.citation and include.citation != '' %}
+    {% assign single_citation = include.citation %}
+  {% elsif include.author and include.author != '' %}
+    {% assign single_citation = include.author %}
+    {% if include.role and include.role != '' %}
+      {% assign single_citation = single_citation | append: ', ' | append: include.role %}
+    {% endif %}
+  {% else %}
+    {% assign single_citation = '' %}
+  {% endif %}
   {% assign single_image = include.image | default: '' %}
   {% assign single_alt = include.image_alt | default: single_citation %}
 {% endif %}
 
 {% if testimonials and testimonials.size == 1 %}
   {% assign item = testimonials[0] %}
-  <div class="fau-testimonial-item">
+  {% assign item_citation = item.citation | default: item.author | default: '' %}
+  {% if item.citation == nil and item.author and item.role and item.role != '' %}
+    {% assign item_citation = item_citation | append: ', ' | append: item.role %}
+  {% endif %}
+
+  {% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
+  <div class="fau-testimonial-item"{% if is_dark %} style="max-width:var(--base-max-width);"{% endif %}>
     <div class="testimonial-content">
       {% if item.image and item.image != '' %}
         <figure class="testimonial-image">
-          <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.citation | escape }}" loading="lazy" />
+          <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item_citation | escape }}" loading="lazy" />
         </figure>
       {% endif %}
       <div class="testimonial-text">
         <blockquote>{{ item.content | default: item.quote }}</blockquote>
-        {% if item.citation and item.citation != '' %}
-          <cite>{{ item.citation }}</cite>
+        {% if item_citation != '' %}
+          <cite>{{ item_citation }}</cite>
         {% endif %}
       </div>
     </div>
   </div>
+  {% if is_dark %}</div>{% endif %}
 
 {% elsif testimonials and testimonials.size > 1 %}
-{% assign is_dark = include.dark | default: false %}
-{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
-  <div class="wp-block-fau-elemental-fau-testimonial testimonial-carousel">
+  {% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
+  <div class="wp-block-fau-elemental-fau-testimonial testimonial-carousel"{% if is_dark %} style="max-width:var(--base-max-width);"{% endif %}>
     <div class="carousel-container">
       {% for item in testimonials %}
+        {% assign item_citation = item.citation | default: item.author | default: '' %}
+        {% if item.citation == nil and item.author and item.role and item.role != '' %}
+          {% assign item_citation = item_citation | append: ', ' | append: item.role %}
+        {% endif %}
         <div class="testimonial-slide">
           <div class="fau-testimonial-item">
             <div class="testimonial-content">
               {% if item.image and item.image != '' %}
                 <figure class="testimonial-image">
-                  <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.citation | escape }}" loading="lazy" />
+                  <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item_citation | escape }}" loading="lazy" />
                 </figure>
               {% endif %}
               <div class="testimonial-text">
                 <blockquote>{{ item.content | default: item.quote }}</blockquote>
-                {% if item.citation and item.citation != '' %}
-                  <cite>{{ item.citation }}</cite>
+                {% if item_citation != '' %}
+                  <cite>{{ item_citation }}</cite>
                 {% endif %}
               </div>
             </div>
@@ -63,10 +83,11 @@
       </button>
     </div>
   </div>
-{% if is_dark %}</div>{% endif %}
+  {% if is_dark %}</div>{% endif %}
 
 {% elsif single_quote and single_quote != '' %}
-  <div class="fau-testimonial-item">
+  {% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
+  <div class="fau-testimonial-item"{% if is_dark %} style="max-width:var(--base-max-width);"{% endif %}>
     <div class="testimonial-content">
       {% if single_image != '' %}
         <figure class="testimonial-image">
@@ -81,4 +102,5 @@
       </div>
     </div>
   </div>
+  {% if is_dark %}</div>{% endif %}
 {% endif %}

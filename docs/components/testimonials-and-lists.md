@@ -18,6 +18,10 @@ downloads_single:
   - title: "FAU Elemental Theme Architecture Overview (PDF)"
     url: "/assets/images/Default_FAU_Schloss_blau.webp"
     cover: "/assets/images/Default_FAU_Schloss_blau.webp"
+downloads_single_web:
+  - title: "Web resource"
+    url: "https://www.studon.fau.de/studon/data/StudOn/container_data/obj_1/icon_custom.svg?tmp=1741335139"
+    cover: "https://www.studon.fau.de/studon/data/StudOn/container_data/obj_1/icon_custom.svg?tmp=1741335139"
 downloads_four:
   - title: "Module Handbook B.Sc. Computer Science (WS 2026/27)"
     filename: "module-handbook-cs-2026.pdf"
@@ -68,12 +72,13 @@ downloads_four:
 
 {% include components/meta-headline.html text="4. File Download Lists (1 Item vs. 4 Items, Light & Dark)" level="h2" %}
 
-If not given, the `filename`, `size` and `type` is calculated from the file at the end of `url`.
+If not given, the `filename`, `filesize` and `type` is calculated from the file at the end of `url`.
 
 {% include components/mini-list-file.html files=page.downloads_single headline="Single Featured Document (With Cover)" %}
 
+{% include components/mini-list-file.html files=page.downloads_single_web headline="Single Featured Document from the web (With Cover)" %}
 
-These can also be overriden manually, as shown below for fake files.
+For the automatic extraction of `filename`, `filesize` and `type` data to work, the file has to be local. Resources on the internet will not show these. These can also be overriden manually, as shown below for fake files.
 
 {% include components/mini-list-file.html files=page.downloads_four headline="Multiple Downloads & Archives (4 Items, Dark)" more_text="View archive" more_url="/archive/" dark=true %}
 
