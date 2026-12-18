@@ -33,6 +33,12 @@ media_accordion_items:
     caption: "Collaborative learning spaces and digital library access."
     content: |
       Students collaborate across interdisciplinary project rooms, makerspaces, and digital research archives.
+tab_single:
+  - title: "Overview"
+    symbol: "info"
+    content: |
+      ### Research Focus
+      Our chair investigates fault-tolerant distributed systems, deterministic edge networking, and energy-proportional cloud architectures.
 tab_items:
   - title: "Overview"
     symbol: "info"
@@ -65,8 +71,12 @@ tab_items:
 {% include components/meta-headline.html text="3. Media Accordion (Synchronized Image + Accordion)" level="h2" %}
 {% include elements/media-accordion.html id="docs-media-accordion" items=page.media_accordion_items %}
 
+{% include components/meta-headline.html text="4a. Single tabs (Tabbed Content Panel)" level="h2" %}
+{% include elements/tabs.html id="docs-single" items=page.tab_single %}
+
 {% include components/meta-headline.html text="4. Tabs (Tabbed Content Panels)" level="h2" %}
 {% include elements/tabs.html id="docs-tabs" items=page.tab_items %}
+
 
 {% include components/meta-headline.html text="5. Standalone Collapse (With Schema.org FAQ Microdata)" level="h2" %}
 {% capture collapse_answer %}
