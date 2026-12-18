@@ -50,6 +50,26 @@ buttons_four:
   - title: "Item Four"
     excerpt: "Fourth item in a 4-button layout."
     url: "#item-4"
+social_links:
+  - name: "GitHub"
+    platform: "github"
+    url: "https://github.com"
+  - name: "Bluesky"
+    platform: "bluesky"
+    url: "https://bsky.app"
+  - name: "LinkedIn"
+    platform: "linkedin"
+    url: "https://linkedin.com"
+  - name: "TikTok"
+    platform: "tiktok"
+    url: "https://tiktok.com"
+  - name: "Scholar"
+    platform: "googlescholar"
+    url: "https://scholar.google.com"
+  - name: "Email"
+    platform: "email"
+    url: "mailto:adam.k@fu.com"
+      
 ---
 
 {% include components/meta-headline.html text="0. Single Big Buttons — Large Filled (Light)" level="h2" %}
@@ -103,5 +123,5 @@ This are the overridden faculty-color light buttons, configured with `faculty_co
 %}
 
 {% include components/meta-headline.html text="5. Social Media Links" level="h2" %}
-{% include components/social-media-links.html %}
+{% include components/social-media-links.html links=page.social_links %}
 

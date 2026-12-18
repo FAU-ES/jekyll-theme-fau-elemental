@@ -40,7 +40,6 @@ fa_brands_samples:
   - "github"
   - "gitlab"
   - "linkedin"
-  - "bluesky"
   - "youtube"
   - "orcid"
 fau_icon_samples:
@@ -97,15 +96,35 @@ All upstream SVG sprites from `upstream/rrze-elements-blocks/src/_shared/icons/`
   * FAU Custom Sprites: `symbol: "fau-icons fau_engineering"`
 * **Direct Liquid Tag:**
   ```liquid
+  {% raw %}{% icon name="mail" %}{% endraw %}
   {% raw %}{% icon name="symbols/school" %}{% endraw %}
   {% raw %}{% icon name="solid/server" %}{% endraw %}
   {% raw %}{% icon name="fau-icons/fau_engineering" %}{% endraw %}
   {% raw %}{% icon name="symbols/eu-ai-generated" %}{% endraw %}
   ```
 
+
+* **Icons can be styled freely with inline css:**
+
+```
+{% raw %}{% icon name="bluesky" style="color:#008800;font-size:3rem"%}{% endraw %}
+```
+<div style="text-align:center">
+{% icon name="bluesky" style="color:#008800;font-size:3rem"%}
+</div>
+
+
 ---
 
-## 1. Material Symbols (`symbols/<name>.svg`)
+## 1. Social media icons
+
+Some icons are bundled in the theme's css. These can be accessed directly with the `name` parameter. 
+
+This is a random set of hyperlinked icons: [{% icon name="bluesky" %}](https://telex.hu), [{% icon name="email" %}](https://telex.hu), flowing in proper text.
+
+---
+
+## 2. Material Symbols (`symbols/<name>.svg`)
 
 Over 2,000 Google Material Symbols are bundled in `assets/build/elements/assets/svg/symbols/`. Below is a curated subset of common academic and UI icons:
 
@@ -121,7 +140,7 @@ Over 2,000 Google Material Symbols are bundled in `assets/build/elements/assets/
 
 ---
 
-## 2. FAU Custom Icons (`fau-icons/<name>.svg`)
+## 3. FAU Custom Icons (`fau-icons/<name>.svg`)
 
 All five institutional FAU mission icons bundled in `upstream/rrze-elements-blocks/src/_shared/icons/sprites/fau-icons/`:
 
@@ -137,7 +156,7 @@ All five institutional FAU mission icons bundled in `upstream/rrze-elements-bloc
 
 ---
 
-## 3. EU AI Act Labelling Icons (`symbols/eu-ai*.svg`)
+## 4. EU AI Act Labelling Icons (`symbols/eu-ai*.svg`)
 
 Official European Commission transparency labels for AI-generated and AI-modified content bundled in `symbols/`:
 
@@ -153,7 +172,7 @@ Official European Commission transparency labels for AI-generated and AI-modifie
 
 ---
 
-## 4. Font Awesome Icons (`solid/`, `regular/`, `brands/`)
+## 5. Font Awesome Icons (`solid/`, `regular/`, `brands/`)
 
 Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.g., `solid server`, `regular file-lines`, `brands github`):
 
@@ -179,11 +198,7 @@ Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.
   {% endfor %}
 </div>
 
-
-# Customization
-
-You can use inline css for the customization of the icons. An example use of an icon {% icon name="brands/github" style="color:red;width:1rem;height:1rem" %} like this.
-
+---
 
 # Composing
 
@@ -195,3 +210,4 @@ Use `capture` tags to pass more complex content:
 
 {% include elements/alert.html style="success" content=github_alert %}
  
+

@@ -1,6 +1,8 @@
 {% assign links = include.links | default: site.data.navigation.social_links %}
 {% if links and links.size > 0 %}
-  <ul class="social-links">
+  {% assign css_platforms = "xing,tiktok,linkedin,bluesky,youtube,mastodon,facebook,instagram,threads,twitter,pinterest,reddit,community-fau,indeed,whatsapp,discord,twitch,arxiv,academia,email,rss,calendar" | split: "," %}
+
+  <ul class="social-links" aria-label="{% if site.lang == 'de' %}Soziale Medien{% else %}Social Media{% endif %}">
     {% for item in links %}
       {% assign url_lower = item.url | downcase %}
       {% assign platform = item.platform | downcase | default: '' %}
@@ -9,15 +11,17 @@
       {% if platform == '' %}
         {% if url_lower contains 'mailto:' %}
           {% assign platform = 'email' %}
-        {% elsif url_lower contains '/feed' %}
+        {% elsif url_lower contains '/feed' or url_lower contains 'rss' %}
           {% assign platform = 'rss' %}
-        {% elsif url_lower contains '.ics' %}
+        {% elsif url_lower contains '.ics' or url_lower contains 'webcal://' %}
           {% assign platform = 'calendar' %}
         {% elsif url_lower contains 'bsky.app' %}
           {% assign platform = 'bluesky' %}
+        {% elsif url_lower contains 'threads.net' or url_lower contains 'threads.com' %}
+          {% assign platform = 'threads' %}
         {% elsif url_lower contains 'twitter.com' or url_lower contains 'x.com' %}
           {% assign platform = 'twitter' %}
-        {% elsif url_lower contains 'pinterest.com' %}
+        {% elsif url_lower contains 'pinterest.' %}
           {% assign platform = 'pinterest' %}
         {% elsif url_lower contains 'reddit.com' %}
           {% assign platform = 'reddit' %}
@@ -41,25 +45,118 @@
           {% assign platform = 'instagram' %}
         {% elsif url_lower contains 'youtube.com' or url_lower contains 'youtu.be' %}
           {% assign platform = 'youtube' %}
-        {% elsif url_lower contains 'facebook.com' %}
+        {% elsif url_lower contains 'facebook.com' or url_lower contains 'fb.com' %}
           {% assign platform = 'facebook' %}
-        {% elsif url_lower contains 'github.com' %}
-          {% assign platform = 'github' %}
+        {% elsif url_lower contains 'xing.com' %}
+          {% assign platform = 'xing' %}
+        {% elsif url_lower contains 'tiktok.com' %}
+          {% assign platform = 'tiktok' %}
         {% elsif url_lower contains 'mastodon' or url_lower contains 'social.bund.de' or url_lower contains 'wisskomm.social' %}
           {% assign platform = 'mastodon' %}
+        {% elsif url_lower contains 'github.com' %}
+          {% assign platform = 'github' %}
+        {% elsif url_lower contains 'gitlab.' %}
+          {% assign platform = 'gitlab' %}
+        {% elsif url_lower contains 'orcid.org' %}
+          {% assign platform = 'orcid' %}
+        {% elsif url_lower contains 'scholar.google.' %}
+          {% assign platform = 'google-scholar' %}
+        {% elsif url_lower contains 'researchgate.net' %}
+          {% assign platform = 'researchgate' %}
+        {% elsif url_lower contains 'vimeo.com' %}
+          {% assign platform = 'vimeo' %}
+        {% elsif url_lower contains 'wordpress.' %}
+          {% assign platform = 'wordpress' %}
+        {% elsif url_lower contains 'stackoverflow.com' %}
+          {% assign platform = 'stack-overflow' %}
+        {% elsif url_lower contains 'medium.com' %}
+          {% assign platform = 'medium' %}
+        {% elsif url_lower contains 'spotify.com' %}
+          {% assign platform = 'spotify' %}
+        {% elsif url_lower contains 't.me' or url_lower contains 'telegram.' %}
+          {% assign platform = 'telegram' %}
+        {% elsif url_lower contains 'dribbble.com' %}
+          {% assign platform = 'dribbble' %}
+        {% elsif url_lower contains 'behance.net' %}
+          {% assign platform = 'behance' %}
+        {% elsif url_lower contains 'flickr.com' %}
+          {% assign platform = 'flickr' %}
+        {% elsif url_lower contains 'soundcloud.com' %}
+          {% assign platform = 'soundcloud' %}
+        {% elsif url_lower contains 'tumblr.com' %}
+          {% assign platform = 'tumblr' %}
+        {% elsif url_lower contains 'steampowered.com' or url_lower contains 'steamcommunity.com' %}
+          {% assign platform = 'steam' %}
+        {% elsif url_lower contains 'bitbucket.org' %}
+          {% assign platform = 'bitbucket' %}
+        {% elsif url_lower contains 'codepen.io' %}
+          {% assign platform = 'codepen' %}
+        {% elsif url_lower contains 'deviantart.com' %}
+          {% assign platform = 'deviantart' %}
+        {% elsif url_lower contains 'etsy.com' %}
+          {% assign platform = 'etsy' %}
+        {% elsif url_lower contains 'kaggle.com' %}
+          {% assign platform = 'kaggle' %}
+        {% elsif url_lower contains 'patreon.com' %}
+          {% assign platform = 'patreon' %}
+        {% elsif url_lower contains 'slack.com' %}
+          {% assign platform = 'slack' %}
+        {% elsif url_lower contains 'strava.com' %}
+          {% assign platform = 'strava' %}
+        {% elsif url_lower contains 'unsplash.com' %}
+          {% assign platform = 'unsplash' %}
+        {% elsif url_lower contains 'wikipedia.org' %}
+          {% assign platform = 'wikipedia-w' %}
+        {% elsif url_lower contains 'yelp.com' %}
+          {% assign platform = 'yelp' %}
         {% else %}
           {% assign platform = item.name | slugify %}
         {% endif %}
       {% endif %}
 
+      {% comment %} Normalize common platform aliases to bundled SVG sprite names {% endcomment %}
+      {% case platform %}
+        {% when 'x' %}{% assign platform = 'twitter' %}
+        {% when 'wikipedia' %}{% assign platform = 'wikipedia-w' %}
+        {% when 'stackoverflow' %}{% assign platform = 'stack-overflow' %}
+        {% when 'googlescholar' %}{% assign platform = 'google-scholar' %}
+      {% endcase %}
+
       {% assign label = item.name | default: platform | capitalize %}
       {% assign css_class = platform %}
+      {% assign svg_markup = '' %}
+
       {% if item.custom_icon and item.custom_icon != '' %}
         {% assign css_class = css_class | append: ' custom-icon' %}
+      {% elsif css_platforms contains platform %}
+        {% comment %} Handled natively by theme.css background-image rules {% endcomment %}
+      {% else %}
+        {% if item.icon and item.icon != '' %}
+          {% capture svg_markup %}{% icon name=item.icon style="width:var(--accessible-target-size);height:var(--accessible-target-size);display:block;" %}{% endcapture %}
+        {% else %}
+          {% assign brand_icon = 'brands/' | append: platform %}
+          {% capture svg_markup %}{% icon name=brand_icon style="width:var(--accessible-target-size);height:var(--accessible-target-size);display:block;" %}{% endcapture %}
+          {% if svg_markup == '' %}
+            {% assign solid_icon = 'solid/' | append: platform %}
+            {% capture svg_markup %}{% icon name=solid_icon style="width:var(--accessible-target-size);height:var(--accessible-target-size);display:block;" %}{% endcapture %}
+          {% endif %}
+        {% endif %}
+
+        {% if svg_markup != '' %}
+          {% assign css_class = css_class | append: ' svg-social-icon' %}
+        {% else %}
+          {% assign css_class = css_class | append: ' default-icon' %}
+        {% endif %}
       {% endif %}
 
       <li>
-        <a href="{{ item.url }}" class="{{ css_class }}"{% if item.custom_icon and item.custom_icon != '' %} data-custom-icon="{{ item.custom_icon | relative_url }}"{% endif %}>
+        <a href="{{ item.url }}"
+           class="{{ css_class }}"
+           aria-label="{{ label | escape }}"
+           title="{{ label | escape }}"
+           {% if item.custom_icon and item.custom_icon != '' %}style="background-image: url('{{ item.custom_icon | relative_url }}');"{% elsif svg_markup != '' %}style="display:inline-flex;align-items:center;justify-content:center;color:var(--FAU-Col-FAU-Blau-37_5, #a0b1c6);"{% endif %}
+           {% unless url_lower contains 'mailto:' %}target="_blank" rel="noopener noreferrer"{% endunless %}>
+          {% if svg_markup != '' %}{{ svg_markup }}{% endif %}
           <span class="sr-only">{{ label }}</span>
         </a>
       </li>

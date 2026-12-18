@@ -36,3 +36,84 @@
   font-weight: 700;
   padding-inline-end: var(--Spacing-4x);
 }
+
+
+/* Social media extensions so they render properly */
+
+/* Social Media Links inside <main> content */
+main .social-links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Spacing-6x);
+  list-style: none;
+  padding-left: 0;
+}
+
+main .social-links li::before {
+  display: none !important;
+}
+
+main .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--accessible-target-size);
+  width: var(--accessible-target-size);
+  transition: var(--basic-animation);
+}
+
+main .social-links a:focus-visible,
+main .social-links a:hover {
+  transform: scale(1.1);
+}
+
+main .social-links a.svg-social-icon {
+  color: var(--FAU-Col-FAU-Blau-100) !important;
+}
+
+/* Reuse theme.css icon data-URIs as CSS masks inside <main> so they tint to FAU Blue (#04316a) */
+main .social-links a:not(.svg-social-icon):not(.custom-icon) {
+  background-color: var(--FAU-Col-FAU-Blau-100);
+  -webkit-mask-position: 50%;
+  mask-position: 50%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+main .social-links a.xing { -webkit-mask-image: var(--icon-xing); mask-image: var(--icon-xing); }
+main .social-links a.tiktok { -webkit-mask-image: var(--icon-tiktok); mask-image: var(--icon-tiktok); }
+main .social-links a.linkedin { -webkit-mask-image: var(--icon-linkedin); mask-image: var(--icon-linkedin); }
+main .social-links a.bluesky { -webkit-mask-image: var(--icon-bluesky); mask-image: var(--icon-bluesky); }
+main .social-links a.youtube { -webkit-mask-image: var(--icon-youtube); mask-image: var(--icon-youtube); }
+main .social-links a.mastodon { -webkit-mask-image: var(--icon-mastodon); mask-image: var(--icon-mastodon); }
+main .social-links a.facebook { -webkit-mask-image: var(--icon-facebook); mask-image: var(--icon-facebook); }
+main .social-links a.instagram { -webkit-mask-image: var(--icon-instagram); mask-image: var(--icon-instagram); }
+main .social-links a.threads { -webkit-mask-image: var(--icon-threads); mask-image: var(--icon-threads); }
+main .social-links a.twitter { -webkit-mask-image: var(--icon-twitter); mask-image: var(--icon-twitter); }
+main .social-links a.pinterest { -webkit-mask-image: var(--icon-pinterest); mask-image: var(--icon-pinterest); }
+main .social-links a.reddit { -webkit-mask-image: var(--icon-reddit); mask-image: var(--icon-reddit); }
+main .social-links a.community-fau { -webkit-mask-image: var(--icon-community-fau); mask-image: var(--icon-community-fau); }
+main .social-links a.indeed { -webkit-mask-image: var(--icon-indeed); mask-image: var(--icon-indeed); }
+main .social-links a.whatsapp { -webkit-mask-image: var(--icon-whatsapp); mask-image: var(--icon-whatsapp); }
+main .social-links a.discord { -webkit-mask-image: var(--icon-discord); mask-image: var(--icon-discord); }
+main .social-links a.twitch { -webkit-mask-image: var(--icon-twitch); mask-image: var(--icon-twitch); }
+main .social-links a.arxiv { -webkit-mask-image: var(--icon-arxiv); mask-image: var(--icon-arxiv); }
+main .social-links a.academia { -webkit-mask-image: var(--icon-academia); mask-image: var(--icon-academia); }
+main .social-links a.email { -webkit-mask-image: var(--icon-email); mask-image: var(--icon-email); }
+main .social-links a.rss { -webkit-mask-image: var(--icon-rss); mask-image: var(--icon-rss); }
+main .social-links a.calendar { -webkit-mask-image: var(--icon-calendar-ics); mask-image: var(--icon-calendar-ics); }
+main .social-links a.default-icon { -webkit-mask-image: var(--icon-default-social); mask-image: var(--icon-default-social); }
+
+/* Dark mode support inside .is-style-dark */
+.is-style-dark main .social-links a.svg-social-icon,
+main .is-style-dark .social-links a.svg-social-icon {
+  color: var(--FAU-Col-FAU-Weiss-100) !important;
+}
+
+.is-style-dark main .social-links a:not(.svg-social-icon):not(.custom-icon),
+main .is-style-dark .social-links a:not(.svg-social-icon):not(.custom-icon) {
+  background-color: var(--FAU-Col-FAU-Weiss-100);
+}

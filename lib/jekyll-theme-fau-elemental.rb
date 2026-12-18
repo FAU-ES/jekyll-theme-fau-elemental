@@ -46,34 +46,45 @@ module Jekyll
         extra_class = args['class'] && !args['class'].to_s.empty? ? " #{args['class']}" : ''
         class_attr = "icon icon-#{symbol_id}#{extra_class}".strip
 
+        size_rules = []
+        if args['size'] && !args['size'].to_s.strip.empty?
+          s = args['size'].to_s.strip
+          s = "#{s}px" if s =~ /\A\d+(\.\d+)?\z/
+          size_rules << "width:#{s}" << "height:#{s}"
+        end
+
+        custom_style = args['style'] && !args['style'].to_s.strip.empty? ? args['style'].to_s.strip.sub(/;\z/, '') : nil
+
         candidates = [
           File.join(site.source, 'assets', 'build', 'elements', 'assets', 'svg', "#{icon_path}.svg"),
           File.join(File.expand_path('..', __dir__), 'assets', 'build', 'elements', 'assets', 'svg', "#{icon_path}.svg")
         ]
         svg_file = candidates.find { |p| File.readable?(p) }
-        return '' unless svg_file
 
-        svg_content = File.read(svg_file)
-        view_box = svg_content[/viewBox="([^"]+)"/, 1] || '0 0 24 24'
-        inner = svg_content.sub(/\A.*?<svg[^>]*>/m, '').sub(/<\/svg>.*\z/m, '').strip
+        if svg_file
+          svg_content = File.read(svg_file)
+          view_box = svg_content[/viewBox="([^"]+)"/, 1] || '0 0 24 24'
+          inner = svg_content.sub(/\A.*?<svg[^>]*>/m, '').sub(/<\/svg>.*\z/m, '').strip
 
-        styles = ['fill:currentColor']
+          styles = ['fill:currentColor'] + size_rules
+          styles << custom_style if custom_style
 
-        if args['size'] && !args['size'].to_s.strip.empty?
-          s = args['size'].to_s.strip
-          s = "#{s}px" if s =~ /\A\d+(\.\d+)?\z/
-          styles << "width:#{s}"
-          styles << "height:#{s}"
+          %(<svg class="#{class_attr}" viewBox="#{view_box}" style="#{styles.join(';')};" aria-hidden="true">#{inner}</svg>)
+        else
+          css_var = "--icon-#{symbol_id}"
+          styles = [
+            'display:inline-block',
+            'width:1em',
+            'height:1em',
+            'vertical-align:-0.125em',
+            'background-color:currentColor',
+            "-webkit-mask:var(#{css_var}) no-repeat center/contain",
+            "mask:var(#{css_var}) no-repeat center/contain"
+          ] + size_rules
+          styles << custom_style if custom_style
+
+          %(<span class="#{class_attr}" style="#{styles.join(';')};" aria-hidden="true"></span>)
         end
-
-        if args['style'] && !args['style'].to_s.strip.empty?
-          custom_style = args['style'].to_s.strip.sub(/;\z/, '')
-          styles << custom_style
-        end
-
-        style_attr = "#{styles.join(';')};"
-
-        %(<svg class="#{class_attr}" viewBox="#{view_box}" style="#{style_attr}" aria-hidden="true">#{inner}</svg>)
       end
     end
   end
