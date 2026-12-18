@@ -49,5 +49,5 @@ process_four:
 
 {% include components/meta-headline.html text="2. Process Steps — 3 Steps vs. 4 Steps" level="h2" %}
 {% include elements/process.html items=page.process_three %}
-{% include elements/process.html items=page.process_four %}
+{% include elements/process.html items=page.process_four dark=true %}
 
