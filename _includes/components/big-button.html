@@ -26,7 +26,11 @@
 {% elsif website_type == 'fau' %}
 {% if item.faculty_color and item.faculty_color != '' and item.faculty_color != 'default' %}{% assign effective_faculty_color = item.faculty_color %}{% endif %}
 {% elsif website_type == 'faculty' or website_type == 'chair' %}
+{% if item.faculty_color %}
+{% assign effective_faculty_color = item.faculty_color %}
+{% else %}
 {% assign effective_faculty_color = faculty_type %}
+{% endif %}
 {% endif %}
 {% if item_title != '' and item_url != '' %}
 <a href="{{ item_url | relative_url }}" class="fau-big-button-teaser-group__button{% if effective_faculty_color != '' %} fau-big-button-teaser-group__button--{{ effective_faculty_color }}{% endif %}" role="button">
