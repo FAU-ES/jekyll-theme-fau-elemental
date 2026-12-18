@@ -6,7 +6,7 @@
 {%- assign anchor = include.anchor | default: 'facts-heading' -%}
 {%- assign is_dark = include.dark | default: false -%}
 
-{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+<div class="wp-block-group wp-block-group-is-layout-constrained facts-grid-section{% if is_dark %} is-style-dark{% endif %}">
 <div class="wp-block-rrze-elements-facts-grid">
 <section aria-labelledby="{{ anchor }}" class="facts alignfull">
 {%- if hide_heading == false and title != '' -%}
@@ -35,5 +35,5 @@
 </ul>
 </section>
 </div>
-{%- if is_dark -%}</div>{%- endif -%}
+</div>
 {%- endif -%}
