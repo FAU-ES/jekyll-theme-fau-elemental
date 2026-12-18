@@ -19,10 +19,77 @@ multi_details:
 ---
 
 {% include components/meta-headline.html text="1. Single Disclosure Item (Light)" level="h2" %}
+
 {% include components/details.html items=page.single_detail %}
 
+Use `items=single_detail` for the simplest configuration.
+
+```yaml
+single_detail:
+  - summary: "Single disclosure panel (open by default)"
+    text: "Pass a single-item array to components/details.html with open..."
+    open: true
+```
+
+Example call: 
+```yaml
+{%raw%}{% include components/details.html items=page.single_detail %}{%endraw%}
+```
+
+The `open: true` argument opens the disclose automatically.
+
+
+
 {% include components/meta-headline.html text="2. Multi-Item Disclosure Group (4 Items, Light)" level="h2" %}
+
+You can use multipe array elements for multiple dropdowns: 
+
 {% include components/details.html items=page.multi_details %}
 
+
+
 {% include components/meta-headline.html text="3. Multi-Item Disclosure Group (4 Items, Dark)" level="h2" %}
+
+You can use the `dark=true`: argument to create a dark version of the component. 
+
 {% include components/details.html items=page.multi_details dark=true %}
+
+
+{% include components/meta-headline.html text="4. Capture compose" level="h2" %}
+
+More complex content can be put into the individual dropdowns with capture. For this you can define arguments separately:
+
+- **`summary`**: The variable for header.
+- **`text`**: Content defined as pure text.
+- **`content`**: Content defined as html. 
+
+
+{% capture thissummary %}
+This is a summary with an icon: {% icon 
+	name="brands/github" style="padding-left:1rem;width:1.5rem;height=1.5rem"%}
+{% endcapture %}
+
+{% capture thiscontent %}
+{% include elements/notice.html style="notice-hinweis" content="**Hinweis (`notice-hinweis`):** And this is within a tag." %}
+{% endcapture %}
+
+{% include components/details.html summary=thissummary content=thiscontent %}
+
+The above content was defined as:
+
+```yaml
+{%raw%}
+{% capture thissummary %}
+This is a summary with an icon: {% icon
+    name="brands/github" style="padding-left:1rem;width:1.5rem;height=1.5rem"%}
+{% endcapture %}
+
+{% capture thiscontent %}
+{% include elements/notice.html style="notice-hinweis"
+    content="**Hinweis (`notice-hinweis`):** And this is within a tag." %}
+{% endcapture %}
+
+{% include components/details.html summary=thissummary content=thiscontent %}
+
+{% endraw %}
+```
