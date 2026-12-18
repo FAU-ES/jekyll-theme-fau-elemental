@@ -8,7 +8,7 @@
 
 {%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
 <div class="{{ 'wp-block-rrze-elements-iconbox-row rrze-elements-column-' | append: columns | append: ' ' | append: extra_class | strip }}">
-<section class="rrze--iconbox-element">
+<section class="rrze--counter-element rrze--iconbox-element">
 {%- for item in items -%}
 {%- assign item_title = item.title | default: '' -%}
 {%- assign item_desc = item.description | default: '' -%}
@@ -28,7 +28,7 @@
   {%- endif -%}
 {%- endif -%}
 {%- if item_title != '' and item_desc != '' and icon_ref != '' -%}
-<div class="rrze--iconbox-entry">
+<div class="wp-block-rrze-elements-rrze-iconbox wp-block-rrze-elements-rrze-counter rrze--iconbox-entry">
 <div class="rrze--iconbox-element-container">
 <div class="rrze-iconbox-icon"><span>{% icon name=icon_ref class=icon_class %}</span></div>
 <div class="rrze-iconbox-content">
