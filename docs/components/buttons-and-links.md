@@ -98,13 +98,13 @@ These are the default color-light button.
 
 {% include components/meta-headline.html text="1b. Big Buttons — Large Filled (3 Items, Light, faculty)" level="h2" %}
 
-This are the overridden faculty-color light buttons (`faculty_type="med"`).
+These are the overridden faculty-color light buttons (`faculty_type="med"`).
 
 {% include components/big-button.html items=page.buttons_three size="large" variant="filled" faculty_type="med"%}
 
-{% include components/meta-headline.html text="1 Big Buttons — Large Filled (3 Items, Light, different faculty)" level="h2" %}
+{% include components/meta-headline.html text="1c. Big Buttons — Large Filled (3 Items, Light, different faculty)" level="h2" %}
 
-This are the overridden faculty-color light buttons, configured with `faculty_color` attributes in the items.
+These are the overridden faculty-color light buttons, configured with `faculty_color` attributes in the items.
 
 {% include components/big-button.html items=page.buttons_three_colored size="large" variant="filled"%}
 

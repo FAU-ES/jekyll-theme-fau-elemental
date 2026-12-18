@@ -3,30 +3,58 @@
 {% assign date_str = include.date | default: '' %}
 {% assign button_text = include.button_text | default: 'More details' %}
 {% assign url = include.url | default: '' %}
-{% assign image_url = include.image | default: site.fau_theme.fallback_image | default: '/assets/images/logo.svg' %}
+{% assign image_url = include.image | default: '' %}
 {% assign image_alt = include.image_alt | default: title %}
 {% assign is_dark = include.dark | default: false %}
 
-{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
-<section class="wp-block-fau-elemental-fau-featured-event-teaser fau-featured-event-teaser">
-<div class="fau-featured-event-teaser__content">
 {% if date_str != '' %}
-<time class="fau-featured-event-teaser__date" datetime="{{ date_str | date_to_xmlschema }}">{{ date_str | date: "%d.%m.%Y" }}</time>
+  {% assign day_val = date_str | date: "%-d" %}
+  {% if site.lang == 'de' %}
+    {% assign months_short_de = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez" | split: "," %}
+    {% assign m_idx = date_str | date: "%-m" | minus: 1 %}
+    {% assign month_name = months_short_de[m_idx] %}
+  {% else %}
+    {% assign month_name = date_str | date: "%b" %}
+  {% endif %}
+  {% assign year_val = date_str | date: "%Y" %}
+  {% assign month_year = month_name | append: ' ' | append: year_val %}
 {% endif %}
-{% if title != '' %}<h2 class="fau-featured-event-teaser__title">{{ title }}</h2>{% endif %}
-{% if description != '' %}<p class="fau-featured-event-teaser__description">{{ description }}</p>{% endif %}
-{% if url != '' %}
-<div class="wp-block-buttons">
-<div class="wp-block-button is-style-tertiary">
-<a class="wp-block-button__link wp-element-button" href="{{ url | relative_url }}">{{ button_text }}</a>
+
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
+<div class="wp-block-fau-elemental-featured-event-teaser"{% if is_dark %} style="max-width:var(--wide-max-width);"{% endif %}>
+  <div class="featured-event-content">
+    <div class="content-left">
+      {% if title != '' %}
+        <h2>{{ title }}</h2>
+      {% endif %}
+
+      {% if description != '' %}
+        <p>{{ description }}</p>
+      {% endif %}
+
+      {% if url != '' %}
+        <div class="wp-block-buttons">
+          <div class="wp-block-button">
+            <a class="wp-block-button__link" href="{{ url | relative_url }}">{{ button_text }}</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="content-right">
+      {% if date_str != '' %}
+        <time datetime="{{ date_str | date_to_xmlschema }}">
+          <span class="date-day">{{ day_val }}</span>
+          <span class="date-month-year">{{ month_year }}</span>
+        </time>
+      {% endif %}
+
+      {% if image_url != '' %}
+        <div class="featured-event-image">
+          <img src="{{ image_url | relative_url }}" alt="{{ image_alt | escape }}" loading="lazy">
+        </div>
+      {% endif %}
+    </div>
+  </div>
 </div>
-</div>
-{% endif %}
-</div>
-{% if image_url != '' %}
-<div class="fau-featured-event-teaser__image">
-<img src="{{ image_url | relative_url }}" alt="{{ image_alt | escape }}" loading="lazy" />
-</div>
-{% endif %}
-</section>
 {% if is_dark %}</div>{% endif %}
