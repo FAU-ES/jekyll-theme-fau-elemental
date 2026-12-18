@@ -16,31 +16,28 @@ testimonials_multi:
     role: "Doctoral Candidate"
 downloads_single:
   - title: "FAU Elemental Theme Architecture Overview (PDF)"
-    filename: "fau-elemental-architecture.pdf"
-    size: "1.4 MB"
-    type: "PDF"
-    url: "/assets/images/Demo-Cover.webp"
-    cover: "/assets/images/Demo-Cover.webp"
+    url: "/assets/images/Default_FAU_Schloss_blau.webp"
+    cover: "/assets/images/Default_FAU_Schloss_blau.webp"
 downloads_four:
   - title: "Module Handbook B.Sc. Computer Science (WS 2026/27)"
     filename: "module-handbook-cs-2026.pdf"
-    size: "1.4 MB"
+    filesize: "1.4 MB"
     type: "PDF"
     url: "/assets/images/Demo-Cover.webp"
     cover: "/assets/images/Demo-Cover.webp"
   - title: "Thesis Formatting Guidelines & LaTeX Template"
     filename: "thesis-guidelines.zip"
-    size: "420 KB"
+    filesize: "420 KB"
     type: "ZIP"
     url: "/assets/images/Demo-Cover.webp"
   - title: "Accessibility Audit Checklist (WCAG 2.1 AA)"
     filename: "wcag-checklist.docx"
-    size: "310 KB"
+    filesize: "310 KB"
     type: "DOCX"
     url: "/assets/images/Demo-Cover.webp"
   - title: "Benchmark Dataset & Evaluation Scripts"
     filename: "benchmarks-2026.tar.gz"
-    size: "18.2 MB"
+    filesize: "18.2 TB"
     type: "TAR.GZ"
     url: "/assets/images/Demo-Cover.webp"
 ---
@@ -54,12 +51,14 @@ downloads_four:
 {% include components/testimonial.html items=page.testimonials_multi dark=true %}
 
 {% include components/meta-headline.html text="3. Single Testimonial (With Image vs. Without Image)" level="h2" %}
+
 {% include components/testimonial.html
    quote="Single testimonial card with portrait image and institutional role metadata."
    author="Prof. Dr.-Ing. Alex Weber"
    role="Chair of Distributed Systems"
    image="/assets/images/Demo-Cover.webp"
 %}
+
 {% include components/testimonial.html
    quote="Single testimonial card without a portrait image on a dark surface."
    author="Dr. Sarah Lindner"
@@ -68,6 +67,13 @@ downloads_four:
 %}
 
 {% include components/meta-headline.html text="4. File Download Lists (1 Item vs. 4 Items, Light & Dark)" level="h2" %}
+
+If not given, the `filename`, `size` and `type` is calculated from the file at the end of `url`.
+
 {% include components/mini-list-file.html files=page.downloads_single headline="Single Featured Document (With Cover)" %}
+
+
+These can also be overriden manually, as shown below for fake files.
+
 {% include components/mini-list-file.html files=page.downloads_four headline="Multiple Downloads & Archives (4 Items, Dark)" more_text="View archive" more_url="/archive/" dark=true %}
 

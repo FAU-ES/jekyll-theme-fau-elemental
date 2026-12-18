@@ -216,6 +216,58 @@ module Jekyll
   end
 end
 
+
+module Jekyll
+  module FileMetadataFilter
+    UNITS = %w[Bytes KB MB GB TB].freeze
+
+    def file_metadata(url)
+      return {} if url.nil? || url.to_s.strip.empty?
+
+      clean_url = url.to_s.strip.split('?').first.split('#').first
+      return {} if clean_url =~ /\Ahttps?:\/\//i
+
+      rel_path = clean_url.sub(/\A\//, '')
+      site = @context.registers[:site]
+
+      candidates = [
+        File.join(site.source, rel_path),
+        File.join(File.expand_path('..', __dir__), rel_path)
+      ]
+      file_path = candidates.find { |p| File.file?(p) && File.readable?(p) }
+
+      filename = File.basename(rel_path)
+      ext = File.extname(filename).delete('.').upcase
+
+      unless file_path
+        return {
+          'filename' => filename,
+          'type' => ext
+        }
+      end
+
+      bytes = File.size(file_path)
+      formatted_size = if bytes <= 0
+                         '0 Bytes'
+                       else
+                         exp = (Math.log(bytes) / Math.log(1024)).floor
+                         exp = UNITS.length - 1 if exp >= UNITS.length
+                         val = bytes.to_f / (1024**exp)
+                         formatted_num = exp.zero? ? bytes.to_s : format('%.1f', val).sub(/\.0\z/, '')
+                         "#{formatted_num} #{UNITS[exp]}"
+                       end
+
+      {
+        'filename' => filename,
+        'filesize' => formatted_size,
+        'type' => ext
+      }
+    end
+  end
+end
+
+Liquid::Template.register_filter(Jekyll::FileMetadataFilter)
+
 Liquid::Template.register_filter(Jekyll::LegalFilter)
 
 Liquid::Template.register_tag('icon', Jekyll::FauElemental::IconTag)
