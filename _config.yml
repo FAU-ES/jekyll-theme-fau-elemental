@@ -55,6 +55,17 @@ fau_theme:
       label: "English"
       url: "/"
 
+collections:
+  events:
+    output: true
+    permalink: /events/:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: "events"
+    values:
+      layout: "single-event"
 
 
 exclude:

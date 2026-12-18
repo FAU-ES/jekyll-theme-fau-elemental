@@ -72,8 +72,13 @@ main_menu:
         url: "/elements-blocks/timeline-and-process/"
       - title: "Symbols & Icons"
         url: "/elements-blocks/symbols-and-icons/"
-  - title: "Embedded Content"
-    url: "/embeds/"
+  - title: "Miscellaneous"
+    url: "/other/"
+    children:
+    - title: "Embedded Content"
+      url: "/misc/embeds/"
+    - title: "Calendar Events"
+      url: "/misc/calendar-events/"
   - title: "News & Archive"
     url: "/news/"
     children:

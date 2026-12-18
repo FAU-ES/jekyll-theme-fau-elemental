@@ -8,51 +8,49 @@
   {% assign trail_titles = "" | split: "" %}
   {% assign trail_urls = "" | split: "" %}
 
-  {% if page.breadcrumbs %}
-    {% for crumb in page.breadcrumbs %}
-      {% assign trail_titles = trail_titles | push: crumb.title %}
-      {% assign trail_urls = trail_urls | push: crumb.url %}
-    {% endfor %}
-  {% elsif page.layout == 'post' or page.collection == 'posts' %}
-    {% if page.categories and page.categories.size > 0 %}
-      {% assign primary_cat = page.categories.first %}
-      {% assign cat_url = primary_cat | slugify | prepend: '/' | append: '/' %}
-      {% assign trail_titles = trail_titles | push: primary_cat %}
-      {% assign trail_urls = trail_urls | push: cat_url %}
-    {% endif %}
-  {% elsif page.paginated_posts and page.pagination.page > 1 %}
-    {% assign trail_titles = trail_titles | push: page.category %}
-    {% assign trail_urls = trail_urls | push: page.pagination.base_path %}
-  {% else %}
-    {% assign segments = page.url | split: '/' %}
-    {% assign cumulative_path = '' %}
-    {% assign last_index = segments.size | minus: 1 %}
-
-    {% for segment in segments %}
-      {% if segment != '' and forloop.index0 < last_index %}
-        {% assign cumulative_path = cumulative_path | append: '/' | append: segment %}
-        {% assign candidate_slash = cumulative_path | append: '/' %}
-        {% assign candidate_html = cumulative_path | append: '.html' %}
-
-        {% assign matched_title = '' %}
-        {% for p in site.pages %}
-          {% if p.url == candidate_slash or p.url == candidate_html or p.url == cumulative_path %}
-            {% if p.title %}
-              {% assign matched_title = p.title %}
-              {% break %}
-            {% endif %}
-          {% endif %}
-        {% endfor %}
-
-        {% if matched_title == '' %}
-          {% assign matched_title = segment | replace: '-', ' ' | replace: '_', ' ' | capitalize %}
-        {% endif %}
-
-        {% assign trail_titles = trail_titles | push: matched_title %}
-        {% assign trail_urls = trail_urls | push: candidate_slash %}
-      {% endif %}
-    {% endfor %}
+{% if page.breadcrumbs %}
+  {% for crumb in page.breadcrumbs %}
+    {% assign trail_titles = trail_titles | push: crumb.title %}
+    {% assign trail_urls = trail_urls | push: crumb.url %}
+  {% endfor %}
+{% elsif page.layout == 'post' or page.collection == 'posts' %}
+  {% if page.categories and page.categories.size > 0 %}
+    {% assign primary_cat = page.categories.first %}
+    {% assign cat_url = primary_cat | slugify | prepend: '/' | append: '/' %}
+    {% assign trail_titles = trail_titles | push: primary_cat %}
+    {% assign trail_urls = trail_urls | push: cat_url %}
   {% endif %}
+{% elsif page.paginated_posts and page.pagination.page > 1 %}
+  {% assign trail_titles = trail_titles | push: page.category %}
+  {% assign trail_urls = trail_urls | push: page.pagination.base_path %}
+{% elsif page.layout == 'single-event' or page.collection == 'events' %}
+  {% comment %} Keep trail empty so single events render as Start > Eventname {% endcomment %}
+{% else %}
+  {% assign segments = page.url | split: '/' %}
+  {% assign cumulative_path = '' %}
+  {% assign last_index = segments.size | minus: 1 %}
+  {% for segment in segments %}
+    {% if segment != '' and forloop.index0 < last_index %}
+      {% assign cumulative_path = cumulative_path | append: '/' | append: segment %}
+      {% assign candidate_slash = cumulative_path | append: '/' %}
+      {% assign candidate_html = cumulative_path | append: '.html' %}
+      {% assign matched_title = '' %}
+      {% for p in site.pages %}
+        {% if p.url == candidate_slash or p.url == candidate_html or p.url == cumulative_path %}
+          {% if p.title %}
+            {% assign matched_title = p.title %}
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if matched_title == '' %}
+        {% assign matched_title = segment | replace: '-', ' ' | replace: '_', ' ' | capitalize %}
+      {% endif %}
+      {% assign trail_titles = trail_titles | push: matched_title %}
+      {% assign trail_urls = trail_urls | push: candidate_slash %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 
   {% assign total_items = trail_titles.size | plus: 2 %}
 

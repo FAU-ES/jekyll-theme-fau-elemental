@@ -121,4 +121,15 @@ if [ -d "upstream/fau-oembed" ]; then
   fi
 fi
 
+# 7. rrze-calendar 
+if [ -d "upstream/rrze-calendar" ]; then
+  echo "==> rrze-calendar..."
+  rm -rf assets/build/calendar
+  mkdir -p assets/build/calendar
+
+  if [ -d "upstream/rrze-calendar/build" ]; then
+    cp upstream/rrze-calendar/build/*.css assets/build/calendar/
+  fi
+fi
+
 echo "All upstream submodules and data files synced successfully."

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Embedded Content (Two-Click Privacy Shield)"
-permalink: /embeds/
+permalink: /misc/embeds/
 ---
 
 To comply with GDPR and TDDDG without requiring an upfront cookie banner on initial page load, external media embeds use `_includes/misc/external-embed.html`. Third-party iframes are completely blocked until the visitor explicitly clicks to consent.
@@ -28,7 +28,7 @@ To comply with GDPR and TDDDG without requiring an upfront cookie banner on init
 
 ```liquid
 {% raw %}{% include misc/external-embed.html
-   url="https://youtube-nocookie.com"
+   url="https://www.youtube.com/embed/M7lc1UVf-VE?si=nOE_1JwrcWHoEQS6"
    provider="YouTube"
    title="YouTube Developers Embed Demo"
    privacy_url="https://google.com"
@@ -36,7 +36,7 @@ To comply with GDPR and TDDDG without requiring an upfront cookie banner on init
 ```
 
 {% include misc/external-embed.html
-   url="https://youtube-nocookie.com"
+   url="https://www.youtube.com/embed/M7lc1UVf-VE?si=nOE_1JwrcWHoEQS6"
    provider="YouTube"
    title="YouTube Developers Embed Demo"
    privacy_url="https://google.com"

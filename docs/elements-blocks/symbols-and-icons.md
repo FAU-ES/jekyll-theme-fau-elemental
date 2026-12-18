@@ -113,6 +113,9 @@ All upstream SVG sprites from `upstream/rrze-elements-blocks/src/_shared/icons/`
 {% icon name="bluesky" style="color:#008800;font-size:3rem"%}
 </div>
 
+* **Defaults:**
+
+By default the icons will render with the css style: `'fill:currentColor', 'width:1em', 'height:1em', 'vertical-align:-0.125em'`. These can be overridden with `style`. The examples in the grids below use the `width:100%;height:100%`. 
 
 ---
 
@@ -132,7 +135,7 @@ Over 2,000 Google Material Symbols are bundled in `assets/build/elements/assets/
   {% for sym in page.material_samples %}
     {% assign ref = 'symbols ' | append: sym %}
     <div class="icon-showcase-card">
-      {% icon name=ref %}
+      {% icon name=ref  style="width:100%;height:100%" %}
       <code>{{ sym }}</code>
     </div>
   {% endfor %}
@@ -148,7 +151,7 @@ All five institutional FAU mission icons bundled in `upstream/rrze-elements-bloc
   {% for sym in page.fau_icon_samples %}
     {% assign ref = 'fau-icons/' | append: sym %}
     <div class="icon-showcase-card">
-      {% icon name=ref %}
+      {% icon name=ref  style="width:100%;height:100%" %}
       <code>fau-icons {{ sym }}</code>
     </div>
   {% endfor %}
@@ -164,7 +167,7 @@ Official European Commission transparency labels for AI-generated and AI-modifie
   {% for sym in page.eu_ai_samples %}
     {% assign ref = 'symbols/' | append: sym %}
     <div class="icon-showcase-card icon-showcase-card--wide">
-      {% icon name=ref %}
+      {% icon name=ref style="width:100%;height:100%" %}
       <code>{{ sym }}</code>
     </div>
   {% endfor %}
@@ -181,7 +184,7 @@ Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.
   {% for sym in page.fa_solid_samples %}
     {% assign ref = 'solid/' | append: sym %}
     <div class="icon-showcase-card">
-      {% icon name=ref %}
+      {% icon name=ref  style="width:100%;height:100%" %}
       <code>solid {{ sym }}</code>
     </div>
   {% endfor %}
@@ -192,7 +195,7 @@ Bundled Font Awesome Free sprites are referenced using `<style> <icon-name>` (e.
   {% for sym in page.fa_brands_samples %}
     {% assign ref = 'brands/' | append: sym %}
     <div class="icon-showcase-card">
-      {% icon name=ref %}
+      {% icon name=ref  style="width:100%;height:100%" %}
       <code>brands {{ sym }}</code>
     </div>
   {% endfor %}

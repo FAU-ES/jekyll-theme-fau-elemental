@@ -1,0 +1,247 @@
+---
+layout: default
+---
+{% assign ev_lang = page.lang | default: site.lang | default: 'en' %}
+{% if ev_lang == 'de' %}
+  {% assign fmt_date = "%d.%m.%Y" %}
+  {% assign fmt_datetime = "%d.%m.%Y, %H:%M" %}
+{% else %}
+  {% assign fmt_date = "%-d. %B %Y" %}
+  {% assign fmt_datetime = "%-d. %B %Y, %H:%M" %}
+{% endif %}
+
+{% assign is_all_day = page.all_day | default: false %}
+{% assign start_day = page.start | date: "%Y-%m-%d" %}
+{% assign end_day = page.end | default: page.start | date: "%Y-%m-%d" %}
+
+{% if page.start %}
+  {% if start_day != end_day %}
+    {% if is_all_day %}
+      {% assign end_date_str = page.end | date: fmt_date %}
+      {% assign date_display = page.start | date: fmt_date | append: " &ndash; " | append: end_date_str %}
+      {% if ev_lang == 'de' %}{% assign time_display = "Ganztägig" %}{% else %}{% assign time_display = "All Day" %}{% endif %}
+    {% else %}
+      {% assign end_dt_str = page.end | date: fmt_datetime %}
+      {% assign date_display = page.start | date: fmt_datetime | append: " &ndash; " | append: end_dt_str %}
+      {% assign time_display = "" %}
+    {% endif %}
+  {% else %}
+    {% assign date_display = page.start | date: fmt_date %}
+    {% if is_all_day %}
+      {% if ev_lang == 'de' %}{% assign time_display = "Ganztägig" %}{% else %}{% assign time_display = "All day" %}{% endif %}
+    {% else %}
+      {% assign time_display = page.start | date: "%H:%M" %}
+      {% if page.end %}
+        {% assign end_time = page.end | date: "%H:%M" %}
+        {% if end_time != "00:00" %}
+          {% assign time_display = time_display | append: " &ndash; " | append: end_time %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% assign display_location = page.location | default: '' %}
+{% if display_location == '' and page.vc_url and page.vc_url != '' %}
+  {% assign display_location = 'Online' %}
+{% endif %}
+
+<main id="main" class="site-main" role="main">
+  <article class="rrze-event" itemscope itemtype="https://schema.org">
+
+    <header class="entry-header">
+      <h1 class="entry-title" itemprop="name">{{ page.title }}</h1>
+    </header>
+
+    <div class="rrze-event-main">
+      {% if page.image and page.image != '' %}
+        <figure class="post-thumbnail wp-caption alignright">
+          <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+          {% if page.image_caption and page.image_caption != '' %}
+            <figcaption class="wp-caption-text">{{ page.image_caption }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+
+      <div class="rrze-event-schedule">
+        {% if page.start %}
+          <p>
+            <span class="rrze-event-date">
+              {% icon name="regular/calendar" %}
+              <span class="sr-only">{% if site.lang == 'de' %}Datum{% else %}Date{% endif %}: </span>
+              {{ date_display }}
+            </span>
+            <meta itemprop="startDate" content="{{ page.start | date_to_xmlschema }}">
+            <meta itemprop="endDate" content="{{ page.end | default: page.start | date_to_xmlschema }}">
+
+            {% if time_display != '' %}
+              <span class="rrze-event-time">
+                {% icon name="regular/clock" %}
+                <span class="sr-only">{% if site.lang == 'de' %}Uhrzeit{% else %}Time{% endif %}: </span>
+                {{ time_display }}
+              </span>
+            {% endif %}
+
+            {% if display_location != '' %}
+              <span class="rrze-event-location" itemprop="location" itemscope itemtype="https://schema.org">
+                {% icon name="solid/location-dot" %}
+                <span class="sr-only">{% if site.lang == 'de' %}Ort{% else %}Location{% endif %}: </span>
+                <span itemprop="name">{{ display_location | strip_html }}</span>
+              </span>
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if page.schedule and page.schedule.size > 1 %}
+          {% assign now_unix = 'now' | date: '%s' | plus: 0 %}
+          {% assign sched_class = '' %}
+          {% if page.schedule.size > 3 %}{% assign sched_class = 'cols-3' %}{% endif %}
+          <details class="wp-block-details">
+            <summary>{% if site.lang == 'de' %}Weitere Termine{% else %}Additional Dates{% endif %}</summary>
+            <ul class="{{ sched_class }}">
+              {% for occ in page.schedule %}
+                {% assign occ_unix = occ.start | date: '%s' | plus: 0 %}
+                <li class="{% if occ_unix < now_unix %}past{% else %}future{% endif %}">
+                  {% icon name="regular/calendar" %}
+                  <span class="rrze-event-date">
+                    {{ occ.start | date: fmt_date }}{% unless is_all_day %}, {{ occ.start | date: "%H:%M" }}{% if occ.end %} &ndash; {{ occ.end | date: "%H:%M" }}{% endif %}{% endunless %}
+                  </span>
+                  <meta itemprop="startDate" content="{{ occ.start | date_to_xmlschema }}">
+                  <meta itemprop="endDate" content="{{ occ.end | default: occ.start | date_to_xmlschema }}">
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </div>
+
+      <div class="rrze-event-description" itemprop="description">
+        {{ content }}
+      </div>
+
+      {% if page.start %}
+        <div class="wp-block-buttons">
+          <div class="wp-block-button is-style-primary">
+            <button type="button" class="wp-block-button__link wp-element-button" id="rrze-download-ics">
+              {% if site.lang == 'de' %}Zum Kalender hinzufügen{% else %}Add to calendar{% endif %}
+            </button>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var btn = document.getElementById('rrze-download-ics');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+              var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+              var toIcsUtc = function (iso) {
+                var d = new Date(iso);
+                if (isNaN(d.getTime())) return '';
+                return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' +
+                       pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+              };
+              var esc = function (s) {
+                return (s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+              };
+              var dtStart = toIcsUtc({{ page.start | date_to_xmlschema | jsonify }});
+              var dtEnd = toIcsUtc({{ page.end | default: page.start | date_to_xmlschema | jsonify }});
+              var ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//FAU//jekyll-theme-fau-elemental//EN',
+                'BEGIN:VEVENT',
+                'UID:{{ page.slug }}@{{ site.url | replace: "https://", "" | replace: "http://", "" | default: "fau.de" }}',
+                'DTSTAMP:' + toIcsUtc(new Date().toISOString()),
+                'DTSTART:' + dtStart,
+                'DTEND:' + dtEnd,
+                'SUMMARY:' + esc({{ page.title | jsonify }}),
+                'LOCATION:' + esc({{ display_location | strip_html | jsonify }}),
+                'URL:' + window.location.href,
+                'END:VEVENT',
+                'END:VCALENDAR'
+              ].join('\r\n');
+
+              var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+              var a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = '{{ page.slug | default: "event" }}.ics';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            });
+          })();
+        </script>
+      {% endif %}
+    </div>
+
+    {% assign has_details = false %}
+    {% if page.start or display_location != '' or page.vc_url or page.prices or page.registration_url or page.downloads or page.categories.size > 0 %}
+      {% assign has_details = true %}
+    {% endif %}
+
+    {% if has_details %}
+      <aside class="rrze-event-details">
+        <h2>{% if site.lang == 'de' %}Veranstaltungsdetails{% else %}Event Details{% endif %}</h2>
+        <dl>
+          {% if page.start %}
+            <dt>{% if site.lang == 'de' %}Datum{% else %}Date{% endif %}:</dt>
+            <dd>{{ date_display }}</dd>
+
+            {% if time_display != '' %}
+              <dt>{% if site.lang == 'de' %}Uhrzeit{% else %}Time{% endif %}:</dt>
+              <dd>{{ time_display }}</dd>
+            {% endif %}
+          {% endif %}
+
+          {% if display_location != '' %}
+            <dt>{% if site.lang == 'de' %}Ort{% else %}Location{% endif %}:</dt>
+            <dd>{{ display_location | markdownify }}</dd>
+          {% endif %}
+
+          {% if page.vc_url and page.vc_url != '' %}
+            <dt>{% if site.lang == 'de' %}Videokonferenz-Link{% else %}Video Conference Link{% endif %}:</dt>
+            <dd>
+              <p itemprop="location" itemscope itemtype="https://schema.org">
+                <a itemprop="url" href="{{ page.vc_url }}">{{ page.vc_url }}</a>
+              </p>
+            </dd>
+          {% endif %}
+
+          {% if page.prices and page.prices != '' %}
+            <dt>{% if site.lang == 'de' %}Preise{% else %}Prices{% endif %}:</dt>
+            <dd>
+              <div itemprop="offers" itemscope itemtype="https://schema.org">
+                {{ page.prices | markdownify }}
+              </div>
+            </dd>
+          {% endif %}
+
+          {% if page.registration_url and page.registration_url != '' %}
+            <dt>{% if site.lang == 'de' %}Anmeldung{% else %}Registration{% endif %}:</dt>
+            <dd><a href="{{ page.registration_url }}">{{ page.registration_url }}</a></dd>
+          {% endif %}
+
+          {% if page.downloads and page.downloads.size > 0 %}
+            <dt>Downloads:</dt>
+            <dd>
+              <ul class="downloads">
+                {% for dl in page.downloads %}
+                  {% assign dl_meta = dl.url | file_metadata %}
+                  <li>
+                    <a href="{{ dl.url | relative_url }}">{{ dl.title | default: dl_meta['filename'] }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </dd>
+          {% endif %}
+
+          {% if page.categories and page.categories.size > 0 %}
+            <dt>{% if site.lang == 'de' %}Kategorien{% else %}Event Categories{% endif %}:</dt>
+            <dd>{{ page.categories | join: ', ' }}</dd>
+          {% endif %}
+        </dl>
+      </aside>
+    {% endif %}
+
+  </article>
+</main>

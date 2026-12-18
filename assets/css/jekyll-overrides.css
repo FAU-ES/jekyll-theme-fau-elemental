@@ -117,3 +117,22 @@ main .is-style-dark .social-links a.svg-social-icon {
 main .is-style-dark .social-links a:not(.svg-social-icon):not(.custom-icon) {
   background-color: var(--FAU-Col-FAU-Weiss-100);
 }
+
+/* RRZE Calendar SVG icon alignment & dark mode */
+.single-calendar_event .rrze-event-schedule svg.icon,
+.rrze-calendar ul.events-list-short svg.icon {
+  color: var(--FAU-Col-FAU-Blau-100, #04316a);
+  margin-right: 5px;
+  vertical-align: -0.125em;
+}
+
+.is-style-dark .rrze-calendar ul.events-list .event-title a,
+.is-style-dark .rrze-calendar ul.events-list .event-location,
+.is-style-dark .rrze-calendar ul.events-list-short li,
+.is-style-dark .rrze-calendar ul.events-list-short a {
+  color: var(--FAU-Col-FAU-Weiss-100, #ffffff);
+}
+
+.is-style-dark .rrze-calendar ul.events-list-short svg.icon {
+  color: var(--FAU-Col-FAU-Weiss-100, #ffffff);
+}

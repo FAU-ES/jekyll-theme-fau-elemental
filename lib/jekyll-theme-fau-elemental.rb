@@ -66,7 +66,7 @@ module Jekyll
           view_box = svg_content[/viewBox="([^"]+)"/, 1] || '0 0 24 24'
           inner = svg_content.sub(/\A.*?<svg[^>]*>/m, '').sub(/<\/svg>.*\z/m, '').strip
 
-          styles = ['fill:currentColor'] + size_rules
+          styles = ['fill:currentColor', 'width:1em', 'height:1em', 'vertical-align:-0.125em'] + size_rules
           styles << custom_style if custom_style
 
           %(<svg class="#{class_attr}" viewBox="#{view_box}" style="#{styles.join(';')};" aria-hidden="true">#{inner}</svg>)
@@ -263,6 +263,28 @@ module Jekyll
         'type' => ext
       }
     end
+  end
+end
+
+Jekyll::Hooks.register :site, :after_init do |site|
+  site.config['collections'] ||= {}
+  unless site.config['collections'].key?('events')
+    site.config['collections']['events'] = {
+      'output' => true,
+      'permalink' => '/events/:slug/'
+    }
+    site.collections['events'] = Jekyll::Collection.new(site, 'events')
+  end
+
+  site.config['defaults'] ||= []
+  has_events_default = site.config['defaults'].any? do |d|
+    d.dig('scope', 'type') == 'events'
+  end
+  unless has_events_default
+    site.config['defaults'] << {
+      'scope' => { 'path' => '', 'type' => 'events' },
+      'values' => { 'layout' => 'single-event' }
+    }
   end
 end
 

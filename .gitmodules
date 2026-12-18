@@ -13,3 +13,6 @@
 [submodule "upstream/fau-oembed"]
 	path = upstream/fau-oembed
 	url = https://github.com/RRZE-Webteam/fau-oembed.git
+[submodule "upstream/rrze-calendar"]
+	path = upstream/rrze-calendar
+	url = https://github.com/RRZE-Webteam/rrze-calendar.git

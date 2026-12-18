@@ -1,0 +1,116 @@
+{% assign display = include.display | default: include.layout | default: 'teaser' %}
+{% assign limit = include.number | default: include.count | default: 10 | plus: 0 %}
+{% assign is_dark = include.dark | default: false %}
+
+{% if site.events and site.events.size > 0 %}
+  {% assign events = site.events | sort: 'start' %}
+{% else %}
+  {% assign events = "" | split: "" %}
+{% endif %}
+
+{% if include.featured %}
+  {% assign events = events | where: "featured", true %}
+{% endif %}
+{% if include.category and include.category != '' %}
+  {% assign events = events | where_exp: "ev", "ev.categories contains include.category" %}
+{% endif %}
+{% if include.tag and include.tag != '' %}
+  {% assign events = events | where_exp: "ev", "ev.tags contains include.tag" %}
+{% endif %}
+
+{% if is_dark %}
+<div class="wp-block-group alignfull is-style-dark is-layout-constrained wp-block-group-is-layout-constrained">
+  <div class="wp-block-group__inner-container">
+{% endif %}
+<div class="rrze-calendar">
+  {% if events and events.size > 0 %}
+    {% if display == 'list' %}
+      <ul class="events-list-short">
+        {% for ev in events limit: limit %}
+          <li class="event-item" itemscope itemtype="https://schema.org">
+            {% if ev.start %}
+				{% assign ev_lang = ev.lang | default: site.lang | default: 'en' %}
+				{% if ev_lang == 'de' %}
+				{% assign fmt_date = "%d.%m.%Y" %}
+				{% else %}
+				{% assign fmt_date = "%-d. %B %Y" %}
+				{% endif %}
+				{% icon name="regular/calendar" %}
+				<span class="event-date">
+				{{ ev.start | date: fmt_date }}
+				{% unless ev.all_day %}
+					{% icon name="regular/clock" %}
+					{{ ev.start | date: "%H:%M" }}{% if ev.end %} &ndash; {{ ev.end | date: "%H:%M" }}{% endif %}
+				{% endunless %}
+				</span><br>
+            {% endif %}
+            <span class="event-title" itemprop="name"><a href="{{ ev.url | relative_url }}">{{ ev.title }}</a></span>
+            {% if ev.start %}
+              <meta itemprop="startDate" content="{{ ev.start | date_to_xmlschema }}">
+              <meta itemprop="endDate" content="{{ ev.end | default: ev.start | date_to_xmlschema }}">
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      {% assign months_de = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez" | split: "," %}
+      <ul class="events-list">
+        {% for ev in events limit: limit %}
+          {% assign day_str = ev.start | date: "%-d" %}
+          {% if site.lang == 'de' %}
+            {% assign m_idx = ev.start | date: "%-m" | minus: 1 %}
+            {% assign month_str = months_de[m_idx] %}
+          {% else %}
+            {% assign month_str = ev.start | date: "%b" %}
+          {% endif %}
+          <li class="event-item" itemscope itemtype="https://schema.org">
+            {% if ev.start %}
+              <div class="event-date" aria-hidden="true">
+                <div class="day-month">
+                  <div class="day">{{ day_str }}</div>
+                  <div class="month">{{ month_str }}</div>
+                </div>
+              </div>
+            {% endif %}
+            <div class="event-info">
+              {% if ev.start %}
+                <div class="event-time">
+                  {% if ev.all_day %}
+                    <span class="event-allday">{% if site.lang == 'de' %}Ganztägig{% else %}All day{% endif %}</span>
+                  {% else %}
+                    {{ ev.start | date: "%H:%M" }}{% if ev.end %} &ndash; {{ ev.end | date: "%H:%M" }}{% endif %}
+                  {% endif %}
+                </div>
+              {% endif %}
+              <div class="event-title" itemprop="name"><a href="{{ ev.url | relative_url }}">{{ ev.title }}</a></div>
+              {% if ev.location and ev.location != '' %}
+                <div class="event-location">{{ ev.location | strip_html }}</div>
+              {% elsif ev.vc_url and ev.vc_url != '' %}
+                <div class="event-location">Online</div>
+              {% endif %}
+              {% if ev.start %}
+                <meta itemprop="startDate" content="{{ ev.start | date_to_xmlschema }}">
+                <meta itemprop="endDate" content="{{ ev.end | default: ev.start | date_to_xmlschema }}">
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if include.page_link and include.page_link != '' %}
+      {% assign link_label = include.page_link_label | default: 'Show All Events' %}
+      <div class="wp-block-buttons">
+        <div class="wp-block-button is-style-tertiary">
+          <a class="wp-block-button__link wp-element-button" href="{{ include.page_link | relative_url }}">{{ link_label }}</a>
+        </div>
+      </div>
+    {% endif %}
+  {% else %}
+    <p>{% if site.lang == 'de' %}Keine Termine gefunden.{% else %}No events found.{% endif %}</p>
+  {% endif %}
+</div>
+{% if is_dark %}
+  </div>
+</div>
+{% endif %}
