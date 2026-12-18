@@ -70,6 +70,8 @@ This is a summary with an icon: {% icon
 {% endcapture %}
 
 {% capture thiscontent %}
+This is a more complicated-looking example, but it is straightforward.
+
 {% include elements/notice.html style="notice-hinweis" content="**Hinweis (`notice-hinweis`):** And this is within a tag." %}
 {% endcapture %}
 
@@ -85,6 +87,9 @@ This is a summary with an icon: {% icon
 {% endcapture %}
 
 {% capture thiscontent %}
+
+This is a more complicated-looking example, but it is straightforward.
+
 {% include elements/notice.html style="notice-hinweis"
     content="**Hinweis (`notice-hinweis`):** And this is within a tag." %}
 {% endcapture %}
