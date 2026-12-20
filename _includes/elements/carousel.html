@@ -6,9 +6,8 @@
 {%- assign card_style = include.style | default: 'marketing' -%}
 {%- assign uid = include.id | default: 'carousel-1' -%}
 {%- assign extra_class = include.class | default: '' | strip -%}
-{%- assign is_dark = include.dark | default: false -%}
-
-{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+{%- assign isthis_dark = include.dark | default: false -%}
+{%- if isthis_dark -%}<div class="wp-block-group is-layout-constrained is-style-dark">{%- endif -%}
 <section class="{{ 'rrze-elements-blocks__carousel wp-block-rrze-elements-carousel ' | append: extra_class | strip }}" style="--card-height: {{ card_height }}px;" data-hover-overlay-target="0.5">
 {%- if title != '' -%}
 <div class="rrze-elements-blocks__carousel-section-header">
@@ -21,24 +20,7 @@
 {%- for item in items -%}
 {%- assign item_modal_id = uid | append: '-modal-' | append: forloop.index -%}
 {%- assign item_style = item.style | default: card_style -%}
-{% include elements/info-card.html
-   list_item=true
-   id=item_modal_id
-   style=item_style
-   height=card_height
-   title=item.title
-   subtitle=item.subtitle
-   image=item.image
-   tablet_image=item.tablet_image
-   mobile_image=item.mobile_image
-   alt=item.alt
-   url=item.url
-   modal_content=item.modal_content
-   scientific_text=item.scientific_text
-   background_color=item.background_color
-   text_color=item.text_color
-   overlay=item.overlay
-%}
+{%- include elements/info-card.html list_item=true id=item_modal_id style=item_style height=card_height title=item.title subtitle=item.subtitle image=item.image tablet_image=item.tablet_image mobile_image=item.mobile_image alt=item.alt url=item.url modal_content=item.modal_content scientific_text=item.scientific_text background_color=item.background_color text_color=item.text_color overlay=item.overlay -%}
 {%- endfor -%}
 </ul>
 </div>
@@ -57,6 +39,5 @@
 </ul>
 </div>
 </div>
-</section>
-{%- if is_dark -%}</div>{%- endif -%}
+</section>{%- if isthis_dark -%}</div>{%- endif -%}
 {%- endif -%}

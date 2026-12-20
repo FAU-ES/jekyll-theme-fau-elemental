@@ -12,19 +12,20 @@
 {% endif %}
 
 {% capture layout_classes %}
-  {% if display_style == 'teaser-grid' %}
+  {% if display_style == 'mini-list' or teaser_layout == 'list-item' %}
+    list-item style-mini-list
+  {% elsif display_style == 'teaser-grid' %}
     {% if teaser_layout == '2s-left' or teaser_layout == '2s-right' %}
       layout-2s layout-{{ teaser_layout }}
     {% else %}
       layout-{{ teaser_layout }}
     {% endif %}
-  {% elsif display_style == 'mini-list' %}
-    style-mini-list
   {% endif %}
 {% endcapture %}
 
+{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
 <section id="{{ grid_id }}"
-         class="wp-block-fau-elemental-fau-teaser-grid fau-list-item"
+         class="wp-block-fau-elemental-fau-teaser-grid alignwide fau-list-item"
          role="region"
          aria-label="{% if site.lang == 'de' %}Inhaltsraster{% else %}Content grid{% endif %}"
          data-grid-id="{{ grid_id }}"
@@ -32,8 +33,6 @@
          data-display-style="{{ display_style }}"
          data-teaser-layout="{{ teaser_layout }}"
          data-heading-level="{{ heading_level }}">
-{% assign is_dark = include.dark | default: false %}
-{% if is_dark %}<div class="wp-block-group is-style-dark">{% endif %}
   <ul class="fau-teaser-grid {{ display_style }} {{ layout_classes | strip }}"
       aria-label="{% if site.lang == 'de' %}Inhaltselemente{% else %}Content items{% endif %}"
       data-variant="{{ variant }}">
@@ -76,5 +75,5 @@
     {% endif %}
 
   </ul>
-{% if is_dark %}</div>{% endif %}
 </section>
+{% if is_dark %}</div>{% endif %}

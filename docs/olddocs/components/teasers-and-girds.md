@@ -49,8 +49,17 @@ permalink: /components/teasers-and-grids/
 {% include components/teaser-grid.html items=site.posts variant="post" layout="3m" limit=2 heading_level="h4" %}
 
 ### Three Items (`limit=3`, Light)
+
 {% include components/teaser-grid.html items=site.posts variant="post" layout="3m" limit=3 heading_level="h4" %}
 
 ### Four Items (`limit=4`, Dark — includes post without image & long headline)
 {% include components/teaser-grid.html items=site.posts variant="post" layout="3m" limit=4 heading_level="h4" dark=true %}
 
+
+### Eight Items (`limit=8`, Light, posts in l2s grid)
+
+{% include components/teaser-grid.html items=site.posts variant="post" layout="l2s" limit=8 heading_level="h4" %}
+
+### Eight Items (`limit=8`, Light, pages in 2sl grid)
+
+{% include components/teaser-grid.html items=site.posts variant="page" layout="2sl" limit=8 heading_level="h4" %}

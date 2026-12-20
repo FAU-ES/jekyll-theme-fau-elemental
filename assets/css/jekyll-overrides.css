@@ -136,3 +136,43 @@ main .is-style-dark .social-links a:not(.svg-social-icon):not(.custom-icon) {
 .is-style-dark .rrze-calendar ul.events-list-short svg.icon {
   color: var(--FAU-Col-FAU-Weiss-100, #ffffff);
 }
+
+/* Constrain single-event featured image to match WordPress 'medium' thumbnail + .alignright */
+.single-calendar_event .rrze-event-main {
+  min-width: 0;
+}
+
+.single-calendar_event .rrze-event-main .post-thumbnail.alignright {
+  max-width: 300px;
+  margin: 0 0 1rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .single-calendar_event .rrze-event-main .post-thumbnail.alignright {
+    float: right;
+  }
+}
+
+.single-calendar_event .rrze-event-main .post-thumbnail img {
+  width: 100%;
+  height: auto;
+}
+
+
+/* Issues with ul tags in normal markdown */
+.is-style-dark :where(.wp-block-post-content) ul:not(.wp-block-list),
+.is-style-dark :where(.wp-block-post-content) ol:not(.wp-block-list),
+.is-style-dark ul:not(.wp-block-list),
+.is-style-dark ol:not(.wp-block-list),
+.is-style-dark ol:not(.wp-block-list) > li::marker {
+  color: var(--FAU-Col-FAU-Weiss-100);
+}
+
+.is-style-dark :where(.wp-block-post-content) ul:not(.wp-block-list):not(.list-icons) > li::before {
+  background-color: var(--FAU-Col-FAU-Weiss-100);
+}
+
+/* Issue with custom notice icon. */
+.wp-theme-FAU-Elemental .wp-block-rrze-elements-notice.is-style-attention .notice div.icon-box {
+  background: #fff;
+}

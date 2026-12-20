@@ -42,7 +42,7 @@
 --card-height: {{ card_height }}px;--background-color: {{ bg_color }};--desktop-text-color: {{ text_color }};--tablet-text-color: {{ text_color }};--mobile-text-color: {{ text_color }};--image-object-fit: {{ object_fit }};--rrze-card-overlay-gradient: {{ overlay_gradient }};--rrze-card-size: {{ content_width }}px;--desktop-object-position: 50% 50%;--tablet-object-position: 50% 50%;--mobile-object-position: 50% 50%;{% if text_shadow and has_bg_img %}--card-text-shadow: 1px 1px 2px #222;{% else %}--card-text-shadow: none;{% endif %}
 {%- endcapture -%}
 
-{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
+{%- if is_dark -%}<div class="wp-block-group is-style-dark"><div class="alignwide">{%- endif -%}
 <{{ tag }} class="{{ 'rrze-elements-blocks__info-card wp-block-rrze-elements-info-card is-style-' | append: card_style | append: list_classes | append: ' ' | append: extra_class | strip }}" style="{{ card_vars | strip }}" data-card-layout="{{ layout_attr }}" data-card-appearance="{{ card_style }}" data-card-has-action="{{ has_action }}"{% if is_list_item %} role="listitem"{% endif %}>
 <div class="rrze-elements-blocks__carousel_feature-card-bg">
 <div class="rrze-elements-blocks__carousel_feature_card-content" style="--marketing-content-justify: {{ justify }}; --marketing-content-align: {{ align }}; --marketing-content-text-align: {{ text_align }};">
@@ -85,6 +85,7 @@
 </div>
 {%- endif -%}
 {%- if url == '' and modal_content != '' -%}
+<div style="display:contents">
 <dialog id="{{ modal_id }}" class="rrze-elements-blocks-fullscreen-modal">
 <div class="rrze-elements-blocks-modal-overlay" data-modal-overlay>
 <div class="rrze-elements-blocks-modal-content" tabindex="-1">
@@ -96,6 +97,7 @@
 </div>
 </div>
 </dialog>
+</div>
 {%- endif -%}
 </{{ tag }}>
-{%- if is_dark -%}</div>{%- endif -%}
+{%- if is_dark -%}</div></div>{%- endif -%}

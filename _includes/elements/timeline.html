@@ -2,23 +2,20 @@
 {%- if items and items.size > 0 -%}
 {%- assign heading_level = include.heading_level | default: 3 -%}
 {%- assign extra_class = include.class | default: '' | strip -%}
-{%- assign is_dark = include.dark | default: false -%}
-
-{%- if is_dark -%}<div class="wp-block-group is-style-dark">{%- endif -%}
 <div class="{{ 'wp-block-rrze-elements-timeline ' | append: extra_class | strip }}">
 <ol class="timeline">
 {%- for item in items -%}
 {%- assign item_title = item.title | default: '' | strip -%}
-{%- assign item_anchor = item.id | default: item.anchor | default: '' | strip -%}
-<li class="wp-block-rrze-elements-timeline-item"{% if item_anchor != '' %} id="{{ item_anchor }}"{% endif %}>
+{%- assign item_content = item.content | default: '' -%}
+{%- assign item_id = item.id | default: item.anchor | default: '' | strip -%}
+<li class="wp-block-rrze-elements-timeline-item"{% if item_id != '' %} id="{{ item_id | escape }}"{% endif %}>
 <div class="tooltip">
-<div class="tooltip-arrow"></div>
 {%- if item_title != '' -%}<h{{ heading_level }} class="timeline-label">{{ item_title }}</h{{ heading_level }}>{%- endif -%}
-{{ item.content | markdownify }}
+{{ item_content | markdownify }}
+<span class="tooltip-arrow"></span>
 </div>
 </li>
 {%- endfor -%}
 </ol>
 </div>
-{%- if is_dark -%}</div>{%- endif -%}
 {%- endif -%}
