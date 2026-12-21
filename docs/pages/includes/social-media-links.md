@@ -76,7 +76,7 @@ social_links_standard:
 
 ## Description
 
-The **Social Media Links** component (`_includes/components/social-media-links.html`) renders an accessible horizontal icon list (`<ul class="social-links">`) with screen-reader labels (`.sr-only`) and `aria-label` attributes [0.1.10]. It automatically detects over 40 social, academic, feed, calendar, and email platforms directly from `url` (or an explicit `platform` key), resolves icons via either native CSS mask variables or inline `{% raw %}{% icon %}{% endraw %}` SVGs, and falls back to `site.data.navigation.social_links` when `links` is omitted [0.1.10]. Inside `<main>`, icons tint automatically to FAU-Blue (`#04316a`) and invert to white inside `.is-style-dark` containers [0.1.10].
+The **Social Media Links** component (`_includes/components/social-media-links.html`) renders an accessible horizontal icon list (`<ul class="social-links">`) with screen-reader labels (`.sr-only`) and `aria-label` attributes. It automatically detects over 40 social, academic, feed, calendar, and email platforms directly from `url` (or an explicit `platform` key), resolves icons via either native CSS mask variables or inline `{% raw %}{% icon %}{% endraw %}` SVGs, and falls back to `site.data.navigation.social_links` when `links` is omitted. Inside `<main>`, icons tint automatically to FAU-Blue (`#04316a`) and invert to white inside `.is-style-dark` containers.
 
 <div style="margin-block-start: var(--Spacing-12x);"></div>
 
@@ -85,13 +85,13 @@ The **Social Media Links** component (`_includes/components/social-media-links.h
 Parameters passed to `_includes/components/social-media-links.html`:
 
 {% capture params_social %}
-**`links`** *(optional)*: Array of link objects defined in page front matter or a `_data` file (defaults to `site.data.navigation.social_links`) [0.1.10]. Each item supports:
+**`links`** *(optional)*: Array of link objects defined in page front matter or a `_data` file (defaults to `site.data.navigation.social_links`). Each item supports:
 
-* **`url`** *(required)*: Destination URL [0.1.10]. Non-`mailto:` links automatically receive `target="_blank" rel="noopener noreferrer"` [0.1.10].
-* **`name`** *(optional)*: Accessible label used for `aria-label`, `title`, and `<span class="sr-only">` (defaults to capitalized `platform`) [0.1.10].
-* **`platform`** *(optional)*: Explicit platform identifier overriding URL auto-detection [0.1.10]. Supports native CSS mask platforms (`xing`, `tiktok`, `linkedin`, `bluesky`, `youtube`, `mastodon`, `facebook`, `instagram`, `threads`, `twitter`, `pinterest`, `reddit`, `community-fau`, `indeed`, `whatsapp`, `discord`, `twitch`, `arxiv`, `academia`, `email`, `rss`, `calendar`), common aliases (`x`, `wikipedia`, `stackoverflow`, `googlescholar`), and any bundled Font Awesome `brands/` or `solid/` icon (`github`, `gitlab`, `orcid`, `researchgate`, `vimeo`, `telegram`, etc.) [0.1.10].
-* **`icon`** *(optional)*: Explicit icon reference passed to `{% raw %}{% icon name=item.icon %}{% endraw %}` (e.g., `"solid/globe"`, `"symbols school"`), overriding platform detection [0.1.10].
-* **`custom_icon`** *(optional)*: Path or URL to a custom SVG/PNG image rendered as `background-image` (processed with `relative_url`), adding `.custom-icon` [0.1.10].
+* **`url`** *(required)*: Destination URL. Non-`mailto:` links automatically receive `target="_blank" rel="noopener noreferrer"`.
+* **`name`** *(optional)*: Accessible label used for `aria-label`, `title`, and `<span class="sr-only">` (defaults to capitalized `platform`).
+* **`platform`** *(optional)*: Explicit platform identifier overriding URL auto-detection. Supports native CSS mask platforms (`xing`, `tiktok`, `linkedin`, `bluesky`, `youtube`, `mastodon`, `facebook`, `instagram`, `threads`, `twitter`, `pinterest`, `reddit`, `community-fau`, `indeed`, `whatsapp`, `discord`, `twitch`, `arxiv`, `academia`, `email`, `rss`, `calendar`), common aliases (`x`, `wikipedia`, `stackoverflow`, `googlescholar`), and any bundled Font Awesome `brands/` or `solid/` icon (`github`, `gitlab`, `orcid`, `researchgate`, `vimeo`, `telegram`, etc.).
+* **`icon`** *(optional)*: Explicit icon reference passed to `{% raw %}{% icon name=item.icon %}{% endraw %}` (e.g., `"solid/globe"`, `"symbols school"`), overriding platform detection.
+* **`custom_icon`** *(optional)*: Path or URL to a custom SVG/PNG image rendered as `background-image` (processed with `relative_url`), adding `.custom-icon`.
 {% endcapture %}
 {% include elements/alert.html style="info" content=params_social %}
 
@@ -101,7 +101,7 @@ Parameters passed to `_includes/components/social-media-links.html`:
 
 {% include components/meta-headline.html text="1. Academic, Developer & Calendar Links (Auto-Detection & Platform Aliases)" level="h3" %}
 
-Demonstrates automatic URL detection for `github.com`, `orcid.org`, `arxiv.org`, `researchgate.net`, and `.ics` calendar feeds alongside the `platform: "googlescholar"` alias [0.1.10].
+Demonstrates automatic URL detection for `github.com`, `orcid.org`, `arxiv.org`, `researchgate.net`, and `.ics` calendar feeds alongside the `platform: "googlescholar"` alias.
 
 {% include components/social-media-links.html links=page.social_links_academic %}
 
@@ -168,7 +168,7 @@ social_links_custom:
 
 {% include components/meta-headline.html text="3. Dark Mode Section (.is-style-dark)" level="h3" %}
 
-Demonstrates rendering `components/social-media-links.html` inside a `<div class="wp-block-group is-style-dark">` wrapper, which inverts both CSS-mask and SVG icons to white [0.1.10].
+Demonstrates rendering `components/social-media-links.html` inside a `<div class="wp-block-group is-style-dark">` wrapper, which inverts both CSS-mask and SVG icons to white.
 
 <div class="wp-block-group is-style-dark">
   {% include components/social-media-links.html links=page.social_links_standard %}

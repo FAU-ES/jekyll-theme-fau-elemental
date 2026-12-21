@@ -133,3 +133,16 @@ if [ -d "upstream/rrze-calendar" ]; then
 fi
 
 echo "All upstream submodules and data files synced successfully."
+
+
+# generate the icon-glossary manifest
+ruby -rjson -e '
+  css_icons = File.read("assets/build/css/theme.css").scan(/--icon-([a-z0-9-]+)/).flatten.uniq.sort
+  svg_root = "assets/build/elements/assets/svg"
+  svgs = {}
+  %w[fau-icons brands regular solid symbols].each do |dir|
+    svgs[dir] = Dir.glob("#{svg_root}/#{dir}/*.svg").map { |p| File.basename(p, ".svg") }.sort
+  end
+  File.write("docs/_data/icon_glossary.json", JSON.generate({ "css" => css_icons, "svg" => svgs }))
+  puts "Wrote #{css_icons.size} CSS icons + #{svgs.values.flatten.size} SVG icons"
+'
