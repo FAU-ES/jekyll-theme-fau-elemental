@@ -14,7 +14,9 @@ layout: default
         {{ page.description | markdownify }}
       </div>
     </div>
-  {% elsif content and content != "" %}
+  {% endif %}
+  
+  {% if content and content != "" %}
     <div class="is-layout-flow">
       {{ content }}
     </div>

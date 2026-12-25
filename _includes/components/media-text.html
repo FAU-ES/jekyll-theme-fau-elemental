@@ -1,0 +1,37 @@
+{%- assign media_src = include.image | default: include.src | default: '' -%}
+{%- if media_src != '' -%}
+  {%- unless media_src contains '://' -%}
+    {%- assign media_src = media_src | relative_url -%}
+  {%- endunless -%}
+  {%- assign media_alt = include.alt | default: include.title | default: '' -%}
+  {%- assign media_pos = include.media_position | default: 'left' | downcase -%}
+  {%- assign stack_mobile = include.stacked_on_mobile -%}
+  {%- if stack_mobile == nil -%}{%- assign stack_mobile = true -%}{%- endif -%}
+  {%- assign isthis_dark = include.dark | default: false -%}
+  {%- assign heading_level = include.level | default: 'h3' -%}
+
+  {%- if isthis_dark -%}<div class="wp-block-group is-style-dark">{% endif %}
+  <div class="wp-block-media-text{% if media_pos == 'right' %} has-media-on-the-right{% endif %}{% if stack_mobile %} is-stacked-on-mobile{% endif %}">
+    <figure class="wp-block-media-text__media">
+      <img src="{{ media_src }}" alt="{{ media_alt | escape }}" loading="lazy"/>
+    </figure>
+    <div class="wp-block-media-text__content">
+      {%- if include.title and include.title != '' -%}
+        <{{ heading_level }}>{{ include.title }}</{{ heading_level }}>
+      {%- endif -%}
+      {%- if include.content -%}
+        {{ include.content | markdownify }}
+      {%- elsif include.text -%}
+        <p>{{ include.text }}</p>
+      {%- endif -%}
+      {%- if include.button_text and include.button_text != '' -%}
+        {% include components/buttons.html
+           text=include.button_text
+           url=include.button_url
+           style=include.button_style
+        %}
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if isthis_dark -%}</div>{% endif %}
+{%- endif -%}

@@ -1,0 +1,35 @@
+{%- assign tag_items = include.items | default: include.tags -%}
+{%- assign is_dark = include.dark | default: false -%}
+{%- if tag_items and tag_items.size > 0 -%}
+  {%- if is_dark -%}<div class="wp-block-group is-style-dark">{% endif %}
+  <p class="wp-block-tag-cloud">
+    {% for item in tag_items -%}
+      {%- if item.text -%}
+        {%- assign tag_text = item.text -%}
+      {%- elsif item.name -%}
+        {%- assign tag_text = item.name -%}
+      {%- elsif item.title -%}
+        {%- assign tag_text = item.title -%}
+      {%- elsif item.first -%}
+        {%- assign tag_text = item.first -%}
+      {%- else -%}
+        {%- assign tag_text = item -%}
+      {%- endif -%}
+      {%- assign tag_text = tag_text | append: '' -%}
+      {%- assign tag_url = item.url | default: '' -%}
+      {%- if tag_url == '' -%}
+        {%- if include.base_url and include.base_url != '' -%}
+          {%- assign tag_slug = tag_text | slugify -%}
+          {%- assign tag_url = include.base_url | append: '#' | append: tag_slug -%}
+        {%- else -%}
+          {%- assign tag_url = '#' -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- unless tag_url contains '://' or tag_url contains 'mailto:' or tag_url contains 'tel:' or tag_url == '#' -%}
+        {%- assign tag_url = tag_url | relative_url -%}
+      {%- endunless -%}
+      <a href="{{ tag_url }}" class="tag-cloud-link">{{ tag_text }}</a>
+    {% endfor %}
+  </p>
+  {%- if is_dark -%}</div>{% endif %}
+{%- endif -%}

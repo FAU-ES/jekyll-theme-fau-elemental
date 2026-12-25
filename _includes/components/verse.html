@@ -1,0 +1,8 @@
+{%- assign verse_text = include.text | default: include.content | default: '' -%}
+{%- assign is_dark = include.dark | default: false -%}
+{%- assign extra_class = include.class | default: '' -%}
+{%- if verse_text != '' -%}
+  {%- if is_dark -%}<div class="wp-block-group is-style-dark">{% endif %}
+  <pre class="wp-block-verse{% if extra_class != '' %} {{ extra_class }}{% endif %}">{{ verse_text | escape }}</pre>
+  {%- if is_dark -%}</div>{% endif %}
+{%- endif -%}

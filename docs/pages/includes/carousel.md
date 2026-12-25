@@ -72,6 +72,10 @@ carousel_primary:
     modal_content: |
       ### Distributed Systems & Edge Lab
       Explore testbed hardware and current research projects in an interactive modal dialog.
+  - subtitle: "Innovation"
+    title: "Patent Leader Among German Universities"
+    background_color: "#005a9f"
+    url: "/includes/"
 ---
 ```
 
