@@ -1,145 +1,127 @@
-# FAU-Elemental Jekyll Theme
+# jekyll-theme-fau-elemental
 
-A Jekyll port of the WordPress [FAU-Elemental](https://github.com) theme, including support for [RRZE Elements Blocks](https://github.com) and the [FAU Orga Breadcrumb](https://github.com) organizational menu.
+A Jekyll 4 theme implementing the **FAU-Elemental** Corporate Design (2025+) for Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), including RRZE Elements components, RRZE Calendar events, client-side search, two-click GDPR media embeds, and bilingual RRZE Legal pages (`imprint`, `privacy`, `accessibility`).
 
-Compiled stylesheets, scripts, fonts, and icons are built directly from the upstream WordPress repositories so visual updates can be synced automatically.
-
----
-
-## Repository Structure
-
-```text
-.
-├── _data/                  # Generated organizational structure & navigation YAML files
-├── _includes/
-│   ├── components/         # FAU-Elemental theme blocks & template parts
-│   └── elements/           # RRZE Elements Blocks (accordions, tabs, alerts, etc.)
-├── _layouts/               # Jekyll page, post, portal, and default layouts
-├── assets/
-│   ├── build/              # Compiled CSS/JS/SVGs synced from upstream (do not edit manually)
-│   ├── fonts/              # Synced web fonts
-│   ├── images/             # Synced theme images & favicons
-│   ├── js/                 # Theme-specific JavaScript
-│   └── vendor/             # Third-party frontend assets
-├── example/                # Example Jekyll site showcasing all layouts and components
-├── lib/                    # Custom Jekyll plugins/tags (e.g., {% rrze_icon %})
-├── scripts/
-│   ├── generate-structure.py  # Converts upstream PHP orga data to Jekyll _data YAML
-│   └── sync-upstream.sh       # Pulls, builds, and syncs all upstream submodules
-└── upstream/               # Git submodules for upstream WordPress repositories
-    ├── FAU-Elemental/
-    ├── rrze-elements-blocks/
-    └── fau-orga-breadcrumb/
-```
+- **Live Component & Layout Documentation (HSTY):** `https://github.io`
+- **License:** GPL-3.0-only
 
 ---
 
-## Prerequisites
+## Features
 
-* **Ruby** & **Bundler** (for Jekyll)
-* **Node.js** & **npm** (to build upstream theme and block assets)
-* **Python 3** (to run `scripts/generate-structure.py`)
-* **rsync** (for syncing compiled block assets)
+- **Organizational Branding (`website_type` & `faculty`):** Supports `fau`, `faculty`, `chair`, `cooperation`, `cooperation-external`, and `other` across all five faculties (`phil`, `rw`, `med`, `nat`, `tf`).
+- **Complete Layout Suite:** `home` (with `fau`, `faculty`, `chair`, and `portal` hero variants or blog feed), `page`, `post`, `portal`, `archive`, `single-event`, `archive-event`, `search`, `error`, `imprint`, `privacy`, and `accessibility`.
+- **35+ Reusable Liquid Components (`_includes/components/`):** Accordions, alerts, big buttons, carousels, content sliders, counters, CTAs, details, facts grids, galleries, iconboxes, info cards, insertions, logo grids, media-text, meta-headlines, mini-lists, notices, portal menus, process steps, social media links, tabs, tag clouds, teaser grids, testimonials, timelines, and verse blocks.
+- **Built-in Ruby Plugins (`lib/jekyll-theme-fau-elemental.rb`):**
+  - `{% icon name="solid/arrow-right" %}` inline SVG/CSS-mask icon tag
+  - `file_metadata` filter (`filename`, `filesize`, `type` for local downloads)
+  - `build_legal_context` filter for automated German/English legal pages
+  - Automatic paginated category archive generation (`/category-slug/` and `/category-slug/page/2/`)
+  - Automatic `events` collection registration (`/events/:slug/`)
 
 ---
 
-## Getting Started
+## Installation
 
-### 1. Clone with Submodules
+### 1. Add the Theme Gem to Your Site's `Gemfile`
 
-```bash
-git clone --recurse-submodules <your-repo-url>
-cd <repo-directory>
+Pin to a specific release tag (recommended) or branch from GitHub:
+
+```ruby
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.3"
+gem "jekyll-theme-fau-elemental",
+    git: "https://github.com",
+    tag: "v0.1.0"
+
+group :jekyll_plugins do
+  gem "jekyll-seo-tag", "~> 2.8"
+end
 ```
 
-If you already cloned the repository without submodules:
+Install dependencies:
 
 ```bash
-git submodule update --init --recursive
-```
-
-### 2. Sync Upstream Assets & Data
-
-Run the sync script to build the upstream WordPress theme, blocks, and breadcrumb plugin, copy their compiled assets into `assets/`, and generate the organizational structure data:
-
-```bash
-./scripts/sync-upstream.sh
-```
-
-> **Note:** Never edit files inside `assets/build/` directly—they are overwritten whenever `./scripts/sync-upstream.sh` runs.
-
-### 3. Run the Example Site Locally
-
-```bash
-cd example
 bundle install
-bundle exec jekyll serve
 ```
 
-Visit `http://localhost:4000` to preview all page layouts, hero variants, core blocks, and RRZE elements.
-
----
-
-## Configuration
-
-### Site Settings (`_config.yml`)
-
-Customize global theme behavior in `_config.yml`:
+### 2. Enable the Theme & Plugins in `_config.yml`
 
 ```yaml
-title: "Chair / Institution Name"
-description: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+theme: jekyll-theme-fau-elemental
+
+plugins:
+  - jekyll-theme-fau-elemental
+  - jekyll-seo-tag
+```
+
+*(Including `jekyll-theme-fau-elemental` under `plugins:` ensures Jekyll loads `lib/jekyll-theme-fau-elemental.rb` in both `jekyll serve` and `jekyll build`.)*
+
+---
+
+## Configuration Reference (`_config.yml`)
+
+```yaml
+title: "Chair of Whatever"
+subtitle: "Faculty of Science"
 url: "https://fau.de"
 baseurl: ""
-lang: "de"
+lang: "en" # "de" or "en"
 
-# FAU Theme Options
-instance_type: "chair" # Options: fau, faculty, portal, chair
-enable_orga_breadcrumb: true
-enable_rrze_elements: true
-```
+fau_theme:
+  website_type: "chair"   # "fau" | "faculty" | "chair" | "cooperation" | "cooperation-external" | "other"
+  faculty: "nat"           # "phil" | "rw" | "med" | "nat" | "tf"
+  website_shorttitle: ""  # Optional short acronym (e.g., "CS1")
+  language: "en"          # "de" | "en"
+  instance_title: "Chair of Computer Science"
+  instance_description: "Department of Computer Science, Faculty of Engineering"
+  instance_university_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+  contact_address_name: "Chair of Computer Science"
+  instance_street: "Martensstr. 3"
+  instance_city: "91058 Erlangen"
+  instance_country: "Germany"
+  instance_phone: "+49 9131 85-0"
+  instance_email: "info@example.fau.de"
+  instance_directions_link: "/contact/directions/"
+  show_search: true
+  show_language_switcher: false
 
-*(Adjust keys above to match your exact `_config.yml` variables.)*
-
-### Navigation (`_data/navigation.yml`)
-
-Edit `_data/navigation.yml` to configure the site's main menu, meta links, and footer navigation.
-
-The top-level FAU organizational bar is generated automatically from `upstream/fau-orga-breadcrumb/data/*.php` via `scripts/generate-structure.py` and should not be edited manually.
-
----
-
-## Usage
-
-### Layouts
-
-Specify the layout in your page's YAML front matter:
-
-* `default` — Base HTML wrapper with FAU organizational header, main navigation, and footer
-* `page` — Standard content page with hero banner and breadcrumbs
-* `portal` — Portal/faculty landing page for full-width blocks and teasers
-* `post` — News/blog post layout with metadata
-
-### Components & Elements
-
-Include theme components and RRZE elements in your pages or layouts:
-
-```liquid
-{% include components/fau-big-teaser.html title="Example" url="/example/" %}
-```
-
-```liquid
-{% include elements/alert.html type="info" content="Important notice." %}
+legal:
+  preset: "fau"
+  imprint_responsible_person_organization: "Chair of Computer Science"
+  imprint_responsible_person_name: "Prof. Dr. Jane Doe"
+  imprint_responsible_person_street: "Martensstr. 3"
+  imprint_responsible_person_postal_code: "91058"
+  imprint_responsible_person_city: "Erlangen"
+  imprint_responsible_person_email: "info@example.fau.de"
 ```
 
 ---
 
-## Updating from Upstream
+## Versioning & Release Workflow
 
-Whenever upstream changes are published to `FAU-Elemental`, `rrze-elements-blocks`, or `fau-orga-breadcrumb`:
+This repository follows [Semantic Versioning](https://semver.org):
+
+1. Update `spec.version` in `jekyll-theme-fau-elemental.gemspec` (e.g., `0.2.0`).
+2. Commit and tag the release:
+   ```bash
+   git add jekyll-theme-fau-elemental.gemspec
+   git commit -m "Release v0.2.0"
+   git tag -a v0.2.0 -m "Release v0.2.0"
+   git push origin main --tags
+   ```
+3. In any downstream site, update `tag: "v0.2.0"` in `Gemfile` and run `bundle update jekyll-theme-fau-elemental`.
+
+---
+
+## Documentation Development (`docs/`)
+
+To preview the HSTY component and layout documentation locally:
 
 ```bash
-./scripts/sync-upstream.sh
+bundle install
+bundle exec jekyll serve --source docs --config docs/_config.yml
 ```
 
-Review the changes in `assets/` and `_data/`, verify rendering in the `example/` site, and commit the updated submodule pointers and built assets.
+Pushing changes to `main` automatically builds `docs/` into `docs/_site` and deploys it to the `gh-pages` branch via `.github/workflows/docs-gh-pages.yml`.
