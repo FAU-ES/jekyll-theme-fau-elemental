@@ -1,15 +1,17 @@
 # jekyll-theme-fau-elemental
 
-A Jekyll 4 theme implementing the **FAU-Elemental** Corporate Design (2025+) for Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU). The goal of the project is to provide an alternative route to compose HTML that use the **original SCSS stylesheets and JavaScript** of the official [FAU-Elemental WordPress theme](https://www.wp.rrze.fau.de/themes/fau-elemental/). This Jekyll theme intends to faithfully translate the structuring of the WordPress-generated pages, and representes downstream content from the [FAU-Elemental WordPress theme](https://github.com/RRZE-Webteam/FAU-Elemental), [RRZE Elements blocks](https://github.com/RRZE-Webteam/rrze-elements-blocks), [RRZE Calendar events](https://github.com/RRZE-Webteam/rrze-calendar), [organizational breadcrumbs](https://github.com/RRZE-Webteam/fau-orga-breadcrumb) and bilingual [RRZE Legal](https://github.com/RRZE-Webteam/rrze-legal) pages (`imprint`, `privacy`, `accessibility`), and provide two-click GDPR [media embeds](https://github.com/RRZE-Webteam/fau-oembed).
+A Jekyll 4 theme implementing the **FAU-Elemental** Corporate Design (2025+) for Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU). The goal of the project is to provide an alternative route to compose HTML that uses the **original SCSS stylesheets and JavaScript** of the official [FAU-Elemental WordPress theme](https://www.wp.rrze.fau.de/themes/fau-elemental/). This Jekyll theme intends to faithfully translate the structuring of the WordPress-generated pages, and representes downstream content from the [FAU-Elemental WordPress theme](https://github.com/RRZE-Webteam/FAU-Elemental), [RRZE Elements blocks](https://github.com/RRZE-Webteam/rrze-elements-blocks), [RRZE Calendar events](https://github.com/RRZE-Webteam/rrze-calendar), [organizational breadcrumbs](https://github.com/RRZE-Webteam/fau-orga-breadcrumb) and bilingual [RRZE Legal](https://github.com/RRZE-Webteam/rrze-legal) pages (`imprint`, `privacy`, `accessibility`), and provide two-click GDPR [media embeds](https://github.com/RRZE-Webteam/fau-oembed).
 
 > [!IMPORTANT]
-> This project is not supported (at least not yet, with any luck) by the FAU RRZE. It was made out of desperation, resulting from the constant pressure to use corporate design for web projects, without providing a conveniently programmable interface for content management. WordPress is without question the SINGLE WORST solution, and is as effective as a CMS as WordPad is for typesetting.
+> This project is not supported (at least not yet) by the FAU RRZE. Therefore everything is in Pre-Alpha state, without warranty or responsiblity for how it is used. The project was initiated out of desperation, resulting from the constant militaristic pressure to use corporate design for web projects, without providing a conveniently programmable content management solution. WordPress is without question the SINGLE WORST framework, and is as effective as a CMS as WordPad is for typesetting - but hey, it's simple to learn.
 
 The contents of this repository is based on material published under GPL-3.0. The information corpus therefore represents the original material, extended with LLM-aided (Google Gemini: Gemma-4, without agentic use!) translation supervised and corrected by Dr. Ádám T. Kocsis (FAU-GZN). My heart bleeds because of the environmental impact, but the FAU has no usable internal LLM, yet. 
 
 - **Live Component & Layout Documentation:** <https://fau-es.github.io/jekyll-theme-fau-elemental/>
 - **Starter website:** <https://fau-es.github.io/jekyll-starter-fau-elemental/>
 - **License:** GPL-3.0-only
+
+The project is not nearly done...
 
 ---
 
