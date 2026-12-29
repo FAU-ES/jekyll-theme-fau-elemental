@@ -18,17 +18,17 @@ footer_menu:
 
 footer_target_groups:
   - title: "Prospective Students"
-    description: "Degree programs, application, enrollment, and campus life"
-    link: "https://fau.eu"
+    description: "Study, orientation, and degree programs"
+    link: "https://www.fau.eu/for-prospective-international-students/"
+  - title: "Students"
+    description: "Services, portald and study information"
+    link: "https://www.fau.eu/for-students/"
   - title: "Researchers"
-    description: "Research focus areas, funding, and academic careers"
-    link: "https://fau.eu"
-  - title: "Business & Partners"
-    description: "Knowledge transfer, innovation, and collaboration"
-    link: "https://fau.eu"
-  - title: "Press & Public"
-    description: "News, events, experts, and university profile"
-    link: "https://fau.eu"
+    description: "Research profile, academic career, and achievements"
+    link: "https://www.fau.eu/for-researchers-and-teaching-staff/"
+  - title: "Partners"
+    description: "Collaborations, patents, and knowledge transfer"
+    link: "https://www.fau.eu/for-companies-and-partners/"
 
 # Quick top-level links displayed directly in the header bar
 header_direct_links:

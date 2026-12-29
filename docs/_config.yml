@@ -40,10 +40,6 @@ fau_theme:
   footer_logo_tagline: |
     Friedrich-Alexander-Universität
     Erlangen-Nürnberg
-  fau_info_toggle_text: "About FAU"
-  fau_info_toggle_text_expanded: "Close"
-  fau_claim_title: "FAU - Knowledge in Motion"
-  fau_claim_description: "FAU is Germany's most innovative university, ranking second in Europe. With 40,000 students, we are one of the largest universities in Germany with outstanding teaching and excellent research."
   hide_copyright_on_single: false
 
   language_switcher:
