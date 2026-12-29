@@ -22,11 +22,12 @@ fau_theme:
   instance_email: "info@example.fau.de"
   instance_directions_link: "/contact/directions/"
   important_links_heading: "Important Links"
+  fallback_image: "/assets/images/logo.svg"
   language: "de"             # Options: de, en
-  print_logo: "/assets/static/images/logo-print.svg"
+  print_logo: "/assets/images/logo-print.svg"
   show_search: true
   show_language_switcher: true
-  logo_url: "/assets/static/images/fau-logo.svg"
+  logo_url: "/assets/images/fau-logo.svg"
   footer:
     address: |
       Friedrich-Alexander-Universität Erlangen-Nürnberg
@@ -37,7 +38,7 @@ fau_theme:
       - name: "Mastodon"
         url: "https://..."
   hide_fau_info_section: false
-  footer_logo: "/assets/static/images/Logo-white.svg"
+  footer_logo: "/assets/images/Logo-white.svg"
   footer_logo_tagline: |
     Friedrich-Alexander-Universität
     Erlangen-Nürnberg

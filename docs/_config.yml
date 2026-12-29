@@ -18,8 +18,6 @@ fau_theme:
   website_shorttitle: "FAU-Elemental"
   search_enabled: true
   search_action: "/search/"
-  fallback_image: "/assets/images/logo.svg"
-  print_logo: "/assets/images/logo-print.svg"
 
   # Instance Footer Settings
   instance_title: "FAU Elemental Jekyll Theme"
@@ -39,7 +37,6 @@ fau_theme:
 
   # Expandable FAU Bottom Bar
   hide_fau_info_section: false
-  footer_logo: "/assets/images/Logo-white.svg"
   footer_logo_tagline: |
     Friedrich-Alexander-Universität
     Erlangen-Nürnberg
