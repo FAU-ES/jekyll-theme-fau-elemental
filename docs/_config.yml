@@ -114,3 +114,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+plugins:
+  - jekyll-theme-fau-elemental
+  - jekyll-seo-tag
