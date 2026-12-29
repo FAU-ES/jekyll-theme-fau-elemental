@@ -11,6 +11,8 @@ on:
       - "assets/**"
       - "lib/**"
       - "_data/**"
+      - "Gemfile"
+      - "*.gemspec"
       - ".github/workflows/docs-gh-pages.yml"
   workflow_dispatch:
 
@@ -33,6 +35,7 @@ jobs:
       - name: Build documentation site into docs/_site
         env:
           JEKYLL_ENV: production
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
         run: |
           bundle exec jekyll build \
             --source docs \
