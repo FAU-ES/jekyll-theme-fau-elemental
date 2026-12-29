@@ -1,9 +1,12 @@
 # jekyll-theme-fau-elemental
 
-A Jekyll 4 theme implementing the **FAU-Elemental** Corporate Design (2025+) for Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), including RRZE Elements components, RRZE Calendar events, client-side search, two-click GDPR media embeds, and bilingual RRZE Legal pages (`imprint`, `privacy`, `accessibility`).
+A Jekyll 4 theme implementing the **FAU-Elemental** Corporate Design (2025+) for Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU). The goal of the project is to use provide a different way to compose HTML using the **original SCSS stylesheets and JavaScript** of the original [FAU-Elemental WordPress theme](). This Jekyll theme intends to faithfully translate the structuring of the WordPress-generated pages, and representes downstream content from the [FAU-Elemental WordPress theme](https://github.com/RRZE-Webteam/FAU-Elemental), [RRZE Elements blocks](https://github.com/RRZE-Webteam/rrze-elements-blocks), [RRZE Calendar events](https://github.com/RRZE-Webteam/rrze-calendar), [organizational breadcrumbs](https://github.com/RRZE-Webteam/fau-orga-breadcrumb) and bilingual [RRZE Legal](https://github.com/RRZE-Webteam/rrze-legal) pages (`imprint`, `privacy`, `accessibility`), and provide two-click GDPR [media embeds](https://github.com/RRZE-Webteam/fau-oembed).
 
-- **Live Component & Layout Documentation (HSTY):** `https://github.io`
+The contents of this repository is based on material published under GPL-3.0. The information corpus therefore represents the original material, extended with LLM-aided (Google Gemini: Gemma-4) translation supervised and corrected by Dr. Ádám T. Kocsis (FAU-GZN). 
+
+- **Live Component & Layout Documentation:** `https://fau-es.github.io/jekyll-theme-fau-elemental/`
 - **License:** GPL-3.0-only
+- **Starter website:** GPL-3.0-only
 
 ---
 
@@ -32,7 +35,7 @@ source "https://rubygems.org"
 
 gem "jekyll", "~> 4.3"
 gem "jekyll-theme-fau-elemental",
-    git: "https://github.com",
+    git: "https://github.com/FAU-ES/jekyll-theme-fau-elemental.git",
     tag: "v0.1.0"
 
 group :jekyll_plugins do
@@ -65,7 +68,7 @@ plugins:
 ```yaml
 title: "Chair of Whatever"
 subtitle: "Faculty of Science"
-url: "https://fau.de"
+url: "https://fau-es.github.io"
 baseurl: ""
 lang: "en" # "de" or "en"
 
@@ -74,8 +77,8 @@ fau_theme:
   faculty: "nat"           # "phil" | "rw" | "med" | "nat" | "tf"
   website_shorttitle: ""  # Optional short acronym (e.g., "CS1")
   language: "en"          # "de" | "en"
-  instance_title: "Chair of Computer Science"
-  instance_description: "Department of Computer Science, Faculty of Engineering"
+  instance_title: "Chair of Example Science"
+  instance_description: "Department of Example Science, Faculty of Example"
   instance_university_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
   contact_address_name: "Chair of Computer Science"
   instance_street: "Martensstr. 3"
@@ -89,13 +92,14 @@ fau_theme:
 
 legal:
   preset: "fau"
-  imprint_responsible_person_organization: "Chair of Computer Science"
+  imprint_responsible_person_organization: "Chair of Example Science"
   imprint_responsible_person_name: "Prof. Dr. Jane Doe"
   imprint_responsible_person_street: "Martensstr. 3"
   imprint_responsible_person_postal_code: "91058"
   imprint_responsible_person_city: "Erlangen"
   imprint_responsible_person_email: "info@example.fau.de"
 ```
+
 
 ---
 
@@ -105,12 +109,12 @@ This repository follows [Semantic Versioning](https://semver.org):
 
 1. Update `spec.version` in `jekyll-theme-fau-elemental.gemspec` (e.g., `0.2.0`).
 2. Commit and tag the release:
-   ```bash
-   git add jekyll-theme-fau-elemental.gemspec
-   git commit -m "Release v0.2.0"
-   git tag -a v0.2.0 -m "Release v0.2.0"
-   git push origin main --tags
-   ```
+```bash
+git add jekyll-theme-fau-elemental.gemspec
+git commit -m "Release v0.2.0"
+git tag -a v0.2.0 -m "Release v0.2.0"
+git push origin main --tags
+```
 3. In any downstream site, update `tag: "v0.2.0"` in `Gemfile` and run `bundle update jekyll-theme-fau-elemental`.
 
 ---

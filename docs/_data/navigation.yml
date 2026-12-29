@@ -213,7 +213,7 @@ footer_target_groups:
 social_links:
   - name: "GitHub"
     platform: "github"
-    url: "https://github.com"
+    url: "https://github.com/FAU-ES/jekyll-theme-fau-elemental"
   - name: "Bluesky"
     platform: "bluesky"
     url: "https://bsky.app"
