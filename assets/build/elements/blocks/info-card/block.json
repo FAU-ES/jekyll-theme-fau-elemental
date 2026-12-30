@@ -1,0 +1,160 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rrze-elements/info-card",
+  "version": "1.4.0",
+  "title": "Info card",
+  "category": "rrze_elements",
+  "description": "Creates an independent info card with an image, link or additional content.",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#04316a"
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "desktopImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "desktopImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "tabletImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "tabletImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "mobileImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "mobileImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "textShadowEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "backgroundOverlayEnabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "backgroundOverlayGradient": {
+      "type": "string",
+      "default": "linear-gradient(160deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.05) 70%)"
+    },
+    "imageObjectFit": {
+      "type": "string",
+      "enum": [
+        "cover",
+        "contain"
+      ],
+      "default": "cover"
+    },
+    "desktopTextColor": {
+      "type": "string",
+      "default": "#fff"
+    },
+    "tabletTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "mobileTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "desktopCustomTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "tabletCustomTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "mobileCustomTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "desktopFocusPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tabletFocusPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "mobileFocusPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "alt": {
+      "type": "string",
+      "default": ""
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "scientificText": {
+      "type": "string",
+      "default": ""
+    },
+    "cardTextAlignment": {
+      "type": "string",
+      "default": "top left"
+    },
+    "desktopContentWidth": {
+      "type": "number",
+      "default": 320
+    },
+    "cardHeight": {
+      "type": "number",
+      "default": 350
+    }
+  },
+  "textdomain": "rrze-elements-blocks",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "rrze-info-card",
+  "usesContext": [
+    "rrze-elements/card-height",
+    "rrze-elements/card-container-style",
+    "rrze-elements/card-list-layout"
+  ],
+  "styles": [
+    {
+      "name": "marketing",
+      "label": "Marketing",
+      "isDefault": true
+    },
+    {
+      "name": "scientific",
+      "label": "Scientific"
+    }
+  ]
+}
