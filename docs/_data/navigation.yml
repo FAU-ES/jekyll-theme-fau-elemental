@@ -171,10 +171,10 @@ search_options_menu:
 error_page_menu:
   - title: "Documentation Home"
     url: "/"
-  - title: "Theme Components"
-    url: "/components/"
-  - title: "Elements Blocks"
-    url: "/elements-blocks/"
+  - title: "Layouts"
+    url: "/layouts/"
+  - title: "Includes"
+    url: "/includes/"
   - title: "News & Archive"
     url: "/news/"
 
@@ -195,20 +195,6 @@ footer_menu:
     url: "/privacy/"
   - title: "Accessibility"
     url: "/accessibility/"
-
-# footer_target_groups:
-#   - title: "Site Administrators"
-#     description: "Configure _config.yml, navigation menus, faculty colors, and legal presets"
-#     link: "/configuration/"
-#   - title: "Styles"
-#     description: "For basic markup"
-#     link: "/elements-blocks/"
-#   - title: "Layouts"
-#     description: "For managing pages."
-#     link: "/layouts/"
-#   - title: "Includes"
-#     description: "Access and insert components"
-#     link: "/includes/"
 
 social_links:
   - name: "GitHub"

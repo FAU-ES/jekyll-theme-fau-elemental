@@ -28,22 +28,22 @@ image_credits:
 
 {% include components/meta-headline.html text="Note" level="h2" %}
 
-A new website can be templated from [this starter site](https://github.com/FAU-ES/jekyll-starter-fau-elemental).
+The project is meant to be used internally. A new website can be templated from [this starter site](https://github.com/FAU-ES/jekyll-starter-fau-elemental). The files of the theme itself are on [GitHub {% icon name="brands/github" %}](https://github.com/FAU-ES/jekyll-theme-fau-elemental) as well.
 
 {% include elements/alert.html
    style="info"
-   content="Note that this is not an official version of the theme just a port to make the openly accessible stylesheets and Javascript usable with Jekyll. For the official WordPress theme, see this site of the [RRZE](https://www.wp.rrze.fau.de/themes/fau-elemental/)"
+   content="Note that this is not an official version of the theme just a port to make the openly accessible stylesheets and Javascript usable with Jekyll. For the official WordPress theme, see this site of the [RRZE](https://www.wp.rrze.fau.de/themes/fau-elemental/)."
 %}
 
-**Information:** Note that this docs site, the theme's files and the starter are all hosted on GitHub and not on the FAU's servers!"
+**Information:** Note that this docs site, the theme's files and the starter are all hosted on GitHub and not on the FAU's servers!
 
 
 {% include components/meta-headline.html text="Why Jekyll?" level="h2" %}
 
-* **Static website**: Less compute, smaller attack surfaces - better for the environment, as fast as it gets. No PHP.
-* **Markdown editing**: Use text-only editing, no clicking in a browser window. 
-* **Offline editing**: Build files are always accessible. Edit offline, rebuild in seconds. 
-* **Programmable templating**: Use Liquid for filling templates from .yaml/.csv files. Generate pages with plugins or ruby.
+* **Static website**: Less compute, smaller attack surfaces - better for the environment, as fast as it gets. No dinosaur PHP.
+* **Markdown editing**: Use text-only editing, no clicking around in a browser window. 
+* **Offline editing**: Build files are always accessible. Edit offline, rebuild and deploy in seconds. 
+* **Programmable templating**: Use Liquid for filling templates from .yaml/.csv files. Generate pages with plugins or directly with ruby.
 
 
 
