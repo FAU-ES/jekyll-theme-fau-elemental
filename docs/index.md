@@ -26,9 +26,31 @@ image_credits:
 {% include components/meta-headline.html text="Documentation Portals" level="h2" %}
 {% include components/big-button.html items=page.quick_links size="large" variant="filled" %}
 
+{% include components/meta-headline.html text="Note" level="h2" %}
+
+A new website can be templated from [this starter site](https://github.com/FAU-ES/jekyll-starter-fau-elemental).
+
+{% include elements/alert.html
+   style="info"
+   content="Note that this is not an official version of the theme just a port to make the openly accessible stylesheets and Javascript usable with Jekyll. For the official WordPress theme, see this site of the [RRZE](https://www.wp.rrze.fau.de/themes/fau-elemental/)"
+%}
+
+**Information:** Note that this docs site, the theme's files and the starter are all hosted on GitHub and not on the FAU's servers!"
+
+
+{% include components/meta-headline.html text="Why Jekyll?" level="h2" %}
+
+* **Static website**: Less compute, smaller attack surfaces - better for the environment, as fast as it gets. No PHP.
+* **Markdown editing**: Use text-only editing, no clicking in a browser window. 
+* **Offline editing**: Build files are always accessible. Edit offline, rebuild in seconds. 
+* **Programmable templating**: Use Liquid for filling templates from .yaml/.csv files. Generate pages with plugins or ruby.
+
+
+
 {% include components/meta-headline.html text="Architecture Overview" level="h2" %}
 
 This site serves both as the **documentation manual** and the **visual regression test suite** for `jekyll-theme-fau-elemental`. Every layout, hero, core block, custom component, `rrze-elements-blocks` widget, and `rrze-legal` template is rendered with multiple variants (dark/light surfaces, with/without images, varying item counts, and edge-case lengths).
+
 
 {% include components/meta-headline.html text="Latest Release Notes & Guides" level="h2" %}
 {% include components/teaser-grid.html items=site.posts variant="post" layout="3m" limit=3 heading_level="h3" %}
