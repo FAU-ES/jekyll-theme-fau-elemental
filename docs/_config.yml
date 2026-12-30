@@ -24,14 +24,14 @@ fau_theme:
   instance_description: "Jekyll port of FAU-Elemental, RRZE Elements Blocks, and RRZE Legal"
   display_footer_address: true
   instance_university_name: "Friedrich-Alexander-Universität Erlangen-Nürnberg"
-  instance_faculty_name: "Faculty of Engineering"
+  instance_faculty_name: "Faculty of Science"
   contact_address_name: "Regionales Rechenzentrum Erlangen (RRZE)"
   contact_address_name2: "Web & Open Source Documentation"
-  instance_street: "Martensstr. 1"
-  instance_city: "91058 Erlangen"
+  instance_street: ""
+  instance_city: "91056 Erlangen"
   instance_country: "Germany"
-  instance_phone: "+49 9131 85-27031"
-  instance_email: "webmaster@fau.de"
+  instance_phone: false 
+  instance_email: "nope@nospam.de"
   instance_directions_link: "/configuration/site-configuration/"
   important_links_heading: "Documentation Portals"
 
@@ -45,7 +45,7 @@ fau_theme:
   language_switcher:
     - code: "de"
       label: "Deutsch"
-      url: "/de/"
+      url: "/2026/12/30/switching-languages/"
     - code: "en"
       label: "English"
       url: "/"
@@ -54,18 +54,18 @@ legal:
   preset: "fau" # Options: "fau", "utn", "uk", "cooperation", "external"
 
   # Imprint (explicitly set per site, independent of fau_theme)
-  imprint_scope_websites: "https://fau.de"
+  imprint_scope_websites: "https://fau-es.github.io/jekyll-theme-fau-elemental/"
   imprint_websites_extra: false
   imprint_responsible_person_name: "Prof. Dr. Jane Doe"
   imprint_responsible_person_organization: "FAU Elemental Theme Maintainers"
-  imprint_responsible_person_street: "Martensstr. 1"
-  imprint_responsible_person_postal_code: "91058"
+  imprint_responsible_person_street: "Musterstr. 1"
+  imprint_responsible_person_postal_code: "9105A"
   imprint_responsible_person_city: "Erlangen"
-  imprint_responsible_person_phone: "+49 9131 85-00000"
-  imprint_responsible_person_email: "theme-docs@example.fau.de"
-  imprint_webmaster_name: "RRZE Web Team"
-  imprint_webmaster_phone: "+49 9131 85-27031"
-  imprint_webmaster_email: "webmaster@example.fau.de"
+  imprint_responsible_person_phone: "+49 0000 00-00000"
+  imprint_responsible_person_email: "nospams@see-github.com"
+  imprint_webmaster_name: "FAU EXAMPLE"
+  imprint_webmaster_phone: "+49 0000 00-0000"
+  imprint_webmaster_email: "nospams@see-github.com"
 
   # Privacy Statement Toggles
   privacy_technical_cookies: false

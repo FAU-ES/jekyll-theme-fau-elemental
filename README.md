@@ -3,15 +3,15 @@
 A Jekyll 4 theme implementing the **FAU-Elemental** Corporate Design (2025+) for Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU). The goal of the project is to provide an alternative route to compose HTML that uses the **original SCSS stylesheets and JavaScript** of the official [FAU-Elemental WordPress theme](https://www.wp.rrze.fau.de/themes/fau-elemental/). This Jekyll theme intends to faithfully translate the structuring of the WordPress-generated pages, and represents downstream content from the [FAU-Elemental WordPress theme](https://github.com/RRZE-Webteam/FAU-Elemental), [RRZE Elements blocks](https://github.com/RRZE-Webteam/rrze-elements-blocks), [RRZE Calendar events](https://github.com/RRZE-Webteam/rrze-calendar), [organizational breadcrumbs](https://github.com/RRZE-Webteam/fau-orga-breadcrumb) and bilingual [RRZE Legal](https://github.com/RRZE-Webteam/rrze-legal) pages (`imprint`, `privacy`, `accessibility`), and provide two-click GDPR [media embeds](https://github.com/RRZE-Webteam/fau-oembed).
 
 > [!IMPORTANT]
-> This project is not supported (at least, not yet) by the FAU RRZE, but I hope that this will be changed in the future. Everything is in Pre-Alpha state, without warranty or responsiblity for how it is used. The project was initiated out of desperation, resulting from the constant militaristic pressure to use corporate design for web presences, without providing a conveniently programmable content management solution that would make this **supporting task** efficently done, so we can spend time on what we were supposed to be doing (i.e. science). WordPress is without question the SINGLE WORST framework, and is as effective as a CMS as WordPad is for typesetting - but hey, it's simple, everyone can use it. I wonder why do I see so many satellite sites out of date?
+> This project is not supported (at least, not yet) by the FAU RRZE, but I hope that this will be changed in the future. Everything is in Pre-Alpha state, without warranty or responsiblity for how it is used. The project was initiated out of desperation, resulting from the constant militaristic pressure to use corporate design for web presences, without providing a conveniently programmable content management solution that would make this **supporting task** efficently done, so we can spend time on what we were supposed to be doing (i.e. science). WordPress is without question the SINGLE WORST framework for content management, and is as effective as WordPad is for typesetting - but hey, it's simple, everyone can use it. I wonder, why do I see so many satellite sites out of date?
 
-The contents of this repository are based on material published under GPL-3.0. The information corpus tries to represent the original logic, extended with LLM-aided (Google Gemini: Gemma-4, without agentic use) translation supervised and (hopefully) corrected by Dr. Ádám T. Kocsis (FAU-GZN). My heart bleeds because of the environmental impact, but the FAU has no usable internal LLM - yet. 
+The contents of this repository are based on material published under GPL-3.0. The information corpus tries to represent the original logic, extended with LLM-aided translation (Google Gemini: Gemma-4, without agentic use) supervised and hopefully corrected by Dr. Ádám T. Kocsis (FAU-GZN). My heart bleeds because of the environmental impact, but the FAU has no usable internal LLM - yet, and nobody has capacity to make work efficient. Ironic, isn't it?! 
 
 - **Live Component & Layout Documentation:** <https://fau-es.github.io/jekyll-theme-fau-elemental/>
 - **Starter website:** <https://fau-es.github.io/jekyll-starter-fau-elemental/>
 - **License:** GPL-3.0-only
 
-Expect a lot of bugs. Not every bit/docs page is tidied up - if you are willing to help, use issues/PRs to suggest fixes.
+Expect a lot of bugs. Priority has been given to those functionalities that need to work at the earliest convenience. The configs need to be cleaned up. Not every bit/docs page is tidy - if you are willing to help, use issues/PRs to suggest fixes.
 
 ---
 
@@ -31,12 +31,15 @@ Expect a lot of bugs. Not every bit/docs page is tidied up - if you are willing 
 
 ## Use
 
-### 0. Use the starter
+### Use the starter
 
-Check out the [starter repo](https://github.com/FAU-ES/jekyll-starter-fau-elemental), clone+clean/fork it and develop it into whatever you fancy. If you want to start from scratch, here are the most important bits you would need.
+Check out the [starter repo](https://github.com/FAU-ES/jekyll-starter-fau-elemental), clone+clean/fork it and develop it into whatever you fancy. 
 
+### Start from scratch
 
-### 1. Add the Theme Gem to Your Site's `Gemfile`
+If you want to start from scratch, here are the most important bits you would need.
+
+#### 1. Add the Theme Gem to Your Site's `Gemfile`
 
 Pin to a specific release tag (recommended) or branch from GitHub:
 
@@ -59,7 +62,7 @@ Install dependencies:
 bundle install
 ```
 
-### 2. Enable the Theme & Plugins in `_config.yml`
+#### 2. Enable the Theme & Plugins in `_config.yml`
 
 ```yaml
 theme: jekyll-theme-fau-elemental
@@ -98,7 +101,7 @@ fau_theme:
   instance_email: "info@example.fau.de"
   instance_directions_link: "/contact/directions/"
   show_search: true
-  show_language_switcher: false
+  language_switcher: false
 
 legal:
   preset: "fau"
