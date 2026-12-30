@@ -153,10 +153,8 @@ main_menu:
         url: "/archive/"
 
 services_menu:
-  - title: "FAU Design System"
-    url: "https://fau.de"
-  - title: "RRZE Web Services"
-    url: "https://fau.de"
+  - title: "Original Wordpress Theme"
+    url: "https://www.wp.rrze.fau.de/themes/fau-elemental/"
   - title: "Jekyll Documentation"
     url: "https://jekyllrb.com"
 
